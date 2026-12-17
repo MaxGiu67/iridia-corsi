@@ -2,6 +2,8 @@
 
 Conservare nella cartella del corso e nelle sue sottocartelle solo i materiali del corso e il registro `stato-corso`. Usare un’area di lavoro esterna alla cartella del corso per script, file temporanei e altri file di servizio.
 
+Conservare il tema del cliente in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi.
+
 ```text
 [Titolo del corso]
 ├── 01 Fonti

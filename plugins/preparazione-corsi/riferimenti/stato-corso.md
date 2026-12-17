@@ -10,6 +10,7 @@ Conservare `stato-corso` alla radice della cartella del corso come documento leg
 - **Chi approva** · Persone incaricate dallo staff per le varie fasi e referente del comitato scientifico
 - **Nome del relatore: autorizzato da [nome e cognome], il [data]** · Compilare dopo l’autorizzazione esplicita di una persona dell’elenco «Chi approva» e rileggere prima di ogni lezione successiva. In assenza di un’autorizzazione valida, usare «relatore» nei materiali.
 - **Materiali e impostazioni** · Collegamento al modello PowerPoint, quantità di domande per modulo, soglia di superamento del corso, avatar e voce quando confermati
+- **Tema slide in uso** · Nome, file o collegamento Drive, versione e posizione dell’avatar. Per una modifica registrare nello «Storico» chi ha approvato la nuova versione e quando.
 
 ### Materiali esistenti
 

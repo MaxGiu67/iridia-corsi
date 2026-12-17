@@ -16,7 +16,7 @@ L’installazione nell’app Claude è ancora da verificare.
 
 1. Se il plugin è nel catalogo della tua organizzazione, apri **Personalizza → Plugin** in Claude sul web o nell’app desktop, cerca `preparazione-corsi` e aggiungilo. Se lo staff ti ha fornito lo ZIP del plugin, usa il caricamento dei plugin personalizzati nella stessa sezione. [Guida ai plugin di Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
 2. Attiva il connettore Google Drive e verifica di poter accedere alla cartella di lavoro del corso. Abilita l’esecuzione di codice e la creazione di file per ottenere documenti Word e PowerPoint. [Guida a Google Drive](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) · [Guida alla creazione di file](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)
-3. Tieni a disposizione le fonti e il modello PowerPoint da usare per il corso. Per ogni lezione di un webinar, indica il video e il relativo documento «Appunti di Gemini». Individua chi approva le attività dello staff e chi approva i contenuti per il comitato scientifico.
+3. Tieni a disposizione le fonti. Se il cliente ha un tema, salvalo in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi e indica lì il modello PowerPoint quando disponibile. Per ogni lezione di un webinar, indica il video e il relativo documento «Appunti di Gemini». Individua chi approva le attività dello staff e chi approva i contenuti per il comitato scientifico.
 
 Per chi prepara lo ZIP, comprimi il **contenuto** della cartella del plugin. Lo ZIP deve avere `.claude-plugin/plugin.json` e `skills` alla radice. Ogni `SKILL.md` contiene le regole comuni in coda. [Formato del pacchetto](https://platform.claude.com/docs/en/manage-claude/plugins-api)
 
@@ -34,4 +34,4 @@ Quando il materiale è pronto, Claude ti chiede di approvare una versione precis
 - Il portale non consente di caricare il JSON delle verifiche. Il JSON è caricato da chi gestisce il collegamento tecnico a Presenta. In alternativa, lo staff inserisce le domande a mano nel portale partendo dalla banca Word.
 - Lo staff conferma nel portale la generazione dell’audio di prova e del video, che consumano crediti.
 
-I formati di lavoro sono descritti in [Stato del corso](riferimenti/stato-corso.md), [Cartella del corso](riferimenti/cartella-corso.md) e [Regole di scrittura](riferimenti/regole-di-scrittura.md).
+I formati di lavoro sono descritti in [Stato del corso](riferimenti/stato-corso.md), [Cartella del corso](riferimenti/cartella-corso.md), [Regole di scrittura](riferimenti/regole-di-scrittura.md) e [Slide e infografiche](riferimenti/slide-e-infografiche.md).

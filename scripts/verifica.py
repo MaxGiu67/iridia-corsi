@@ -173,8 +173,8 @@ def verifica_skill(file, blocco, errori):
     descrizione = campi.get("description", "")
     if not descrizione.strip() or len(descrizione) > 1024:
         errori.append(f"{nome_file}: description deve contenere da 1 a 1024 caratteri")
-    if len(corpo) > 400:
-        errori.append(f"{nome_file}: il corpo ha {len(corpo)} righe, massimo 400")
+    if len(corpo) >= 400:
+        errori.append(f"{nome_file}: il corpo ha {len(corpo)} righe, deve averne meno di 400")
     if INIZIO_BLOCCO not in corpo or FINE_BLOCCO not in corpo:
         errori.append(f"{nome_file}: manca il blocco delle regole comuni")
     elif blocco and (
@@ -225,10 +225,19 @@ def verifica_regole_essenziali(errori):
     frasi_per_file = {
         "README.md": caricamento_verifiche,
         "riferimenti/regole-di-scrittura.md": privacy + riscontri,
+        "riferimenti/slide-e-infografiche.md": (
+            "l’avatar circolare ha un diametro di 250 px",
+            "il cerchio a 30 px dal bordo laterale e a 50 px dal fondo",
+            "riservare in alto a destra il 25% della larghezza della slide",
+            "lasciare la zona avatar e la fascia inferiore di 120 px per i sottotitoli libere da testo ed elementi importanti",
+            "in questa versione non si generano illustrazioni",
+        ),
         "skills/fonti-da-webinar/SKILL.md": privacy + riscontri,
         "skills/scalette/SKILL.md": (
             "«benvenuto» in posizione 1 e «conclusione» in ultima posizione",
             "includendo il parlato di entrambe nella durata approvata",
+            "nella colonna «componente» indicare il nome esatto del componente del catalogo",
+            "per al massimo due slide consecutive",
         ),
         "skills/redazione/SKILL.md": (
             "togliere o rendere generici tutti i dati personali di terzi",
@@ -244,6 +253,9 @@ def verifica_regole_essenziali(errori):
         "skills/controlli/SKILL.md": (
             "verificare l’assenza di dati personali di terzi",
             "includendo il parlato di «benvenuto» e «conclusione»",
+            "il componente dichiarato nella scaletta coincida con quello usato nel powerpoint",
+            "zona avatar e fascia sottotitoli siano libere",
+            "il colore non sia mai l’unico portatore di significato",
             "se forma, fonti, copertura del syllabus o merito sono incompleti, registrare «non concluso»",
             "chiedere allo staff l’approvazione del verbale solo con esito «superato»",
         ),
@@ -262,7 +274,10 @@ def verifica_regole_essenziali(errori):
             "aggiornare i rimandi della banca mantenendo l’approvazione dei quesiti",
             "dire in chat quanti passaggi mancano al pacchetto per presenta",
         ),
-        "skills/regia-corso/SKILL.md": riapertura,
+        "skills/regia-corso/SKILL.md": riapertura + (
+            "cercare `00 modelli/tema.md` nella cartella drive che raccoglie i corsi",
+            "registrare il tema neutro v01 e comunicarlo allo staff",
+        ),
     }
     percorsi_approvazioni = ["riferimenti/stato-corso.md"]
     percorsi_approvazioni.extend(f"skills/{nome}/SKILL.md" for nome in sorted(SKILL_ATTESE))
@@ -321,17 +336,17 @@ def verifica_parole(errori):
 def main():
     errori = []
     verifica_manifesti(errori)
-    try:
-        blocco = genera_blocco()
-    except (OSError, ValueError) as errore:
-        errori.append(f"Regole comuni: {errore}")
-        blocco = None
     cartella_skill = PLUGIN / "skills"
     skill_presenti = {file.parent.name for file in cartella_skill.glob("*/SKILL.md") if file.is_file()}
     for nome in sorted(SKILL_ATTESE - skill_presenti):
         errori.append(f"manca la skill {nome} (SKILL.md)")
+    try:
+        blocchi = {nome: genera_blocco(nome) for nome in skill_presenti}
+    except (OSError, ValueError) as errore:
+        errori.append(f"Regole comuni: {errore}")
+        blocchi = {}
     for nome in sorted(skill_presenti):
-        verifica_skill(cartella_skill / nome / "SKILL.md", blocco, errori)
+        verifica_skill(cartella_skill / nome / "SKILL.md", blocchi.get(nome), errori)
     verifica_regole_essenziali(errori)
     verifica_parole(errori)
     if errori:

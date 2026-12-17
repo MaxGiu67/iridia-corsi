@@ -11,12 +11,16 @@ PLUGIN = RADICE / "plugins" / "preparazione-corsi"
 INIZIO_BLOCCO = "<!-- inizio regole comuni: generato da scripts/sincronizza.py -->"
 FINE_BLOCCO = "<!-- fine regole comuni -->"
 RIFERIMENTI = ("stato-corso.md", "cartella-corso.md", "regole-di-scrittura.md")
+SKILL_CON_SLIDE = {"regia-corso", "scalette", "redazione", "controlli"}
 TITOLO = re.compile(r"^(#{1,5})(?=[ \t])", re.MULTILINE)
 
 
-def genera_blocco():
+def genera_blocco(nome_skill):
+    riferimenti = RIFERIMENTI
+    if nome_skill in SKILL_CON_SLIDE:
+        riferimenti += ("slide-e-infografiche.md",)
     sezioni = [INIZIO_BLOCCO]
-    for nome in RIFERIMENTI:
+    for nome in riferimenti:
         fonte = PLUGIN / "riferimenti" / nome
         testo = fonte.read_text(encoding="utf-8").rstrip("\n")
         sezioni.append(TITOLO.sub(r"#\1", testo))
@@ -42,14 +46,14 @@ def sincronizza_skill(file, blocco):
 
 
 def main():
+    skill = sorted((PLUGIN / "skills").glob("*/SKILL.md"))
     try:
-        blocco = genera_blocco()
+        blocchi = {file: genera_blocco(file.parent.name) for file in skill}
     except (OSError, ValueError) as errore:
         print(f"Regole comuni: {errore}", file=sys.stderr)
         return 1
 
-    skill = sorted((PLUGIN / "skills").glob("*/SKILL.md"))
-    for file in skill:
+    for file, blocco in blocchi.items():
         try:
             sincronizza_skill(file, blocco)
         except (OSError, ValueError) as errore:
