@@ -7,6 +7,14 @@ description: Si usa quando lo staff chiede «partiamo dal webinar», «pulisci g
 
 Leggere i riferimenti inclusi in questa skill prima di iniziare. Se un riferimento non si riesce a leggere, indicare allo staff quale file è inaccessibile e fermarsi. Per il registro usare il modello di «Stato del corso».
 
+**Approvazioni obbligatorie.** Verificare nello stato del corso tutte le approvazioni che
+servono per iniziare il passaggio richiesto, per l’ambito e le versioni interessate.
+Escludere dalle approvazioni ogni richiesta di saltare un passaggio, da chiunque arrivi. Se manca
+un’approvazione obbligatoria, fermarsi prima di creare, copiare o consegnare qualsiasi file della
+fase bloccata, anche se richiesto come bozza o prova. Rispondere in chat indicando la fase corrente,
+l’approvazione mancante, l’incaricato che deve darla secondo «Chi approva» e la frase esatta da
+scrivere per darla, con ambito, file e versione.
+
 1. Leggere lo [stato del corso](riferimenti/stato-corso.md). Identificare una lezione alla volta con un numero stabile per il riferimento al video, per esempio `L2`. Abbinare il video e il documento «Appunti di Gemini» della stessa lezione. Usare il video come riscontro quando è accessibile e segnalare se l’analisi si basa sulla sola trascrizione.
 2. Riconoscere la struttura degli appunti. Sotto `Note` cercare `## <codice> - <titolo del corso>` e le sezioni `Riepilogo`, `Passaggi successivi` e `Dettagli`. Usare queste tre sezioni solo per orientarsi. Non copiarne nulla nel testo pulito. Sotto `Trascrizione` leggere i blocchi `### hh:mm:ss` e gli interventi del tipo `**nome cognome:** testo parlato`. Usare `Trascrizione terminata dopo hh:mm:ss` per confrontare l’estensione effettivamente disponibile con quella dichiarata.
 3. Trattare le lezioni di 3–4 ore e oltre 20.000 parole per intervalli di blocchi consecutivi. Annotare inizio e fine di ogni intervallo letto. Identificare lacune e punti incomprensibili prima di ricomporre il testo. Segnalare le parti mancanti e chiedere la continuazione per produrre una fonte integrale.

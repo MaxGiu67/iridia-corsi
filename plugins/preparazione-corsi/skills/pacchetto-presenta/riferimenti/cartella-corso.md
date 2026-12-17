@@ -1,5 +1,7 @@
 # Cartella del corso su Google Drive
 
+Conservare nella cartella del corso e nelle sue sottocartelle solo i materiali del corso e il registro `stato-corso`. Usare un’area di lavoro esterna alla cartella del corso per script, file temporanei e altri file di servizio.
+
 ```text
 [Titolo del corso]
 ├── 01 Fonti

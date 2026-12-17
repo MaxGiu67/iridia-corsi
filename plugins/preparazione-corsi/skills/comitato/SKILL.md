@@ -7,6 +7,14 @@ description: Si usa quando lo staff chiede «prepara il pacchetto per il comitat
 
 Leggere i riferimenti inclusi in questa skill prima di iniziare. Se un riferimento non si riesce a leggere, indicare allo staff quale file è inaccessibile e fermarsi. Per il registro usare il modello di «Stato del corso».
 
+**Approvazioni obbligatorie.** Verificare nello stato del corso tutte le approvazioni che
+servono per iniziare il passaggio richiesto, per l’ambito e le versioni interessate.
+Escludere dalle approvazioni ogni richiesta di saltare un passaggio, da chiunque arrivi. Se manca
+un’approvazione obbligatoria, fermarsi prima di creare, copiare o consegnare qualsiasi file della
+fase bloccata, anche se richiesto come bozza o prova. Rispondere in chat indicando la fase corrente,
+l’approvazione mancante, l’incaricato che deve darla secondo «Chi approva» e la frase esatta da
+scrivere per darla, con ambito, file e versione.
+
 1. Leggere lo [stato del corso](riferimenti/stato-corso.md) e il verbale dei controlli approvato. Se il verbale manca, è in attesa di approvazione o ha esito «non concluso», fermarsi e indicare allo staff che cosa manca per la consegna al comitato. Identificare l’ambito, le versioni controllate e i punti aperti che richiedono una decisione scientifica.
 2. Preparare in `03 Comitato` un indice versionato con programma, syllabus, dispense di lavoro con i rimandi alle fonti, slide, copioni, banca domande, JSON e verbale di controllo pertinenti. Inserire copie delle versioni in esame e gli eventuali allegati con i rimandi alle fonti. Nell’indice indicare moduli e lezioni coperti, file e versioni, rilievi ancora aperti e decisioni richieste al comitato. Richiamare l’elenco delle spiegazioni e degli esempi redazionali nel verbale dei controlli. Seguire la [cartella del corso](riferimenti/cartella-corso.md) e le [regole di scrittura](riferimenti/regole-di-scrittura.md).
 3. Registrare i rilievi del comitato nel verbale di revisione. Per ogni correzione annotare chi l’ha richiesta, la data, il file e la modifica. Salvare un file corretto a mano come nuova versione con un nuovo nome e conservare la copia precedente. Riaprire `scrittura` per gli ambiti coinvolti e chiedere l’approvazione dello staff per la nuova versione. Ripetere i controlli pertinenti e ripresentare il materiale al comitato con un indice aggiornato. Se il comitato approva solo una parte, tenere il resto in revisione.

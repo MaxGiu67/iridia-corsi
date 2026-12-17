@@ -7,6 +7,14 @@ description: Si usa quando lo staff chiede «scrivi la dispensa», «crea il Pow
 
 Leggere i riferimenti inclusi in questa skill prima di iniziare. Se un riferimento non si riesce a leggere, indicare allo staff quale file è inaccessibile e fermarsi. Per il registro usare il modello di «Stato del corso».
 
+**Approvazioni obbligatorie.** Verificare nello stato del corso tutte le approvazioni che
+servono per iniziare il passaggio richiesto, per l’ambito e le versioni interessate.
+Escludere dalle approvazioni ogni richiesta di saltare un passaggio, da chiunque arrivi. Se manca
+un’approvazione obbligatoria, fermarsi prima di creare, copiare o consegnare qualsiasi file della
+fase bloccata, anche se richiesto come bozza o prova. Rispondere in chat indicando la fase corrente,
+l’approvazione mancante, l’incaricato che deve darla secondo «Chi approva» e la frase esatta da
+scrivere per darla, con ambito, file e versione.
+
 1. Leggere lo [stato del corso](riferimenti/stato-corso.md) e aprire il programma, il syllabus, la scaletta approvata e le versioni delle fonti per la lezione scelta. Lavorare su una lezione alla volta. Se il modello PowerPoint manca o non è accessibile, richiederlo allo staff e indicare che le slide restano da completare.
 2. Preparare la dispensa di lavoro in Word (`.docx`) per i controlli e il comitato, con sezioni numerate, passaggi pertinenti, esempi e riferimenti per ogni affermazione fattuale. Per una dispensa esistente, seguire la scelta registrata nello stato o chiedere allo staff di indicarla. Se va usata com’è, conservare il file e il testo approvato e raccogliere eventuali rimandi mancanti in un allegato di lavoro, associandoli ai passaggi precisi. Se va corretta, sottoporre la nuova versione ad approvazione. Se va usata solo come fonte, inventariarla e citarla come tale. Se la dispensa copre più lezioni, preparare e versionare la sezione della lezione corrente insieme a quelle già redatte, identificando con precisione la sezione oggetto di approvazione. Indicare il tempo di lettura solo se richiesto, come stima a 100 parole al minuto. La dispensa per i corsisti si ricava dal testo approvato al termine della fase `comitato`.
 3. Creare il PowerPoint `.pptx` sul modello fornito dallo staff. Seguire numeri e sequenza della scaletta e conservare titolo e durata del programma. Rendere ogni slide leggibile e associare i riferimenti puntuali alle affermazioni nel contenuto o nelle note della slide.

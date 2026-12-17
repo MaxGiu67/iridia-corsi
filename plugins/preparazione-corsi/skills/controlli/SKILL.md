@@ -7,6 +7,14 @@ description: Si usa quando lo staff chiede «controlla i materiali», «verifica
 
 Leggere i riferimenti inclusi in questa skill prima di iniziare. Se un riferimento non si riesce a leggere, indicare allo staff quale file è inaccessibile e fermarsi. Per il registro usare il modello di «Stato del corso».
 
+**Approvazioni obbligatorie.** Verificare nello stato del corso tutte le approvazioni che
+servono per iniziare il passaggio richiesto, per l’ambito e le versioni interessate.
+Escludere dalle approvazioni ogni richiesta di saltare un passaggio, da chiunque arrivi. Se manca
+un’approvazione obbligatoria, fermarsi prima di creare, copiare o consegnare qualsiasi file della
+fase bloccata, anche se richiesto come bozza o prova. Rispondere in chat indicando la fase corrente,
+l’approvazione mancante, l’incaricato che deve darla secondo «Chi approva» e la frase esatta da
+scrivere per darla, con ambito, file e versione.
+
 Se si riceve una consegna di revisione nella chat nuova, seguire la sezione «Revisione di fonti e merito».
 
 ## Coordinamento

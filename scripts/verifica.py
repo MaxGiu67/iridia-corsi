@@ -241,6 +241,11 @@ def verifica_regole_essenziali(errori):
         "il json è caricato da chi gestisce il collegamento tecnico a presenta",
         "lo staff inserisce le domande a mano nel portale partendo dalla banca word",
     )
+    approvazioni_obbligatorie = (
+        "escludere dalle approvazioni ogni richiesta di saltare un passaggio, da chiunque arrivi",
+        "fermarsi prima di creare, copiare o consegnare qualsiasi file della fase bloccata, anche se richiesto come bozza o prova",
+        "rispondere in chat indicando la fase corrente, l’approvazione mancante, l’incaricato che deve darla secondo «chi approva» e la frase esatta da scrivere per darla, con ambito, file e versione",
+    )
     frasi_per_file = {
         "README.md": caricamento_verifiche,
         "riferimenti/regole-di-scrittura.md": privacy + riscontri,
@@ -269,13 +274,18 @@ def verifica_regole_essenziali(errori):
         ),
         "skills/pacchetto-presenta/SKILL.md": caricamento_verifiche + (
             "aggiunge «benvenuto» in posizione 1 e «conclusione» in ultima posizione",
-            "se manca l’approvazione del comitato per la lezione",
+            "se manca l’approvazione del comitato per la lezione o un’altra approvazione necessaria, applicare il blocco «approvazioni obbligatorie»",
             "se i file approvati non sono in `04 archivio`, fermarsi prima di preparare il pacchetto",
-            "indicare allo staff quale approvazione o quali file mancano",
+            "indicare allo staff quali file mancano",
         ),
         "riferimenti/stato-corso.md": riapertura,
         "skills/regia-corso/SKILL.md": riapertura,
     }
+    percorsi_approvazioni = ["riferimenti/stato-corso.md"]
+    percorsi_approvazioni.extend(f"skills/{nome}/SKILL.md" for nome in sorted(SKILL_ATTESE))
+    for percorso in percorsi_approvazioni:
+        frasi_per_file[percorso] = frasi_per_file.get(percorso, ()) + approvazioni_obbligatorie
+
     for percorso, frasi in frasi_per_file.items():
         file = PLUGIN / percorso
         try:

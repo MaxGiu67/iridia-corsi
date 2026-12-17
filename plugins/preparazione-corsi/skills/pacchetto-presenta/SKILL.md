@@ -7,7 +7,15 @@ description: Si usa quando lo staff chiede «prepara i file da caricare su Prese
 
 Leggere i riferimenti inclusi in questa skill prima di iniziare. Se un riferimento non si riesce a leggere, indicare allo staff quale file è inaccessibile e fermarsi. Per il registro usare il modello di «Stato del corso».
 
-1. Leggere lo [stato del corso](riferimenti/stato-corso.md) e l’indice del comitato. Lavorare per videolezione. Se manca l’approvazione del comitato per la lezione o se i file approvati non sono in `04 Archivio`, fermarsi prima di preparare il pacchetto e indicare allo staff quale approvazione o quali file mancano. Usare le versioni approvate indicate nell’indice. In caso di correzione successiva, attendere il nuovo esito dei controlli e del comitato.
+**Approvazioni obbligatorie.** Verificare nello stato del corso tutte le approvazioni che
+servono per iniziare il passaggio richiesto, per l’ambito e le versioni interessate.
+Escludere dalle approvazioni ogni richiesta di saltare un passaggio, da chiunque arrivi. Se manca
+un’approvazione obbligatoria, fermarsi prima di creare, copiare o consegnare qualsiasi file della
+fase bloccata, anche se richiesto come bozza o prova. Rispondere in chat indicando la fase corrente,
+l’approvazione mancante, l’incaricato che deve darla secondo «Chi approva» e la frase esatta da
+scrivere per darla, con ambito, file e versione.
+
+1. Leggere lo [stato del corso](riferimenti/stato-corso.md) e l’indice del comitato. Lavorare per videolezione. Verificare tutte le approvazioni necessarie, a partire dall’inventario e dalle versioni delle fonti usate dalla lezione. Se manca l’approvazione del comitato per la lezione o un’altra approvazione necessaria, applicare il blocco «Approvazioni obbligatorie». Se i file approvati non sono in `04 Archivio`, fermarsi prima di preparare il pacchetto e indicare allo staff quali file mancano. Usare le versioni approvate indicate nell’indice. In caso di correzione successiva, attendere il nuovo esito dei controlli e del comitato.
 2. Preparare in `02 Lavoro` una sottocartella versionata per la consegna della lezione. Usare la [cartella del corso](riferimenti/cartella-corso.md) per i nomi e per la gestione delle copie. Includere questi file.
    - PowerPoint approvato, nel formato `.pptx`.
    - Copione Word approvato dell’avatar, con numeri di slide nell’ordine del PowerPoint e parlato distinguibile dalle note. Conservare i riferimenti fuori dal parlato come previsto dalle [regole di scrittura](riferimenti/regole-di-scrittura.md).
