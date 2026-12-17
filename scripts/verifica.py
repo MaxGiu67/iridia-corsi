@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""Verifica il catalogo con la libreria standard di Python 3.11."""
+
+import json
+import os
+import re
+import sys
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+
+RADICE = Path(__file__).resolve().parents[1]
+PLUGIN = RADICE / "plugins" / "preparazione-corsi"
+LISTA_VIETATA = RADICE / "scripts" / "parole-vietate.locale.txt"
+SKILL_ATTESE = {
+    "regia-corso", "fonti-da-webinar", "programma", "syllabus", "scalette",
+    "redazione", "domande", "controlli", "comitato", "pacchetto-presenta",
+}
+COLLEGAMENTO = re.compile(
+    r"(?:\]\(\s*|^\s*\[[^\]\n]+\]:[ \t]*)(?:<([^>\n]+)>|([^\s)]+))",
+    re.MULTILINE,
+)
+PERCORSO_NEL_TESTO = re.compile(
+    r"(?<![\w:/@.-])(?:\.{1,2}/)+[\w./-]+|"
+    r"(?<![\w:/@.-])[\w-]+/(?:[\w.-]+/)*[\w-]+\.[\w-]+"
+)
+CODICE_IN_LINEA = re.compile(r"`([^`\n]+)`")
+SCALARE_TIPIZZATO = re.compile(
+    r"null|true|false|~|[-+]?(?:[0-9][0-9_.]*(?:[eE][-+]?[0-9]+)?|"
+    r"\.[0-9]+(?:[eE][-+]?[0-9]+)?|0[xob][0-9a-f_]+|\.inf|\.nan)",
+    re.IGNORECASE,
+)
+
+
+def nome_relativo(file):
+    return file.relative_to(RADICE).as_posix()
+
+
+def oggetto_json(coppie):
+    risultato = {}
+    for chiave, valore in coppie:
+        if chiave in risultato:
+            raise ValueError(f"chiave JSON duplicata «{chiave}»")
+        risultato[chiave] = valore
+    return risultato
+
+
+def costante_non_valida(valore):
+    raise ValueError(f"valore JSON non valido «{valore}»")
+
+
+def leggi_manifesto(file, errori):
+    try:
+        dati = json.loads(
+            file.read_text(encoding="utf-8"),
+            object_pairs_hook=oggetto_json,
+            parse_constant=costante_non_valida,
+        )
+        if not isinstance(dati, dict):
+            raise ValueError("serve un oggetto JSON")
+        return dati
+    except json.JSONDecodeError as errore:
+        errori.append(f"{nome_relativo(file)}: JSON non valido alla riga {errore.lineno}, colonna {errore.colno}")
+        return None
+    except (OSError, ValueError) as errore:
+        errori.append(f"{nome_relativo(file)}: {errore}")
+        return None
+
+
+def verifica_manifesti(errori):
+    manifesto = leggi_manifesto(PLUGIN / ".claude-plugin" / "plugin.json", errori)
+    catalogo = leggi_manifesto(RADICE / ".claude-plugin" / "marketplace.json", errori)
+    if manifesto is None or catalogo is None:
+        return
+
+    voci = catalogo.get("plugins")
+    if (
+        catalogo.get("name") != "iridia-corsi"
+        or not isinstance(voci, list)
+        or len(voci) != 1
+        or not isinstance(voci[0], dict)
+        or voci[0].get("name") != PLUGIN.name
+        or voci[0].get("source") != "./" + nome_relativo(PLUGIN)
+        or manifesto.get("name") != PLUGIN.name
+    ):
+        errori.append("marketplace.json e plugin.json: attesa una sola voce per il plugin preparazione-corsi")
+        return
+
+    versione = manifesto.get("version")
+    if not isinstance(versione, str) or not versione.strip() or voci[0].get("version") != versione:
+        errori.append("plugin.json e marketplace.json: le versioni devono essere presenti e uguali")
+
+
+def leggi_scalare(valore):
+    """Legge il formato YAML usato dal catalogo: stringhe su una sola riga."""
+    valore = valore.strip()
+    if valore.startswith('"'):
+        stringa, fine = json.JSONDecoder().raw_decode(valore)
+        resto = valore[fine:]
+        if resto.strip() and not re.fullmatch(r"\s+#.*", resto):
+            raise ValueError("testo dopo la stringa tra virgolette")
+        return stringa
+    if valore.startswith("'"):
+        corrispondenza = re.fullmatch(r"'((?:[^']|'')*)'(?:\s+#.*)?", valore)
+        if not corrispondenza:
+            raise ValueError("stringa tra apici non valida")
+        return corrispondenza[1].replace("''", "'")
+
+    if not valore or valore.startswith("#"):
+        return ""
+    valore = re.split(r"\s+#", valore, maxsplit=1)[0].rstrip()
+    if (
+        valore[0] in "!&*{}[],|>@`%"
+        or re.match(r"[-?:](?:\s|$)", valore)
+        or re.search(r":(?:\s|$)", valore)
+        or SCALARE_TIPIZZATO.fullmatch(valore)
+    ):
+        raise ValueError("attesa una stringa YAML su una riga")
+    return valore
+
+
+def leggi_frontmatter(righe):
+    if not righe or righe[0] != "---":
+        raise ValueError("delimitatore iniziale assente")
+    try:
+        fine = righe.index("---", 1)
+    except ValueError:
+        raise ValueError("delimitatore finale assente") from None
+
+    campi = {}
+    for riga in righe[1:fine]:
+        if not riga.strip() or riga.lstrip().startswith("#"):
+            continue
+        if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x84\x86-\x9f]", riga):
+            raise ValueError("carattere di controllo nel frontmatter")
+        campo = re.fullmatch(r"(name|description):(?:[ \t]+(.*))?", riga)
+        if not campo or campo[1] in campi:
+            raise ValueError("attesi i campi YAML name e description senza duplicati")
+        campi[campo[1]] = leggi_scalare(campo[2] or "")
+    return campi, righe[fine + 1:]
+
+
+def percorsi_citati(corpo):
+    testo = "\n".join(corpo)
+    candidati = {angolare or normale for angolare, normale in COLLEGAMENTO.findall(testo)}
+    testo = COLLEGAMENTO.sub(" ", testo)
+    for codice in CODICE_IN_LINEA.findall(testo):
+        if re.fullmatch(r"\.{0,2}/.+|[\w.-]+(?:/[\w .-]+)+|[\w-]+\.[\w.-]+", codice):
+            candidati.add(codice)
+    testo = CODICE_IN_LINEA.sub(" ", testo)
+    candidati.update(percorso.rstrip(".,") for percorso in PERCORSO_NEL_TESTO.findall(testo))
+    for candidato in sorted(candidati):
+        indirizzo = urlsplit(candidato)
+        if not indirizzo.scheme and not indirizzo.netloc and indirizzo.path:
+            percorso = unquote(indirizzo.path)
+            if not Path(percorso).is_absolute():
+                yield percorso
+
+
+def verifica_skill(file, errori):
+    nome_file = nome_relativo(file)
+    try:
+        righe = file.read_text(encoding="utf-8").splitlines()
+        campi, corpo = leggi_frontmatter(righe)
+    except OSError as errore:
+        errori.append(f"{nome_file}: {errore.strerror}")
+        return
+    except ValueError as errore:
+        errori.append(f"{nome_file}: frontmatter non valido ({errore})")
+        return
+
+    nome = campi.get("name", "")
+    if nome != file.parent.name or not re.fullmatch(r"[a-z]+(?:-[a-z]+)*", nome):
+        errori.append(f"{nome_file}: name «{nome}» diverso dalla cartella «{file.parent.name}» o non valido")
+    descrizione = campi.get("description", "")
+    if not descrizione.strip() or len(descrizione) > 1024:
+        errori.append(f"{nome_file}: description deve contenere da 1 a 1024 caratteri")
+    if len(corpo) > 400:
+        errori.append(f"{nome_file}: il corpo ha {len(corpo)} righe, massimo 400")
+    try:
+        for percorso in percorsi_citati([descrizione, *corpo]):
+            destinazione = (file.parent / percorso).resolve()
+            if not destinazione.is_relative_to(RADICE) or not destinazione.exists():
+                errori.append(f"{nome_file}: percorso relativo non disponibile «{percorso}»")
+    except ValueError as errore:
+        errori.append(f"{nome_file}: percorso non valido ({errore})")
+
+
+def verifica_regole_essenziali(errori):
+    privacy = (
+        "ogni dato che identifica una persona diversa dal relatore",
+        "partecipanti, colleghi, alunni o familiari",
+        "scuole, enti, luoghi e dettagli che permettono di riconoscerli",
+        "email, telefoni, presenze, chat",
+        "condizioni di salute e situazioni personali",
+        "interventi del relatore e nelle sue risposte alle domande",
+        "autori, studiosi",
+    )
+    riscontri = (
+        "indicare il passaggio, l’istante e il tipo di riscontro",
+        "solo se il relatore la cita nella trascrizione, con il riferimento al blocco originale",
+        "non aggiungere riferimenti dalla propria conoscenza",
+    )
+    riapertura = (
+        "fase più bassa",
+        "da rifare",
+        "se la scaletta approvata cita passi della versione superata, riaprire anche la scaletta",
+        "una lezione non avanza mai per effetto di una correzione",
+    )
+    caricamento_verifiche = (
+        "il portale non consente di caricare il json delle verifiche",
+        "il json è caricato da chi gestisce il collegamento tecnico a presenta",
+        "lo staff inserisce le domande a mano nel portale partendo dalla banca word",
+    )
+    frasi_per_file = {
+        "README.md": caricamento_verifiche,
+        "riferimenti/regole-di-scrittura.md": privacy + riscontri,
+        "skills/fonti-da-webinar/SKILL.md": privacy + riscontri,
+        "skills/scalette/SKILL.md": (
+            "«benvenuto» in posizione 1 e «conclusione» in ultima posizione",
+            "includendo il parlato di entrambe nella durata approvata",
+        ),
+        "skills/redazione/SKILL.md": (
+            "togliere o rendere generici tutti i dati personali di terzi",
+            "la slide 1 (copertina) è senza parlato",
+            "scrivere due blocchi separati",
+            "il saluto iniziale solo in «benvenuto» e i saluti finali solo in «conclusione»",
+            "contare le parole pronunciate anche in «benvenuto» e «conclusione»",
+        ),
+        "skills/domande/SKILL.md": caricamento_verifiche + (
+            "togliere o rendere generici tutti i dati personali di terzi",
+            "aggiunge «benvenuto» in posizione 1 e «conclusione» in ultima posizione",
+        ),
+        "skills/controlli/SKILL.md": (
+            "verificare l’assenza di dati personali di terzi",
+            "includendo il parlato di «benvenuto» e «conclusione»",
+            "se il merito non è stato eseguito, il verbale ha esito «non concluso»",
+            "non è approvabile e la lezione resta in `controlli`",
+        ),
+        "skills/pacchetto-presenta/SKILL.md": caricamento_verifiche + (
+            "aggiunge «benvenuto» in posizione 1 e «conclusione» in ultima posizione",
+            "se manca l’approvazione del comitato per la lezione",
+            "se i file approvati non sono in `04 archivio`, fermarsi prima di preparare il pacchetto",
+            "indicare allo staff quale approvazione o quali file mancano",
+        ),
+        "riferimenti/stato-corso.md": riapertura,
+        "skills/regia-corso/SKILL.md": riapertura,
+    }
+    for percorso, frasi in frasi_per_file.items():
+        file = PLUGIN / percorso
+        try:
+            testo = " ".join(file.read_text(encoding="utf-8").casefold().split())
+        except (OSError, UnicodeError) as errore:
+            errori.append(f"{nome_relativo(file)}: {errore}")
+            continue
+        for frase in frasi:
+            if frase not in testo:
+                errori.append(f"{nome_relativo(file)}: manca la frase chiave «{frase}»")
+
+
+def verifica_parole(errori):
+    try:
+        termini = LISTA_VIETATA.read_text(encoding="utf-8").splitlines()
+    except FileNotFoundError:
+        print("elenco locale delle parole vietate assente: controllo saltato")
+        return
+    except (OSError, ValueError) as errore:
+        errori.append(f"{nome_relativo(LISTA_VIETATA)}: {errore}")
+        return
+
+    alternative = [r"\s+".join(map(re.escape, termine.split())) for termine in termini if termine.strip()]
+    if not alternative:
+        errori.append(f"{nome_relativo(LISTA_VIETATA)}: lista vuota")
+        return
+    vietate = re.compile(r"(?<!\w)(?:" + "|".join(alternative) + r")(?!\w)", re.IGNORECASE)
+    for cartella, sottocartelle, file_nella_cartella in os.walk(RADICE):
+        sottocartelle[:] = sorted(nome for nome in sottocartelle if nome not in {".git", "__pycache__"})
+        for nome in sorted(file_nella_cartella):
+            file = Path(cartella) / nome
+            if file == LISTA_VIETATA or file.is_symlink():
+                continue
+            try:
+                contenuto = file.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
+            except OSError as errore:
+                errori.append(f"{nome_relativo(file)}: {errore.strerror}")
+                continue
+            occorrenza = vietate.search(contenuto)
+            if occorrenza:
+                riga = contenuto.count("\n", 0, occorrenza.start()) + 1
+                errori.append(f"{nome_relativo(file)}:{riga}: termine vietato «{occorrenza[0]}»")
+
+
+def main():
+    errori = []
+    verifica_manifesti(errori)
+    cartella_skill = PLUGIN / "skills"
+    skill_presenti = {file.parent.name for file in cartella_skill.glob("*/SKILL.md") if file.is_file()}
+    for nome in sorted(SKILL_ATTESE - skill_presenti):
+        errori.append(f"manca la skill {nome} (SKILL.md)")
+    for nome in sorted(skill_presenti):
+        verifica_skill(cartella_skill / nome / "SKILL.md", errori)
+    verifica_regole_essenziali(errori)
+    verifica_parole(errori)
+    if errori:
+        for errore in errori:
+            print(errore, file=sys.stderr)
+        return 1
+    print("tutto a posto")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

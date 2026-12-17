@@ -1,0 +1,56 @@
+# Stato del corso
+
+Conservare `stato-corso` alla radice della cartella del corso come documento leggibile o file Markdown. Usarlo come registro condiviso fra le chat e gli operatori.
+
+## Modello
+
+- **Corso** · Titolo e collegamento alla cartella di Drive
+- **Partenza** · `testi` oppure `webinar`
+- **Revisione del registro** · Numero progressivo, data e ora con fuso orario
+- **Chi approva** · Persone incaricate dallo staff per le varie fasi e referente del comitato scientifico
+- **Nome del relatore: autorizzato da [nome e cognome], il [data]** · Compilare dopo l’autorizzazione esplicita di una persona dell’elenco «Chi approva» e rileggere prima di ogni lezione successiva. In assenza di un’autorizzazione valida, usare «relatore» nei materiali.
+- **Materiali e impostazioni** · Collegamento al modello PowerPoint, quantità di domande per modulo, soglia di superamento del corso, avatar e voce quando confermati
+
+### Materiali esistenti
+
+| Materiale e ambito | File o link e versione | Approvato da / il | Uso concordato |
+| --- | --- | --- | --- |
+| [programma, syllabus o dispensa] | [file o link e versione] | [nome e cognome e data dell’approvazione, se esiste] | [per la dispensa, usare com’è, correggere o usare come fonte] |
+
+Conservare il collegamento alla versione già approvata. Se si concorda una correzione, registrarla come nuova versione quando viene approvata.
+
+### Fonti
+
+| Codice | Titolo e versione | File o link | Pagine, sezioni o intervalli letti | Esito e punti da verificare |
+| --- | --- | --- | --- | --- |
+| F01 | [titolo, v01] | [file o link] | [intervalli esatti] | [integrale o parziale, lacune] |
+
+Assegnare un codice stabile a ogni fonte. Per una versione corretta conservare il codice e aggiungere la nuova versione alla tabella. Per un webinar identificare il video con `L<n>` e annotarne il collegamento e la versione, anche se il video rimane fuori da `01 Fonti`.
+
+### Avanzamento
+
+| Ambito | Fase corrente | Esito | Ultima fase approvata | Approvata da / il / file | Fonti e versioni | Attività o rilievi |
+| --- | --- | --- | --- | --- | --- | --- |
+| Corso | `programma` | Approvata | `programma` | [nome e cognome] / [data e ora] / [programma v01] | F01 v01, F02 v01 | — |
+| M01 · [titolo] | `piano` | Approvata | `piano` | [nome e cognome] / [data e ora] / [syllabus v01] | F01 v01 | — |
+| M01-L01 · [titolo] | `scaletta` | Da approvare | `piano` | [nome e cognome] / [data e ora] / [syllabus v01] | F01 v01 | [scaletta v01 da approvare] |
+
+Tenere una riga per il corso, per ogni modulo e per ogni lezione. Usare `fonti`, `programma`, `piano`, `scaletta`, `scrittura`, `controlli`, `comitato`, `audio`, `video` come valori di fase. La fase è quella corrente per l’ambito, con esito «Da approvare», «Approvata», «Da rifare» o «non concluso» per i controlli incompleti. Quando si apre una nuova fase, mantenere nella riga l’ultima approvazione valida per quell’ambito, anche se proviene dal corso o dal modulo. Riportare fase, nome e cognome, data e ora, file e versione. Conservare le approvazioni nello storico. Se una fase ha più file, elencarli tutti oppure indicare l’indice versionato che li identifica tutti.
+
+In «Fonti e versioni» registrare le fonti effettivamente usate da ogni lezione con codice e versione. Mantenere ogni coppia di codice e versione finché è usata da un elaborato corrente della lezione. Annotare in «Attività o rilievi» le lavorazioni e i punti in sospeso. Se il registro ha ancora le colonne del modello precedente, ricavare le approvazioni valide dallo storico e dai campi di approvazione, e recuperare codici e versioni dalla colonna delle attività o dai materiali della lezione.
+
+### Storico
+
+| Data e ora | Ambito e fase | Evento | Persona | File e versione | Nota |
+| --- | --- | --- | --- | --- | --- |
+| [data e ora] | [corso, modulo o lezione e fase] | [approvazione, correzione, riapertura] | [nome e cognome] | [file e versione precisi] | [eventuale motivazione] |
+
+## Regole di avanzamento
+
+1. Prima di iniziare una fase, leggere lo stato più recente e verificare i prerequisiti per l’ambito richiesto. `fonti` e `programma` fanno da riferimento per l’intero corso. `piano` corrisponde al syllabus e si approva per modulo. `scaletta` e `scrittura` procedono per lezione. Una banca domande parziale si può approvare nella `scrittura` della lezione a cui si riferisce. Il modulo resta in `scrittura` finché la banca completa è approvata. I `controlli` coprono le lezioni e la banca domande interessate. Un verbale con esito «non concluso» lascia la lezione in `controlli` e sospende l’approvazione del verbale. Il `comitato` approva le versioni esaminate. `audio` e `video` si registrano per lezione dopo il comitato.
+2. Se l’elenco «Chi approva» è vuoto, chiedere allo staff di compilarlo prima di registrare approvazioni. Alla fine di ogni fase chiedere all’incaricato un’approvazione esplicita per ambito, fase e versione dei file. Confrontare il nome di chi approva con gli incaricati per la fase elencati in «Chi approva». Se il nome non è fra gli incaricati per quella fase, segnalarlo e non registrare l’approvazione. Registrare nome e cognome della persona, data e ora, file e versione nello stato e nello storico. Per l’uso del nome del relatore, verificare che la persona che lo autorizza figuri in «Chi approva». Se ci sono dubbi sull’ambito della conferma o sul nome, chiedere di precisarli. Una bozza, un silenzio o una richiesta di modifiche lasciano la fase in attesa. Avanzare dopo aver verificato che lo stato aggiornato sia disponibile in Drive.
+3. Se Claude può modificare lo stato, aggiornare la versione corrente. Se non può, produrre un nuovo file come `stato-corso-20261217-153000-r003.md` con data, ora e revisione progressiva, così due aggiornamenti nello stesso giorno restano distinguibili. In caso di sola lettura chiedere allo staff di salvare il file nella cartella e confermarlo. Dalla prima versione datata in poi leggere il file con la revisione più recente, verificando data e ora prima di aggiornarlo. Se due copie divergono, chiedere allo staff quale adottare e lasciare l’avanzamento sospeso in quel punto.
+4. Quando una fonte viene corretta, registrare la nuova versione. Individuare in «Fonti e versioni» ogni lezione che usa la versione precedente e riportarla alla fase più bassa fra quella in cui si trova e `scrittura`, con esito «Da rifare». Se la scaletta approvata cita passi della versione superata, riaprire anche la scaletta e ripartire da `scaletta` se la lezione era oltre quella fase. Una lezione non avanza mai per effetto di una correzione. Riaprire le verifiche, i controlli, le approvazioni del comitato e i pacchetti derivati coinvolti. Annotare la riapertura nello storico. Conservare file, esiti e approvazioni precedenti, marcando come superati quelli della fase riaperta e delle fasi successive coinvolte. Aggiornare l’ultima fase approvata e i suoi estremi in base alle approvazioni ancora valide. Se la correzione richiede modifiche a titoli o durate approvati, sottoporre anche la nuova versione del programma ad approvazione prima di usarla.
+5. In `audio` annotare l’approvazione del pacchetto da consegnare a Presenta come evento distinto. Registrare poi l’autorizzazione dello staff a consumare crediti e attendere la conferma del suo esito per passare a `video`. Per il video registrare una conferma separata dello staff e il file o collegamento del risultato quando disponibile. Le generazioni avvengono a cura dello staff nel portale.
+
+Per una correzione ai materiali emersa nei controlli o in comitato, riaprire `scrittura` negli ambiti interessati. Far approvare la versione corretta dallo staff e ripetere i controlli pertinenti prima di sottoporla al comitato. Se la correzione modifica titoli o durate, ripartire dall’approvazione del programma.

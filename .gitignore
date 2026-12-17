@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.docx
+*.pptx
+*.pdf
+dati-cliente/
+/scripts/parole-vietate.locale.txt
