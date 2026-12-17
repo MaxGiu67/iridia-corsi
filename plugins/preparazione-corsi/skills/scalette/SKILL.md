@@ -18,7 +18,7 @@ scrivere per darla, con ambito, file e versione.
 1. Leggere il registro `stato-corso` su Drive (vedi «Stato del corso», più sotto), il programma approvato e il syllabus approvato del modulo. Riprendere per ogni lezione titolo, codice, obiettivi pertinenti e durata. Se nello stato manca il tema in uso, seguire «Tema del cliente» più sotto per trovarlo e registrarlo.
 2. Scrivere obiettivi osservabili, sequenza didattica ed esempi. Distribuire i minuti fra «Benvenuto», spiegazione, esempio o attività e «Conclusione». Presenta aggiunge queste due scene con avatar al caricamento del PowerPoint. Prevedere «Benvenuto» in posizione 1 e «Conclusione» in ultima posizione, includendo il parlato di entrambe nella durata approvata. Riservare il saluto iniziale a «Benvenuto» e i saluti finali a «Conclusione».
 3. Stimare una slide ogni 60–90 secondi sul tempo parlato assegnato alle slide del PowerPoint. Contare solo le slide con parlato, escludendo la copertina e l’eventuale slide finale di contatti, entrambe senza parlato. Le due scene di Presenta hanno un tempo a parte. Arrotondare a un numero intero adatto alla durata, con almeno una slide con parlato. Motivare gli scostamenti mantenendo il totale approvato.
-4. Per ogni slide indicare numero del PowerPoint, argomento, tempo, obiettivo, eventuale esempio e fonte con versione e posizione secondo «Regole di scrittura». Nella colonna «Componente» indicare il nome esatto del componente del catalogo «Slide e infografiche» più sotto. Sceglierlo in base all’obiettivo didattico e al tema registrato. Usare lo stesso componente per al massimo due slide consecutive, salvo motivazione riportata nella scaletta. Numerare il PowerPoint a partire dalla copertina come slide 1 e riportare in due voci separate i tempi delle scene di Presenta. Distinguere il tempo parlato dalle eventuali pause o attività. Segnalare i punti «da verificare» e precisare cosa serve prima della redazione.
+4. Per ogni slide indicare numero del PowerPoint, argomento, tempo, obiettivo, eventuale esempio e fonte con versione e posizione secondo «Regole di scrittura». Nella colonna «Componente» indicare il tipo di slide previsto. Sceglierlo in base all’obiettivo didattico e al tema registrato, usando come guida i «Tipi di slide suggeriti» in «Slide e infografiche». Usare lo stesso tipo per al massimo due slide consecutive, salvo motivazione riportata nella scaletta. Numerare il PowerPoint a partire dalla copertina come slide 1 e riportare in due voci separate i tempi delle scene di Presenta. Distinguere il tempo parlato dalle eventuali pause o attività. Segnalare i punti «da verificare» e precisare cosa serve prima della redazione.
 5. Salvare le scalette versionate in Word (`.docx`) in `02 Lavoro` secondo le indicazioni della sezione «Cartella del corso su Google Drive» più sotto. Chiedere approvazione per le singole lezioni e registrare per ciascuna nome e cognome, data e ora, file e versione. Consegnare alla redazione soltanto le scalette approvate.
 
 <!-- inizio regole comuni: generato da scripts/sincronizza.py -->
@@ -175,13 +175,30 @@ Se il connettore non consente una scrittura o una copia, consegnare allo staff i
 
 ## Slide e infografiche
 
+Per creare il PowerPoint, usare la skill `pptx` di Claude disponibile nell’ambiente e seguirne le indicazioni di design e di controllo visivo. Applicare anche le regole qui sotto per le videolezioni.
+
 ### Formato e aree riservate
 
-- Impostare il PowerPoint in formato 16:9, 13,333 × 7,5 pollici. Le coordinate del catalogo partono dall’angolo in alto a sinistra. Adattarle al modello e alla zona avatar indicata dal tema.
-- A 1920×1080 l’avatar circolare ha un diametro di 250 px. Riservare lo spazio nell’angolo inferiore indicato dal tema, con il cerchio a 30 px dal bordo laterale e a 50 px dal fondo. Per l’avatar rettangolare riservare in alto a destra il 25% della larghezza della slide (480 px, circa 3,33 pollici). Usare l’altezza indicata nel tema o, se assente, 360 px (rapporto 4:3).
-- Lasciare la zona avatar e la fascia inferiore di 120 px per i sottotitoli libere da testo ed elementi importanti. A 1920×1080 la fascia parte da y = 960 px, circa 6,67 pollici. Applicare entrambe le riserve quando le aree si intersecano.
-- Usare titoli da 36–44 pt e corpo da 22–28 pt. Tenere tutti i testi ad almeno 20 pt. Sviluppare una sola idea per slide e usare al massimo sei righe di corpo, contando gli a capo effettivi. Accorciare il testo o distribuirlo su più slide nella scaletta mantenendo la durata approvata. Se la scaletta è già approvata, sottoporre la nuova versione allo staff prima di usarla.
-- Disegnare le icone con forme native semplici, anche quando riproducono un simbolo Unicode. Usare lo stesso spessore di tratto e lo stesso colore per le icone della slide. Affiancare un’etichetta o un simbolo a ogni distinzione affidata al colore. Usare il logo fornito dal cliente. Evitare immagini scaricate. In questa versione non si generano illustrazioni. Se serve un supporto visivo, usare uno schema con forme native basato sulle fonti.
+- Impostare il PowerPoint in formato 16:9, 13,333 × 7,5 pollici, e riservare la zona avatar indicata dal tema.
+- A 1920×1080 l’avatar circolare ha un diametro di 250 px. Riservare lo spazio nell’angolo inferiore indicato dal tema, con il cerchio a 30 px dal bordo laterale e a 50 px dal fondo. Per l’avatar rettangolare riservare in alto a destra il 25% della larghezza della slide (480 px). Usare l’altezza indicata nel tema o, se assente, 360 px (rapporto 4:3).
+- A 1920×1080 lasciare la zona avatar e la fascia inferiore di 120 px per i sottotitoli libere da testo ed elementi importanti. Applicare entrambe le riserve quando le aree si intersecano.
+
+### Tipografia, spazio e composizione
+
+| Ruolo | Dimensione |
+| --- | --- |
+| Titolo di copertina | 72–96 pt |
+| Titolo di sezione | 54–72 pt |
+| Titolo di slide | 44–54 pt |
+| Corpo grande | 32–36 pt |
+| Corpo | 24–28 pt |
+
+- Tenere tutti i testi ad almeno 20 pt, comprese didascalie ed etichette. Usare al massimo due famiglie di caratteri e quattro dimensioni per lezione. Riutilizzare la stessa dimensione per più ruoli quando gli intervalli lo consentono. Usare un’interlinea da 1,1 a 1,5.
+- A 1920×1080 prevedere margini di 100–120 px, 60–80 px sotto il titolo, 40–60 px tra sezioni e 20–30 px di spazio interno agli elementi. Adattare le spaziature alla composizione rispettando le aree riservate.
+- Sviluppare una sola idea per slide e usare al massimo sei righe di corpo, contando gli a capo effettivi. Accorciare il testo o distribuirlo su più slide nella scaletta mantenendo la durata approvata. Se la scaletta è già approvata, sottoporre la nuova versione allo staff prima di usarla.
+- Usare un contrasto di almeno 4,5:1 rispetto al fondo effettivo e il colore d’accento solo per evidenziare. Accompagnare il colore con una parola, un simbolo o una forma quando comunica un significato.
+- Variare il tipo di slide secondo l’obiettivo didattico. Usare schede con icona in cerchio, etichette di sezione a pillola, sequenze a frecce o a nastro, numeri e lettere grandi e confronti con simbolo e parola quando aiutano a leggere il contenuto.
+- Disegnare le icone con forme native semplici e mantenere coerenti tratto e colore. Usare il logo fornito dal cliente. Evitare immagini scaricate. In questa versione non si generano illustrazioni. Se serve un supporto visivo, usare uno schema con forme native basato sulle fonti.
 
 ### Tema del cliente
 
@@ -200,28 +217,26 @@ Se il tema manca e il registro non ne indica uno in uso, adottare il tema **Neut
 
 Alla prima adozione compilare «Tema slide in uso» con nome, file o collegamento, versione e posizione dell’avatar. Per il tema neutro indicare questo riferimento al posto del file Drive. Per sostituire il tema o adottarne una nuova versione, ottenere l’approvazione esplicita di una persona incaricata in «Chi approva» prima di aggiornare il registro. Annotare nello storico chi ha approvato, quando e quale versione. Fino a quel momento usare la versione registrata. Se la presenza del tema su Drive non è verificabile o la versione registrata non è accessibile, chiedere allo staff il file pertinente.
 
-### Catalogo dei componenti
+### Tipi di slide suggeriti
 
-Le posizioni sono indicative e in pollici. Se un elemento entra nella zona avatar o nella fascia sottotitoli, spostarlo o semplificare il contenuto. Tenere il titolo in genere a x = 0,7 e y = 0,9, con larghezza fino a 8,8. Allineare forme e testi su una griglia e mantenere margini coerenti fra le slide.
-
-| Componente | Quando usarlo | Struttura, posizione e regole |
-| --- | --- | --- |
-| Copertina | Presentare corso, modulo e lezione. | Collocare corso e modulo a x = 0,7 e y = 0,6, il titolo a x = 0,7 e y = 1,4, ed eventuali argomenti o logo verso y = 3,8. Limitare il titolo a due righe e rendere chiara la gerarchia di lettura. |
-| Etichetta di segmento e titolo | Introdurre una sezione o dare risalto al concetto centrale. | Collocare l’etichetta a x = 0,7 e y = 0,5 e il titolo a x = 0,7 e y = 1,1. Evidenziare una sola parola chiave con il colore d’accento e mantenere leggibile tutto il titolo. |
-| Citazione o definizione su fascia | Evidenziare una formulazione da ricordare. | Inserire una fascia a x = 0,7 e y = 2,7, larga fino a 11,9. Mettere in evidenza il testo breve e riportare sotto l’attribuzione o il termine definito. Distinguere citazione testuale e parafrasi e indicare il passo nelle note. |
-| Confronto a due colonne | Confrontare alternative come errore e pratica corretta o mito e realtà. | Affiancare due colonne a x = 0,7 e x = 6,85 da y = 2,7, larghe circa 5,75 ciascuna. Allineare gli aspetti confrontati. Intestare ciascuna colonna con un simbolo e una parola, per esempio `× Errore` e `✓ Corretto`. |
-| Griglia 2×2 di schede | Presentare quattro elementi di pari importanza. | Collocare le schede a x = 0,7 e x = 6,85, su due righe a y = 2,65 e y = 4,0. Dare a ciascuna scheda un’icona nativa, un titolo breve e una spiegazione sintetica. Uniformare misure e spaziature. |
-| Numero grande o sequenza con frecce | Mettere in evidenza un valore, una soglia o la relazione fra più valori. | Centrare il valore unico verso x = 6,65 e y = 2,8. Per tre valori usare centri indicativi a x = 2,5, 6,65 e 10,8 e collocare le frecce tra i valori. Mostrare unità o significato di ogni numero. Usare le frecce solo quando indicano un ordine sostenuto dalla fonte. |
-| Passi numerati in orizzontale | Spiegare un procedimento da seguire in ordine. | Distribuire i passi da sinistra a destra tra x = 0,7 e x = 12,6 a partire da y = 2,7. Usare per ogni passo un numero e un breve titolo che inizi con un verbo. Suddividere i procedimenti lunghi nella scaletta. |
-| Tabella sintetica | Consentire il confronto di pochi dati per attributi comuni. | Collocare la tabella a x = 0,7 e y = 2,7 con larghezza fino a 11,9. Mostrare intestazioni e unità pertinenti. Usare poche righe e colonne e mantenere allineati i valori comparabili. |
-| Schema con forme | Spiegare parti, posizioni o relazioni che il testo da solo rende difficili da seguire. | Usare un’area indicativa da x = 0,7 a x = 12,6 e da y = 2,7 a y = 5,3. Costruire lo schema con forme, etichette e connettori nativi. Usare solo dati e relazioni presi dalla fonte, senza completare a intuito i dettagli mancanti. |
-| Riepilogo in tre colonne | Consolidare i punti chiave e anticipare la lezione successiva. | Collocare le colonne a x = 0,7, 4,8 e 8,9 da y = 2,7, con un titolo e un punto chiave ciascuna. Collocare l’anticipazione verso y = 5,1. Prendere il titolo o argomento della lezione successiva dal programma approvato. |
+| Tipo di slide | Quando usarlo |
+| --- | --- |
+| Copertina | Presentare corso, modulo e lezione. |
+| Etichetta di segmento e titolo | Introdurre una sezione con un’etichetta breve o dare risalto al concetto centrale. |
+| Citazione o definizione su fascia | Evidenziare una formulazione breve da ricordare, con l’attribuzione o il termine definito. |
+| Confronto a due colonne | Affiancare due alternative sugli stessi aspetti, per esempio errore e pratica corretta. |
+| Griglia 2×2 di schede | Presentare quattro elementi di pari importanza, ognuno con un’icona e poche parole. |
+| Numero grande o sequenza con frecce | Dare risalto a un valore o a una soglia, indicandone l’unità, oppure mostrare più valori nell’ordine attestato dalla fonte. |
+| Passi numerati in orizzontale | Spiegare un procedimento breve da seguire in ordine. |
+| Tabella sintetica | Confrontare pochi dati per attributi comuni, con intestazioni e unità pertinenti. |
+| Schema con forme | Spiegare parti, posizioni o relazioni documentate dalla fonte. |
+| Riepilogo in tre colonne | Consolidare tre punti chiave ed eventualmente anticipare la lezione successiva dal programma approvato. |
 
 ### Dalla scaletta alla verifica del PowerPoint
 
-1. Per ogni slide della scaletta scegliere il componente adatto all’obiettivo didattico e dichiararlo nella colonna «Componente». Usare lo stesso componente per al massimo due slide consecutive, salvo motivazione annotata nella scaletta. Le scene che Presenta aggiunge hanno voci a parte.
-2. Nella chat del cliente, creare il file `.pptx` con gli strumenti di creazione dei file disponibili. Partire dal modello del cliente quando presente e adattare le composizioni al tema in uso e alle aree riservate. Applicare i caratteri di riserva quando quelli indicati dal tema non sono disponibili. Costruire testo, schemi e icone come elementi nativi modificabili. Seguire numeri e sequenza della scaletta e conservare titolo e durata del programma.
+1. Per ogni slide, indicare nella colonna «Componente» il tipo di slide previsto in base all’obiettivo didattico. Usare come guida i tipi suggeriti e prevedere lo stesso tipo per al massimo due slide consecutive, salvo motivazione annotata nella scaletta. Le scene che Presenta aggiunge hanno voci a parte.
+2. Nella chat del cliente, creare il file `.pptx` seguendo la skill `pptx`. Partire dal modello del cliente quando presente e adattare le composizioni al tema in uso e alle aree riservate. Applicare i caratteri di riserva del tema quando servono, entro il limite di due famiglie. Costruire testo, schemi e icone come elementi nativi modificabili. Seguire tipi, numeri e sequenza della scaletta e conservare titolo e durata del programma.
 3. Riportare nelle note della slide la fonte di ogni elemento visivo con contenuto. Associare il rimando, con versione e passo, all’etichetta o alla posizione dell’elemento. Marcare gli esempi aggiunti come «esempio redazionale» e citare il riscontro per le eventuali affermazioni fattuali. Riportare nelle note della copertina la versione del tema e la posizione dell’avatar usate per il file.
-4. Aprire il PowerPoint o convertirlo in immagini e ispezionare ogni slide. Verificare che il testo sia leggibile senza tagli o sovrapposizioni e che zona avatar e fascia sottotitoli siano libere. Controllare le dimensioni minime nel file e il contrasto di testi, icone e dati rispetto al fondo effettivo. Accertare che il colore sia sempre accompagnato da parole, simboli o forme quando comunica un significato. Elencare l’esito e gli eventuali rilievi per slide, indicando file e versione. Se non è possibile vedere le slide, dichiararlo e chiedere allo staff di eseguire la verifica, indicando i controlli in sospeso.
+4. Ispezionare ogni slide seguendo la verifica visiva della skill `pptx`. Verificare che il testo sia leggibile senza tagli o sovrapposizioni e che zona avatar e fascia sottotitoli siano libere. Controllare nel file la dimensione minima del testo e i limiti di famiglie e dimensioni nell’intera lezione. Verificare il contrasto di testi, icone e dati rispetto al fondo effettivo e accertare che il colore sia accompagnato da parole, simboli o forme quando comunica un significato. Elencare l’esito e gli eventuali rilievi per slide, indicando file e versione. Se non è possibile vedere le slide, dichiararlo e chiedere allo staff di eseguire la verifica, indicando i controlli in sospeso.
 
 <!-- fine regole comuni -->
