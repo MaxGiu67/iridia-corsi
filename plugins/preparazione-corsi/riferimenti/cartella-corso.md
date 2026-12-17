@@ -17,7 +17,7 @@ Conservare nella cartella del corso e nelle sue sottocartelle solo i materiali d
 | `02 Lavoro` | Inventario, programma, syllabus, scalette, dispense di lavoro con rimandi alle fonti, slide, copioni, banca domande, verbali di controllo e pacchetti per Presenta. Se serve, raggruppare i file in sottocartelle per modulo e lezione. |
 | `03 Comitato` | Indice dei materiali per la revisione scientifica, copie delle versioni inviate con i rimandi alle fonti, verbale del comitato e nuove versioni delle correzioni ricevute. |
 | `04 Archivio` | Copie delle versioni approvate dal comitato, con il relativo indice e verbale, e dispense per i corsisti prodotte dopo l’approvazione, collegate alla versione approvata. Conservare anche le versioni già archiviate che diventano superate e indicarne lo stato nell’indice. |
-| `stato-corso` | Registro alla radice con fonti, fasi e approvazioni. Tenere qui anche le revisioni datate se occorre creare un nuovo file. |
+| `stato-corso` | Registro alla radice con fonti, fasi e approvazioni (vedi «Stato del corso»). Tenere qui anche le revisioni datate se occorre creare un nuovo file. |
 
 Usare nomi che mostrino l’ambito, il tipo di materiale e la versione, per esempio `M01-L02-slide-v02.pptx`, `M01-domande-v01.json` o `F03-L02-fonte-pulita-v02.md`. Assegnare un nuovo nome e una nuova versione ai file corretti, anche se la correzione arriva da una persona. Usare link diretti e nomi dei file nell’indice e nel registro, così è possibile ritrovare la versione esatta.
 

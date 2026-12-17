@@ -1,40 +1,61 @@
 #!/usr/bin/env python3
-"""Copia in ogni skill i riferimenti Markdown che cita."""
+"""Rigenera il blocco delle regole comuni in ogni skill."""
 
+import re
 import sys
-from shutil import copyfile
-
-from verifica import PLUGIN, fonte_riferimento, leggi_frontmatter, nome_relativo, percorsi_citati
+from pathlib import Path
 
 
-def sincronizza_skill(file):
-    campi, corpo = leggi_frontmatter(file.read_text(encoding="utf-8").splitlines())
-    riferimenti = set(percorsi_citati([campi.get("description", ""), *corpo]))
-    copiate = 0
-    for percorso in sorted(riferimenti):
-        if ".." in percorso.parts:
-            raise ValueError(f"percorso con «../» vietato «{percorso}»")
-        fonte = fonte_riferimento(percorso)
-        if fonte is None:
-            continue
-        copia = file.parent / percorso
-        if copia.is_symlink() or not copia.resolve().is_relative_to(file.parent):
-            raise ValueError(f"destinazione non valida «{nome_relativo(copia)}»")
-        copia.parent.mkdir(parents=True, exist_ok=True)
-        copyfile(fonte, copia)
-        copiate += 1
-    return copiate
+RADICE = Path(__file__).resolve().parents[1]
+PLUGIN = RADICE / "plugins" / "preparazione-corsi"
+INIZIO_BLOCCO = "<!-- inizio regole comuni: generato da scripts/sincronizza.py -->"
+FINE_BLOCCO = "<!-- fine regole comuni -->"
+RIFERIMENTI = ("stato-corso.md", "cartella-corso.md", "regole-di-scrittura.md")
+TITOLO = re.compile(r"^(#{1,5})(?=[ \t])", re.MULTILINE)
+
+
+def genera_blocco():
+    sezioni = [INIZIO_BLOCCO]
+    for nome in RIFERIMENTI:
+        fonte = PLUGIN / "riferimenti" / nome
+        testo = fonte.read_text(encoding="utf-8").rstrip("\n")
+        sezioni.append(TITOLO.sub(r"#\1", testo))
+    sezioni.append(FINE_BLOCCO)
+    return "\n\n".join(sezioni).splitlines()
+
+
+def sincronizza_skill(file, blocco):
+    if file.is_symlink() or not file.resolve().is_relative_to(PLUGIN / "skills"):
+        raise ValueError("destinazione non valida")
+
+    testo = file.read_text(encoding="utf-8")
+    righe = testo.splitlines()
+    if INIZIO_BLOCCO in righe or FINE_BLOCCO in righe:
+        if righe.count(INIZIO_BLOCCO) != 1 or righe.count(FINE_BLOCCO) != 1 or righe[-1] != FINE_BLOCCO:
+            raise ValueError("marcatori delle regole comuni non validi o blocco fuori coda")
+        righe = righe[:righe.index(INIZIO_BLOCCO)]
+
+    corpo = "\n".join(righe).rstrip("\n")
+    aggiornato = corpo + "\n\n" + "\n".join(blocco) + "\n"
+    if aggiornato != testo:
+        file.write_text(aggiornato, encoding="utf-8")
 
 
 def main():
-    totale = 0
-    for file in sorted((PLUGIN / "skills").glob("*/SKILL.md")):
+    try:
+        blocco = genera_blocco()
+    except (OSError, ValueError) as errore:
+        print(f"Regole comuni: {errore}", file=sys.stderr)
+        return 1
+
+    skill = sorted((PLUGIN / "skills").glob("*/SKILL.md"))
+    for file in skill:
         try:
-            totale += sincronizza_skill(file)
+            sincronizza_skill(file, blocco)
         except (OSError, ValueError) as errore:
-            print(f"{nome_relativo(file)}: {errore}", file=sys.stderr)
+            print(f"{file.relative_to(RADICE)}: {errore}", file=sys.stderr)
             return 1
-    print(f"Copie sincronizzate: {totale}")
+    print(f"Blocchi sincronizzati: {len(skill)}")
     return 0
 
 

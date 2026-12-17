@@ -17,7 +17,7 @@ L’installazione nell’app Claude è ancora da verificare.
 
 ## Manutenzione dei riferimenti
 
-Modifica i documenti comuni in [riferimenti](plugins/preparazione-corsi/riferimenti). Dalla radice del catalogo, rigenera le copie incluse nelle skill e verificane la corrispondenza con gli originali.
+Modifica i documenti comuni in [riferimenti](plugins/preparazione-corsi/riferimenti). Dalla radice del catalogo, rigenera i blocchi in coda agli `SKILL.md` e verificane la corrispondenza con gli originali.
 
 ```sh
 python3 scripts/sincronizza.py

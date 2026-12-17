@@ -5,28 +5,26 @@ import json
 import os
 import re
 import sys
+from html import unescape
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import urlsplit
 
+from sincronizza import FINE_BLOCCO, INIZIO_BLOCCO, PLUGIN, RADICE, genera_blocco
 
-RADICE = Path(__file__).resolve().parents[1]
-PLUGIN = RADICE / "plugins" / "preparazione-corsi"
-CARTELLA_RIFERIMENTI = "riferimenti"
 LISTA_VIETATA = RADICE / "scripts" / "parole-vietate.locale.txt"
 SKILL_ATTESE = {
     "regia-corso", "fonti-da-webinar", "programma", "syllabus", "scalette",
     "redazione", "domande", "controlli", "comitato", "pacchetto-presenta",
 }
 COLLEGAMENTO = re.compile(
-    r"(?:\]\(\s*|^\s*\[[^\]\n]+\]:[ \t]*)(?:<([^>\n]+)>|([^\s)]+))",
+    r"(?:\]\(\s*|^[ \t]{0,3}\[[^\]\n]+\]:\s*)(?:<([^>\n]+)>|([^\s)]+))",
     re.MULTILINE,
 )
-PERCORSO_NEL_TESTO = re.compile(
-    r"(?<![\w:/@.-])(?:[\w.-]+/)*\.\./[\w./-]*|"
-    r"(?<![\w:/@.-])(?:\./)+[\w./-]+|"
-    r"(?<![\w:/@.-])[\w-]+/(?:[\w.-]+/)*[\w-]+\.[\w-]+"
+COLLEGAMENTO_HTML = re.compile(
+    r"<[^<>]+?\s(?:href|src)\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))",
+    re.IGNORECASE,
 )
-CODICE_IN_LINEA = re.compile(r"`([^`\n]+)`")
+AUTOCOLLEGAMENTO_FILE = re.compile(r"<(file:[^<>\s]+)>", re.IGNORECASE)
 SCALARE_TIPIZZATO = re.compile(
     r"null|true|false|~|[-+]?(?:[0-9][0-9_.]*(?:[eE][-+]?[0-9]+)?|"
     r"\.[0-9]+(?:[eE][-+]?[0-9]+)?|0[xob][0-9a-f_]+|\.inf|\.nan)",
@@ -142,38 +140,22 @@ def leggi_frontmatter(righe):
     return campi, righe[fine + 1:]
 
 
-def percorsi_citati(corpo):
-    testo = "\n".join(corpo)
+def collegamenti_locali(testo):
     candidati = {angolare or normale for angolare, normale in COLLEGAMENTO.findall(testo)}
-    testo = COLLEGAMENTO.sub(" ", testo)
-    for codice in CODICE_IN_LINEA.findall(testo):
-        if re.fullmatch(r"\.{0,2}/.+|[\w.-]+(?:/[\w .-]+)+|[\w-]+\.[\w.-]+", codice):
-            candidati.add(codice)
-    testo = CODICE_IN_LINEA.sub(" ", testo)
-    candidati.update(percorso.rstrip(".,") for percorso in PERCORSO_NEL_TESTO.findall(testo))
+    candidati.update(doppio or singolo or libero for doppio, singolo, libero in COLLEGAMENTO_HTML.findall(testo))
+    candidati.update(AUTOCOLLEGAMENTO_FILE.findall(testo))
     for candidato in sorted(candidati):
-        indirizzo = urlsplit(candidato)
-        if not indirizzo.scheme and not indirizzo.netloc and indirizzo.path:
-            percorso = Path(unquote(indirizzo.path))
-            if not percorso.is_absolute():
-                yield percorso
+        destinazione = unescape(candidato).strip()
+        indirizzo = urlsplit(destinazione)
+        if (
+            indirizzo.scheme == "file"
+            or re.match(r"^[a-zA-Z]:", destinazione)
+            or (not indirizzo.scheme and not indirizzo.netloc and indirizzo.path)
+        ):
+            yield candidato
 
 
-def fonte_riferimento(percorso):
-    if percorso.parts[:1] == (CARTELLA_RIFERIMENTI,) and percorso.suffix == ".md":
-        return PLUGIN / percorso
-    return None
-
-
-def verifica_copia(copia, fonte, errori):
-    try:
-        if copia.is_symlink() or copia.read_bytes() != fonte.read_bytes():
-            errori.append(f"{nome_relativo(copia)}: copia diversa dalla fonte «{nome_relativo(fonte)}»")
-    except OSError as errore:
-        errori.append(f"{nome_relativo(copia)}: {errore}")
-
-
-def verifica_skill(file, errori):
+def verifica_skill(file, blocco, errori):
     nome_file = nome_relativo(file)
     try:
         righe = file.read_text(encoding="utf-8").splitlines()
@@ -193,26 +175,20 @@ def verifica_skill(file, errori):
         errori.append(f"{nome_file}: description deve contenere da 1 a 1024 caratteri")
     if len(corpo) > 400:
         errori.append(f"{nome_file}: il corpo ha {len(corpo)} righe, massimo 400")
+    if INIZIO_BLOCCO not in corpo or FINE_BLOCCO not in corpo:
+        errori.append(f"{nome_file}: manca il blocco delle regole comuni")
+    elif blocco and (
+        corpo.count(INIZIO_BLOCCO) != 1
+        or corpo.count(FINE_BLOCCO) != 1
+        or corpo[-len(blocco):] != blocco
+    ):
+        errori.append(f"{nome_file}: blocco delle regole comuni diverso dalla fonte o fuori coda")
+
     try:
-        percorsi = set(percorsi_citati([descrizione, *corpo]))
-        percorsi.update(
-            copia.relative_to(file.parent)
-            for copia in (file.parent / CARTELLA_RIFERIMENTI).rglob("*.md")
-        )
-        for percorso in sorted(percorsi):
-            if ".." in percorso.parts:
-                errori.append(f"{nome_file}: percorso con «../» vietato «{percorso}»")
-                continue
-            copia = file.parent / percorso
-            destinazione = copia.resolve()
-            if not destinazione.is_relative_to(file.parent) or not destinazione.exists():
-                errori.append(f"{nome_file}: percorso relativo non disponibile «{percorso}»")
-                continue
-            fonte = fonte_riferimento(percorso)
-            if fonte is not None:
-                verifica_copia(copia, fonte, errori)
+        for collegamento in collegamenti_locali("\n".join([descrizione, *corpo])):
+            errori.append(f"{nome_file}: collegamento a file locale «{collegamento}»")
     except ValueError as errore:
-        errori.append(f"{nome_file}: percorso non valido ({errore})")
+        errori.append(f"{nome_file}: collegamento non valido ({errore})")
 
 
 def verifica_regole_essenziali(errori):
@@ -289,10 +265,13 @@ def verifica_regole_essenziali(errori):
     for percorso, frasi in frasi_per_file.items():
         file = PLUGIN / percorso
         try:
-            testo = " ".join(file.read_text(encoding="utf-8").casefold().split())
+            testo = file.read_text(encoding="utf-8")
         except (OSError, UnicodeError) as errore:
             errori.append(f"{nome_relativo(file)}: {errore}")
             continue
+        if file.name == "SKILL.md":
+            testo = testo.partition(f"\n{INIZIO_BLOCCO}\n")[0]
+        testo = " ".join(testo.casefold().split())
         for frase in frasi:
             if frase not in testo:
                 errori.append(f"{nome_relativo(file)}: manca la frase chiave «{frase}»")
@@ -335,12 +314,17 @@ def verifica_parole(errori):
 def main():
     errori = []
     verifica_manifesti(errori)
+    try:
+        blocco = genera_blocco()
+    except (OSError, ValueError) as errore:
+        errori.append(f"Regole comuni: {errore}")
+        blocco = None
     cartella_skill = PLUGIN / "skills"
     skill_presenti = {file.parent.name for file in cartella_skill.glob("*/SKILL.md") if file.is_file()}
     for nome in sorted(SKILL_ATTESE - skill_presenti):
         errori.append(f"manca la skill {nome} (SKILL.md)")
     for nome in sorted(skill_presenti):
-        verifica_skill(cartella_skill / nome / "SKILL.md", errori)
+        verifica_skill(cartella_skill / nome / "SKILL.md", blocco, errori)
     verifica_regole_essenziali(errori)
     verifica_parole(errori)
     if errori:

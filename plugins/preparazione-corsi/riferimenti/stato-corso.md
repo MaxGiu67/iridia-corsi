@@ -1,6 +1,6 @@
 # Stato del corso
 
-Conservare `stato-corso` alla radice della cartella del corso come documento leggibile o file Markdown. Usarlo come registro condiviso fra le chat e gli operatori.
+Conservare `stato-corso` alla radice della cartella del corso come documento leggibile o file Markdown (vedi «Cartella del corso su Google Drive»). Usarlo come registro condiviso fra le chat e gli operatori.
 
 ## Modello
 
