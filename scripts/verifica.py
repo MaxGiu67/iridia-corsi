@@ -244,9 +244,8 @@ def verifica_regole_essenziali(errori):
         "skills/controlli/SKILL.md": (
             "verificare l’assenza di dati personali di terzi",
             "includendo il parlato di «benvenuto» e «conclusione»",
-            "se il merito non è stato eseguito, il verbale ha esito «non concluso»",
-            "non è approvabile e la lezione resta in `controlli`",
-            "applicare lo stesso esito se il controllo delle fonti è non concluso o se il controllo della copertura del syllabus non è stato eseguito",
+            "se forma, fonti, copertura del syllabus o merito sono incompleti, registrare «non concluso»",
+            "chiedere allo staff l’approvazione del verbale solo con esito «superato»",
         ),
         "skills/pacchetto-presenta/SKILL.md": caricamento_verifiche + (
             "aggiunge «benvenuto» in posizione 1 e «conclusione» in ultima posizione",
@@ -254,7 +253,15 @@ def verifica_regole_essenziali(errori):
             "se i file approvati non sono in `04 archivio`, fermarsi prima di preparare il pacchetto",
             "indicare allo staff quali file mancano",
         ),
-        "riferimenti/stato-corso.md": riapertura,
+        "riferimenti/stato-corso.md": riapertura + (
+            "riaprire `scrittura` solo per i bloccanti",
+            "| non concluso | almeno un controllo richiesto è incompleto",
+            "| non superato | tutti i controlli richiesti sono conclusi e almeno un rilievo è bloccante",
+            "| superato | tutti i controlli richiesti sono conclusi e nessun rilievo è bloccante",
+            "verificare solo i passaggi modificati, i rilievi bloccanti precedenti e gli effetti sugli altri file",
+            "aggiornare i rimandi della banca mantenendo l’approvazione dei quesiti",
+            "dire in chat quanti passaggi mancano al pacchetto per presenta",
+        ),
         "skills/regia-corso/SKILL.md": riapertura,
     }
     percorsi_approvazioni = ["riferimenti/stato-corso.md"]
