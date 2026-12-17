@@ -18,7 +18,7 @@ L’installazione nell’app Claude è ancora da verificare.
 2. Attiva il connettore Google Drive e verifica di poter accedere alla cartella di lavoro del corso. Abilita l’esecuzione di codice e la creazione di file per ottenere documenti Word e PowerPoint. [Guida a Google Drive](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) · [Guida alla creazione di file](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)
 3. Tieni a disposizione le fonti e il modello PowerPoint da usare per il corso. Per ogni lezione di un webinar, indica il video e il relativo documento «Appunti di Gemini». Individua chi approva le attività dello staff e chi approva i contenuti per il comitato scientifico.
 
-Per chi prepara lo ZIP, comprimi il **contenuto** della cartella del plugin. Lo ZIP deve avere `.claude-plugin/plugin.json`, `skills` e `riferimenti` alla radice. [Formato del pacchetto](https://platform.claude.com/docs/en/manage-claude/plugins-api)
+Per chi prepara lo ZIP, comprimi il **contenuto** della cartella del plugin. Lo ZIP deve avere `.claude-plugin/plugin.json` e `skills` alla radice, con i riferimenti all’interno delle rispettive skill. [Formato del pacchetto](https://platform.claude.com/docs/en/manage-claude/plugins-api)
 
 ## Primo corso
 
@@ -35,4 +35,3 @@ Quando il materiale è pronto, Claude ti chiede di approvare una versione precis
 - Lo staff conferma nel portale la generazione dell’audio di prova e del video, che consumano crediti.
 
 I formati di lavoro sono descritti in [Stato del corso](riferimenti/stato-corso.md), [Cartella del corso](riferimenti/cartella-corso.md) e [Regole di scrittura](riferimenti/regole-di-scrittura.md).
-Se Claude segnala che un riferimento del plugin non è accessibile dalla chat, allega il relativo file oppure condividi il suo collegamento su Drive.

@@ -17,7 +17,7 @@ Conservare `stato-corso` alla radice della cartella del corso come documento leg
 | --- | --- | --- | --- |
 | [programma, syllabus o dispensa] | [file o link e versione] | [nome e cognome e data dell’approvazione, se esiste] | [per la dispensa, usare com’è, correggere o usare come fonte] |
 
-Conservare il collegamento alla versione già approvata. Se si concorda una correzione, registrarla come nuova versione quando viene approvata.
+Conservare il collegamento alla versione già approvata. Chiedere a una persona incaricata per la fase in «Chi approva» di confermare l’approvazione per l’ambito, il file e la versione. Dopo la conferma, riportare l’approvazione anche in «Avanzamento» e nello «Storico», con nome e cognome, data e ora, file e versione. Usare la riga del corso per il programma, quella del modulo per il syllabus e le righe delle lezioni interessate per una dispensa approvata in `scrittura`. Conservare in «Avanzamento» l’ultima approvazione valida per ogni ambito e verificare i prerequisiti prima di avanzare. Se si concorda una correzione, registrarla come nuova versione quando viene approvata.
 
 ### Fonti
 

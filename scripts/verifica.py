@@ -11,6 +11,7 @@ from urllib.parse import unquote, urlsplit
 
 RADICE = Path(__file__).resolve().parents[1]
 PLUGIN = RADICE / "plugins" / "preparazione-corsi"
+CARTELLA_RIFERIMENTI = "riferimenti"
 LISTA_VIETATA = RADICE / "scripts" / "parole-vietate.locale.txt"
 SKILL_ATTESE = {
     "regia-corso", "fonti-da-webinar", "programma", "syllabus", "scalette",
@@ -21,7 +22,8 @@ COLLEGAMENTO = re.compile(
     re.MULTILINE,
 )
 PERCORSO_NEL_TESTO = re.compile(
-    r"(?<![\w:/@.-])(?:\.{1,2}/)+[\w./-]+|"
+    r"(?<![\w:/@.-])(?:[\w.-]+/)*\.\./[\w./-]*|"
+    r"(?<![\w:/@.-])(?:\./)+[\w./-]+|"
     r"(?<![\w:/@.-])[\w-]+/(?:[\w.-]+/)*[\w-]+\.[\w-]+"
 )
 CODICE_IN_LINEA = re.compile(r"`([^`\n]+)`")
@@ -152,9 +154,23 @@ def percorsi_citati(corpo):
     for candidato in sorted(candidati):
         indirizzo = urlsplit(candidato)
         if not indirizzo.scheme and not indirizzo.netloc and indirizzo.path:
-            percorso = unquote(indirizzo.path)
-            if not Path(percorso).is_absolute():
+            percorso = Path(unquote(indirizzo.path))
+            if not percorso.is_absolute():
                 yield percorso
+
+
+def fonte_riferimento(percorso):
+    if percorso.parts[:1] == (CARTELLA_RIFERIMENTI,) and percorso.suffix == ".md":
+        return PLUGIN / percorso
+    return None
+
+
+def verifica_copia(copia, fonte, errori):
+    try:
+        if copia.is_symlink() or copia.read_bytes() != fonte.read_bytes():
+            errori.append(f"{nome_relativo(copia)}: copia diversa dalla fonte «{nome_relativo(fonte)}»")
+    except OSError as errore:
+        errori.append(f"{nome_relativo(copia)}: {errore}")
 
 
 def verifica_skill(file, errori):
@@ -178,10 +194,23 @@ def verifica_skill(file, errori):
     if len(corpo) > 400:
         errori.append(f"{nome_file}: il corpo ha {len(corpo)} righe, massimo 400")
     try:
-        for percorso in percorsi_citati([descrizione, *corpo]):
-            destinazione = (file.parent / percorso).resolve()
-            if not destinazione.is_relative_to(RADICE) or not destinazione.exists():
+        percorsi = set(percorsi_citati([descrizione, *corpo]))
+        percorsi.update(
+            copia.relative_to(file.parent)
+            for copia in (file.parent / CARTELLA_RIFERIMENTI).rglob("*.md")
+        )
+        for percorso in sorted(percorsi):
+            if ".." in percorso.parts:
+                errori.append(f"{nome_file}: percorso con «../» vietato «{percorso}»")
+                continue
+            copia = file.parent / percorso
+            destinazione = copia.resolve()
+            if not destinazione.is_relative_to(file.parent) or not destinazione.exists():
                 errori.append(f"{nome_file}: percorso relativo non disponibile «{percorso}»")
+                continue
+            fonte = fonte_riferimento(percorso)
+            if fonte is not None:
+                verifica_copia(copia, fonte, errori)
     except ValueError as errore:
         errori.append(f"{nome_file}: percorso non valido ({errore})")
 
@@ -236,6 +265,7 @@ def verifica_regole_essenziali(errori):
             "includendo il parlato di «benvenuto» e «conclusione»",
             "se il merito non è stato eseguito, il verbale ha esito «non concluso»",
             "non è approvabile e la lezione resta in `controlli`",
+            "applicare lo stesso esito se il controllo delle fonti è non concluso o se il controllo della copertura del syllabus non è stato eseguito",
         ),
         "skills/pacchetto-presenta/SKILL.md": caricamento_verifiche + (
             "aggiunge «benvenuto» in posizione 1 e «conclusione» in ultima posizione",
