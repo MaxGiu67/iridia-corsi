@@ -5,7 +5,7 @@ di un corso di formazione, dalle fonti (testi o registrazioni di webinar) fino a
 
 I modelli grafici dei clienti non stanno in questo repository: si consegnano a parte.
 
-La versione 0.1.11 prepara una copia del PowerPoint per Presenta con il solo parlato approvato nelle note. Richiede l’approvazione esplicita dello staff per i nuovi temi e le nuove versioni, ricalcola la durata a ogni correzione e porta al comitato i nuovi rilievi minori emersi dopo la prima correzione. Aggiorna le diciture di stato nei file archiviati e semplifica i messaggi sui blocchi dell’ambiente.
+La versione 0.1.12 incorpora negli `SKILL.md` le undici composizioni di `editoriale-v1`, con misure, ruoli dei colori e limiti di parole. La scaletta indica la composizione per nome e la verifica finale la confronta con ogni slide del PowerPoint.
 
 ## Installazione
 

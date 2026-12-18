@@ -1,4 +1,4 @@
-# Specifiche del modulo grafico per videolezioni · 0.1.11
+# Specifiche del modulo grafico per videolezioni · 0.1.12
 
 ## 1. Obiettivo e perimetro
 
@@ -9,8 +9,8 @@ Le dieci skill del plugin restano in uso. Il modulo grafico interessa quattro fa
 | Fase | Responsabilità | Risultato verificabile |
 | --- | --- | --- |
 | Regia del corso | Recuperare tema, versione, materiali consentiti e riserve video. Applicare le regole del registro per le modifiche. | Tema in uso identificato con la sua versione. |
-| Scalette | Classificare la materia e scegliere il tipo di pagina a partire dall’azione didattica. | Colonna «Componente» con tipo, codice di composizione, punto da notare e fondo. |
-| Redazione | Confrontare la scaletta approvata con le slide, applicare le composizioni e verificare il file. | PowerPoint modificabile, fonti e parlato delle slide nelle note secondo le regole del corso. |
+| Scalette | Classificare la materia e scegliere il tipo di pagina a partire dall’azione didattica. | Nell’editoriale, colonna «Componente» con nome, codice di composizione, punto da notare e fondo. |
+| Redazione | Applicare le composizioni della scaletta approvata e verificarne la corrispondenza slide per slide. | PowerPoint modificabile, fonti e parlato delle slide nelle note secondo le regole del corso. |
 | Controlli | Confrontare contenuti e resa con scaletta, copione, fonti e tema. | Verbale per versione e slide con esito, rilievi e controlli ancora necessari. |
 
 ### Precedenze
@@ -57,7 +57,7 @@ Il campo `type` identifica il ruolo nel formato tecnico facoltativo. Le etichett
 | `corretto` | `text` 140 | Seconda parte del confronto, a destra o sotto. |
 | `riferimento_normativo` | `source` 60, eventuale `text` 160 | Citare il passo verificato che sostiene un obbligo. |
 
-Le undici composizioni seguono l’obiettivo. I diciotto valori di `slide_type` specificano i dati da rappresentare. I tre layout PowerPoint comuni forniscono la base per copertina, contenuto chiaro e contenuto scuro. Non inserire i codici di lavorazione nella pagina visibile.
+Le undici composizioni seguono l’obiettivo. Il catalogo in [Slide e infografiche](slide-e-infografiche.md) indica nome, struttura misurata, gerarchia e limite di parole per ciascuna. Le skill incorporano il catalogo per usarlo direttamente in chat. I diciotto valori di `slide_type` specificano i dati da rappresentare. I tre layout PowerPoint comuni forniscono la base per copertina, contenuto chiaro e contenuto scuro. Non inserire i codici di lavorazione nella pagina visibile.
 
 | Composizione | Criterio di scelta |
 | --- | --- |

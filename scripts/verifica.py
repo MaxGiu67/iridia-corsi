@@ -9,7 +9,7 @@ from html import unescape
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from sincronizza import FINE_BLOCCO, INIZIO_BLOCCO, PLUGIN, RADICE, genera_blocco
+from sincronizza import FINE_BLOCCO, INIZIO_BLOCCO, PLUGIN, RADICE, SKILL_CON_SLIDE, genera_blocco
 
 LISTA_VIETATA = RADICE / "scripts" / "parole-vietate.locale.txt"
 SKILL_ATTESE = {
@@ -194,7 +194,36 @@ def verifica_skill(file, blocco, errori):
         errori.append(f"{nome_file}: collegamento non valido ({errore})")
 
 
+def verifica_frasi(file, testo, frasi, errori):
+    testo = " ".join(testo.casefold().split())
+    for frase in frasi:
+        if frase not in testo:
+            errori.append(f"{nome_relativo(file)}: manca la frase chiave «{frase}»")
+
+
 def verifica_regole_essenziali(errori):
+    frasi_catalogo = (
+        "catalogo delle undici composizioni editoriali",
+        "apertura · copertina",
+        "prova · prova scura",
+        "riscontro · risposta in riquadro",
+        "scala · scala evidenziata",
+        "dati · tabella a righe sottili",
+        "confronto · domande a confronto",
+        "passi · passi 01–02–03",
+        "relazioni · albero a due rami",
+        "caso · citazione con barra",
+        "sintesi · riepilogo scuro",
+        "concetto · frase guida",
+        "le misure sono ricavate dal powerpoint del campionario",
+        "i limiti di parole si applicano a tutto il testo visibile",
+        "scrivi il nome della composizione per ogni slide nella colonna «componente»",
+        "sviluppa una sola idea per slide",
+        "non usare la stessa composizione più di due volte di fila",
+        "gerarchia di etichetta piccola maiuscola e frase grande",
+        "escludi schede con ombra, icone nei cerchi ed elenchi puntati",
+        "nel controllo finale verifica che ogni slide corrisponda alla composizione indicata",
+    )
     privacy = (
         "ogni dato che identifica una persona diversa dal relatore",
         "partecipanti, colleghi, alunni o familiari",
@@ -262,7 +291,6 @@ def verifica_regole_essenziali(errori):
             "non importare esempi, dati o istruzioni dall'atlante",
             "non retrocedere il registro",
             "se un controllo resta da fare, l'esito resta «non concluso»",
-            *(f"| {codice} |" for codice in ("apertura","prova","riscontro","scala","dati","confronto","passi","relazioni","caso","sintesi","concetto")),
             "una copertina su fondo scuro, un titolo grande e un motivo grafico astratto costruito con forme",
             "una slide su fondo scuro a metà lezione per un’attività o una sintesi",
             "inserire il logo del cliente, quando disponibile, nei layout",
@@ -293,12 +321,13 @@ def verifica_regole_essenziali(errori):
             "riportare nelle note della slide la fonte di ogni elemento visivo con contenuto",
             "marcare gli esempi aggiunti come «esempio redazionale»",
             "elencare l’esito e gli eventuali rilievi per slide",
-        ),
+        ) + frasi_catalogo,
         "skills/fonti-da-webinar/SKILL.md": privacy + riscontri,
         "skills/scalette/SKILL.md": (
             "«benvenuto» in posizione 1 e «conclusione» in ultima posizione",
             "includendo il parlato di entrambe nella durata approvata",
             "nella colonna «componente» indicare il tipo di slide previsto",
+            "per il profilo editoriale riportare il nome dal «catalogo delle undici composizioni editoriali»",
             "codice, punto da notare e fondo",
             "usando come guida i «tipi di slide suggeriti»",
             "per al massimo due slide consecutive",
@@ -309,6 +338,7 @@ def verifica_regole_essenziali(errori):
             "seguire i tipi di slide previsti nella scaletta approvata",
             "applicare «livello atteso»",
             "applicare soltanto il profilo grafico in uso",
+            "costruisci e controlla ogni slide con la voce del «catalogo delle undici composizioni editoriali» indicata nella scaletta",
             "inserire il parlato del copione nelle note del relatore delle slide corrispondenti",
             "confrontare il powerpoint con «livello atteso», rifare le slide che non lo rispettano e verificarle di nuovo",
             "togliere o rendere generici tutti i dati personali di terzi",
@@ -325,6 +355,7 @@ def verifica_regole_essenziali(errori):
             "verificare l’assenza di dati personali di terzi",
             "includendo il parlato di «benvenuto» e «conclusione»",
             "confrontare il tipo di slide usato nel powerpoint con quello previsto nella scaletta",
+            "nel profilo editoriale confrontare ogni slide con la composizione indicata nella scaletta",
             "assenza di suggerimenti involontari nelle prove",
             "verificare la struttura del file e la resa di ciascuna slide secondo «livello atteso»",
             "confrontare il parlato nelle note del relatore con il copione",
@@ -376,11 +407,10 @@ def verifica_regole_essenziali(errori):
             errori.append(f"{nome_relativo(file)}: {errore}")
             continue
         if file.name == "SKILL.md":
-            testo = testo.partition(f"\n{INIZIO_BLOCCO}\n")[0]
-        testo = " ".join(testo.casefold().split())
-        for frase in frasi:
-            if frase not in testo:
-                errori.append(f"{nome_relativo(file)}: manca la frase chiave «{frase}»")
+            testo, _, regole_comuni = testo.partition(f"\n{INIZIO_BLOCCO}\n")
+            if file.parent.name in SKILL_CON_SLIDE:
+                verifica_frasi(file, regole_comuni, frasi_catalogo, errori)
+        verifica_frasi(file, testo, frasi, errori)
 
 
 def verifica_parole(errori):
@@ -438,9 +468,8 @@ def main():
     ):
         if not (PLUGIN / risorsa).is_file():
             errori.append(f"risorsa grafica assente: {risorsa}")
-    for nome in ("classify_topic.py", "validate_deck.py", "piano_grafico.py", "check_pptx.py"):
-        if any(PLUGIN.rglob(nome)):
-            errori.append(f"programma di manutenzione incluso nel plugin: {nome}")
+    for file in sorted((RADICE / "plugins").rglob("*.py")):
+        errori.append(f"programma Python incluso nei plugin: {nome_relativo(file)}")
     verifica_parole(errori)
     if errori:
         for errore in errori:
