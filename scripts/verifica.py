@@ -202,8 +202,7 @@ def verifica_frasi(file, testo, frasi, errori):
 
 
 def verifica_regole_essenziali(errori):
-    frasi_catalogo = (
-        "catalogo delle undici composizioni editoriali",
+    composizioni = (
         "apertura · copertina",
         "prova · prova scura",
         "riscontro · risposta in riquadro",
@@ -211,12 +210,30 @@ def verifica_regole_essenziali(errori):
         "dati · tabella a righe sottili",
         "confronto · domande a confronto",
         "passi · passi 01–02–03",
+        "ciclo · ciclo",
+        "flusso · flusso con frecce",
         "relazioni · albero a due rami",
         "caso · citazione con barra",
         "sintesi · riepilogo scuro",
         "concetto · frase guida",
+    )
+    frasi_catalogo = tuple(
+        f"##### {nome} (slide {numero} del campionario)"
+        for numero, nome in enumerate(composizioni, start=1)
+    ) + (
+        "catalogo delle tredici composizioni editoriali",
         "le misure sono ricavate dal powerpoint del campionario",
         "i limiti di parole si applicano a tutto il testo visibile",
+        "osservare → documentare → interpretare → progettare",
+        "da 3 a 5 fasi disposte in cerchio o in anello con forme native",
+        "compresa la freccia dall’ultima fase alla prima",
+        "evidenzia quella sola con un riquadro primario",
+        "da 3 a 5 passaggi in orizzontale, in riquadri nativi collegati da frecce",
+        "per percorsi e sequenze di decisione. per le procedure operative usa «passi 01–02–03»",
+        "etichette di massimo 3 parole ed eventuale riga di spiegazione di massimo 8 parole per fase",
+        "etichette di massimo 3 parole ed eventuale riga di spiegazione di massimo 8 parole per passaggio",
+        "verifica anche gli ingombri delle frecce e delle punte",
+        "controlla di nuovo riquadri, testo e frecce",
         "scrivi il nome della composizione per ogni slide nella colonna «componente»",
         "sviluppa una sola idea per slide",
         "non usare la stessa composizione più di due volte di fila",
@@ -281,7 +298,7 @@ def verifica_regole_essenziali(errori):
             "un cambio di profilo è una nuova versione del tema",
             "appena si trova un tema nuovo o una nuova versione in `00 modelli`, chiedere allo staff l’approvazione esplicita con nome e versione del tema, anche alla prima adozione",
             "attendere la frase prima di produrre slide con il tema trovato o di registrarlo come tema in uso",
-            "se è assente o vale `classico`",
+            "se il campo è assente o vale `classico`",
             "se vale `editoriale-v1`",
             "dando precedenza all'attività rispetto alla forma dei dati",
             "nessun segnale sulla soluzione",
@@ -327,7 +344,11 @@ def verifica_regole_essenziali(errori):
             "«benvenuto» in posizione 1 e «conclusione» in ultima posizione",
             "includendo il parlato di entrambe nella durata approvata",
             "nella colonna «componente» indicare il tipo di slide previsto",
-            "per il profilo editoriale riportare il nome dal «catalogo delle undici composizioni editoriali»",
+            "per il profilo editoriale riportare il nome dal «catalogo delle tredici composizioni editoriali»",
+            "in `00 modelli` cercare il file con nome che inizia con «campionario»",
+            "aggiungere alla tabella della scaletta per l’approvazione la colonna «esempio»",
+            "scrivere «slide n del campionario» come collegamento al file su drive",
+            "se il campionario manca, segnalarlo una sola volta e proseguire con la scaletta",
             "codice, punto da notare e fondo",
             "usando come guida i «tipi di slide suggeriti»",
             "per al massimo due slide consecutive",
@@ -338,7 +359,7 @@ def verifica_regole_essenziali(errori):
             "seguire i tipi di slide previsti nella scaletta approvata",
             "applicare «livello atteso»",
             "applicare soltanto il profilo grafico in uso",
-            "costruisci e controlla ogni slide con la voce del «catalogo delle undici composizioni editoriali» indicata nella scaletta",
+            "costruisci e controlla ogni slide con la voce del «catalogo delle tredici composizioni editoriali» indicata nella scaletta",
             "inserire il parlato del copione nelle note del relatore delle slide corrispondenti",
             "confrontare il powerpoint con «livello atteso», rifare le slide che non lo rispettano e verificarle di nuovo",
             "togliere o rendere generici tutti i dati personali di terzi",
@@ -391,7 +412,10 @@ def verifica_regole_essenziali(errori):
             "cercare `00 modelli/tema.md` nella cartella drive che raccoglie i corsi",
             "appena si trova un tema nuovo o una nuova versione, chiedere allo staff la frase di approvazione con nome e versione del tema, anche alla prima adozione",
             "registrare il tema neutro v01 e comunicarlo allo staff",
-            "non chiedere al docente di scegliere uno stile",
+            "alla prima lezione di un corso, se il tema non indica un profilo grafico",
+            "chiedere allo staff di scegliere «classico» o «editoriale»",
+            "rimandare al campionario in `00 modelli` con il collegamento al file",
+            "registrare la scelta nel tema solo con approvazione esplicita",
         ),
     }
     percorsi_approvazioni = ["riferimenti/stato-corso.md"]

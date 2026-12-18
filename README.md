@@ -5,7 +5,7 @@ di un corso di formazione, dalle fonti (testi o registrazioni di webinar) fino a
 
 I modelli grafici dei clienti non stanno in questo repository: si consegnano a parte.
 
-La versione 0.1.12 incorpora negli `SKILL.md` le undici composizioni di `editoriale-v1`, con misure, ruoli dei colori e limiti di parole. La scaletta indica la composizione per nome e la verifica finale la confronta con ogni slide del PowerPoint.
+La versione 0.1.13 porta a tredici le composizioni di `editoriale-v1` con **Ciclo** e **Flusso con frecce**. Il catalogo indica misure, ruoli dei colori, limiti di parole e la slide corrispondente nel campionario. Le scalette per l’approvazione collegano gli esempi quando il campionario è in `00 Modelli` su Drive.
 
 ## Installazione
 

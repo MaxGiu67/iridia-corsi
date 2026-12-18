@@ -17,7 +17,9 @@ scrivere per darla, con ambito, file e versione.
 
 1. Identificare il corso e la sua cartella su Drive. Per un corso esistente, leggere il registro più recente prima di lavorare. Se mancano accesso o collegamento, chiedere il file corrente e i materiali necessari.
 2. Per un corso nuovo raccogliere titolo, modalità di partenza e approvatori dello staff e del comitato. Predisporre la cartella su Drive (vedi «Cartella del corso su Google Drive», più sotto) e creare il registro iniziale in fase `fonti` seguendo il modello nella sezione «Stato del corso» più sotto. Per la partenza da testi, inventariare i PDF o i documenti Word, proporre codici stabili e annotare le parti lette. Per la partenza da webinar, rilevare quali video corrispondono agli «Appunti di Gemini» e passare alla pulizia con la skill `fonti-da-webinar`.
-3. All’avvio, anche alla ripresa di un corso, cercare `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi. Appena si trova un tema nuovo o una nuova versione, chiedere allo staff la frase di approvazione con nome e versione del tema, anche alla prima adozione. Attendere l’approvazione prima di usare o registrare il tema trovato secondo «Tema del cliente» più sotto. Se il tema manca e non ce n’è uno già in uso, registrare il tema Neutro v01 e comunicarlo allo staff. Verificare anche il profilo grafico indicato nel tema secondo «Livello atteso». Non chiedere al docente di scegliere uno stile.
+3. All’avvio, anche alla ripresa di un corso, cercare `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi. Appena si trova un tema nuovo o una nuova versione, chiedere allo staff la frase di approvazione con nome e versione del tema, anche alla prima adozione. Attendere l’approvazione prima di usare o registrare il tema trovato secondo «Tema del cliente» più sotto. Se il tema manca e non ce n’è uno già in uso, registrare il tema Neutro v01 e comunicarlo allo staff. Verificare anche il profilo grafico indicato nel tema secondo «Livello atteso».
+   - Alla prima lezione di un corso, se il tema non indica un profilo grafico, chiedere allo staff di scegliere «classico» o «editoriale». Rimandare al campionario in `00 Modelli` con il collegamento al file. Se il file manca, indicare allo staff il nome `Campionario-editoriale-v02.pptx` come riferimento e segnalare l’assenza una sola volta. Per «editoriale» usare il valore `editoriale-v1`.
+   - Registrare la scelta nel tema solo con approvazione esplicita di una persona incaricata in «Chi approva». Presentare il profilo scelto nella versione del tema da approvare e seguire «Tema del cliente» per l’approvazione, il salvataggio e lo storico. Se si parte da Neutro v01, usarlo come base della proposta per il corso. In attesa dell’approvazione, applicare le regole del tema in uso.
 4. All’avvio o al primo esame dei materiali, chiedere se programma, syllabus o dispense esistono già e se sono approvati. Per ciascuno registrare in «Materiali esistenti» l’ambito, il collegamento e la versione. Per ogni dispensa esistente chiedere se usarla com’è, correggerla o usarla solo come fonte. Registrare la scelta e sottoporre le eventuali correzioni come nuova versione alla normale approvazione.
    - Chiedere a una persona incaricata per la fase in «Chi approva» di confermare l’approvazione per l’ambito, il file e la versione esatti. Registrare chi approvò in origine e chi conferma ora, ciascuno con la propria data. Aggiornare «Materiali esistenti», «Avanzamento» e «Storico» secondo la sezione «Stato del corso» più sotto. Per una dispensa esistente registrare la conferma per il singolo file e mantenere la lezione alla prima fase non completata. Usare programma, syllabus e dispense approvati secondo l’uso concordato.
 5. Verificare lo stato prima di indicare il prossimo passo.
@@ -223,9 +225,9 @@ Per creare il PowerPoint, usare la skill `pptx` di Claude disponibile nell’amb
 
 ### Livello atteso
 
-#### Scegliere il profilo senza chiedere decisioni grafiche al docente
+#### Applicare il profilo del tema
 
-Leggere «Profilo grafico» nella versione del tema in uso. Se è assente o vale `classico`, usare solo «Profilo classico» e «Regole comuni ai profili». Se vale `editoriale-v1`, usare solo «Profilo editoriale» e «Regole comuni ai profili». Se il valore è sconosciuto o incompatibile con un vincolo del modello, segnalare il problema e chiedere allo staff il riferimento corretto prima di produrre. Non retrocedere il registro né sostituire il tema di propria iniziativa. Non cambiare in autonomia il profilo. Se il tema è Neutro v01 usare il profilo classico. Un cambio di profilo è una nuova versione del tema e segue «Tema del cliente».
+Leggere «Profilo grafico» nella versione del tema in uso. Alla prima lezione, se il campo è assente, seguire Regia del corso per chiedere la scelta allo staff. Se il campo è assente o vale `classico`, usare solo «Profilo classico» e «Regole comuni ai profili». Se vale `editoriale-v1`, usare solo «Profilo editoriale» e «Regole comuni ai profili». Se il valore è sconosciuto o incompatibile con un vincolo del modello, segnalare il problema e chiedere allo staff il riferimento corretto prima di produrre. Non retrocedere il registro né sostituire il tema di propria iniziativa. Non cambiare in autonomia il profilo. Se il tema è Neutro v01 usare il profilo classico. Un cambio di profilo è una nuova versione del tema e segue «Tema del cliente».
 
 #### Profilo classico
 
@@ -262,67 +264,66 @@ Distinguere il tema dal pubblico. Per esempio un corso sul GDPR per insegnanti r
 - Se il testo supera il limite o non entra, accorcia le formulazioni redazionali non vincolate e adatta le misure entro le aree utili. Conserva citazioni, eccezioni, alternative, fonti e parlato. Se occorre cambiare una composizione o dividere una slide approvata, sottoponi allo staff la revisione della scaletta.
 - Nel controllo finale verifica che ogni slide corrisponda alla composizione indicata. Confronta la scaletta con il fondo, la struttura degli elementi, la gerarchia e il limite di parole del catalogo. Controlla a grandezza reale e in una miniatura a un quarto della dimensione, con le riserve video sovrapposte solo nell’anteprima. Verifica che la successione rispetti il limite di ripetizione, che il significato sia leggibile senza il colore e che le prove siano neutre. Riporta nel verbale profilo, nome e codice, obiettivo, elemento dominante, esito e motivazione per slide. L’assenza di una verifica automatica facoltativa non impedisce di concludere una verifica manuale documentata. Se un controllo resta da fare, l'esito resta «non concluso».
 
-##### Catalogo delle undici composizioni editoriali
+##### Catalogo delle tredici composizioni editoriali
 
-Usa queste composizioni direttamente dallo SKILL.md, anche quando l’atlante non è disponibile. Le misure sono ricavate dal PowerPoint del campionario in formato 13,333 × 7,5 pollici. `(x, y, l, h)` indica posizione dall’angolo superiore sinistro, larghezza e altezza in pollici. Adatta il riferimento al modello approvato e usa la scala di 72, 46, 26 e 20 pt. I limiti di parole si applicano a tutto il testo visibile, compresi titolo, etichette e celle, escluso il marchio.
+Usa queste composizioni direttamente dallo SKILL.md, anche quando l’atlante non è disponibile. Le misure sono ricavate dal PowerPoint del campionario in formato 13,333 × 7,5 pollici. I numeri seguono l’ordine delle slide di `Campionario-editoriale-v02.pptx`. `(x, y, l, h)` indica posizione dall’angolo superiore sinistro, larghezza e altezza in pollici. Adatta il riferimento al modello approvato e usa la scala di 72, 46, 26 e 20 pt. I limiti di parole si applicano a tutto il testo visibile, compresi titolo, etichette e celle, escluso il marchio.
 
 **Testata comune.** Logo del tema nel layout in `(0,75, 0,50, 1,63, 0,40)`, su base chiara se serve nei fondi scuri. Etichetta di sezione maiuscola a 20 pt da `x=2,80, y=0,59`, in primario su chiaro o accento su scuro. Titolo normale in grassetto a 46 pt in `(0,75, 1,41, 8,96, 0,75)`. La Copertina usa la propria posizione e misura per il titolo. I filetti orizzontali a tutta larghezza partono da `x=0,75`, misurano `11,83 × 0,021` e usano una tinta intermedia fra il fondo e il testo.
 
 **Colori per ruolo.** Su fondo chiaro usa il colore testo per prosa e titoli, il primario per segni e parole guida e il fondo chiaro per il testo invertito nei riquadri primari. Su fondo scuro usa il fondo chiaro per il testo e l’accento per richiami ed etichette. Verifica i colori del tema sul fondo effettivo. Usa una variante del ruolo con contrasto sufficiente se serve e una parola o un segno oltre al colore per indicare la scelta.
 
 **Riserve video.** A 1920×1080 l’avatar rettangolare di riferimento occupa `x ≥ 10,00` e `y < 2,50` pollici. La fascia sottotitoli inizia a `y=6,667`. Lascia 24 px di margine attorno alle riserve. Nel campionario tutti gli oggetti con `y < 2,667` terminano entro `x=9,709`, quelli più a destra iniziano da `y=2,715` o più in basso e ogni oggetto termina entro `y=6,449`. Se il tema prevede un avatar rettangolare più alto, estendi la riserva. Per l’avatar circolare escludi il rettangolo che lo contiene. Verifica nuovamente tutti gli ingombri dopo l’adattamento, compresi marchio e linee. Le guide video compaiono solo in anteprima.
-
-###### APERTURA · Copertina
+###### APERTURA · Copertina (slide 1 del campionario)
 
 - Per orientare nella lezione. Fondo scuro, titolo esatto del programma a 72 pt in grassetto da `(0,75, 1,76, 8,96, 1,17)`, fino a tre righe con partenze a `y=1,76 / 2,88 / 3,99`. Titolo chiaro con eventuale parola guida in accento. Filetto a `y=5,52`, modulo e lezione a sinistra da `(0,76, 5,85, 4,19, 0,33)` a 20 pt in accento, contesto a destra da `(5,87, 5,80, 6,71, 0,42)` a 26 pt in chiaro.
 - **Massimo 24 parole.** Copertina senza parlato. Per una sezione interna conserva il parlato previsto.
-
-###### PROVA · Prova scura
+###### PROVA · Prova scura (slide 2 del campionario)
 
 - Per scegliere, ricordare o risolvere. Fondo scuro, domanda nel titolo e situazione su una o due righe a 46 pt in chiaro da `x=0,75, y=2,82 / 3,57`, entro `10,83 × 0,75` per riga. Filetto a `y=4,76`. Per cinque categorie, disponi colonne da `1,89` con passo `2,36` da `x=1,00`, sigle a 46 pt in accento a `y=5,08` e nomi a 20 pt in chiaro a `y=5,93`. Per alternative più lunghe usa righe numerate o la tabella prevista nella stessa area di corpo.
 - **Massimo 38 parole.** Mostra solo le alternative previste, con uguale peso, colore e spazio. Nessun segnale sulla soluzione. La banca dei quiz segue il proprio formato.
-
-###### RISCONTRO · Risposta in riquadro
+###### RISCONTRO · Risposta in riquadro (slide 3 del campionario)
 
 - Per spiegare una soluzione nel punto di restituzione autorizzato. Fondo chiaro e riquadro primario in `(0,75, 2,85, 3,36, 3,18)`. Centra al suo interno la sigla a 72 pt a `y=3,67` e il nome della risposta a 26 pt a `y=5,09`, entrambi in chiaro. A destra, a `x=4,90`, metti il breve contesto a `y=3,30` e la motivazione da `y=4,98` in colore testo a 26 pt. Fra i due, metti le parole decisive in primario a 46 pt in `(4,90, 3,83, 6,53, 0,75)`.
 - **Massimo 42 parole.** Tieni ogni soluzione riservata nella sede prevista per il docente.
-
-###### SCALA · Scala evidenziata
+###### SCALA · Scala evidenziata (slide 4 del campionario)
 
 - Per leggere categorie ordinate in un esempio risolto. Fondo chiaro e situazione in colore testo a 26 pt da `(0,75, 2,75, 6,00, 0,42)`. Asse a `y=3,96` e, per cinque categorie, colonne da `1,89` con passo `2,36` da `x=1,00`. Sigle a 72 pt in primario a `y=4,14` e nomi in colore testo a 20 pt a `y=5,34`. Centra dietro la sola voce scelta un rettangolo primario da `2,08 × 2,24` a `y=3,61` e inverti i testi in chiaro. Nomina esplicitamente la scelta a 20 pt in primario da `(0,75, 6,12, 5,65, 0,33)`.
 - **Massimo 35 parole.** Conserva l’ordine e i termini della fonte. Le distanze servono a impaginare le categorie. Se presenti la scala senza un esempio risolto, lascia tutte le voci neutre e ometti il richiamo di scelta. Per chiedere una scelta usa Prova scura.
-
-###### DATI · Tabella a righe sottili
+###### DATI · Tabella a righe sottili (slide 5 del campionario)
 
 - Per confrontare valori o attributi comuni. Fondo chiaro e tabella nativa in `(0,75, 2,75, 11,83, 3,35)`. Nel modello a tre colonne le larghezze sono `3,58 / 4,19 / 4,06` e intestazione e tre righe misurano circa `0,84` ciascuna. Intestazione primaria con testo chiaro in grassetto, celle su fondo chiaro con testo in colore testo e criteri in grassetto. Corpo e intestazione a 20 pt. Usa filetti orizzontali sottili da 1,1 pt fra le righe, senza griglia verticale.
 - **Massimo 50 parole, di norma fino a 5 per cella.** Includi unità e periodo dove servono. Per una tendenza misurata usa un grafico nativo con titolo, legenda o etichette nello stesso ingombro.
-
-###### CONFRONTO · Domande a confronto
+###### CONFRONTO · Domande a confronto (slide 6 del campionario)
 
 - Per distinguere due formulazioni, criteri o strumenti. Fondo chiaro e due blocchi sulla stessa verticale a `x=0,75`. Etichette maiuscole in primario a 20 pt, alte circa `0,33`, a `y=2,73 / 4,88`. Domande in colore testo a 26 pt a `y=3,49 / 5,65` in riquadri larghi circa `7,76` e alti `0,42` per una riga. Filetto a `y=4,48`. In un confronto spiegato metti in risalto le parole decisive con grassetto o un tratto primario sotto la frase, alto `0,06` a circa `y=3,95`.
 - **Massimo 40 parole.** Usa la stessa scala tipografica e lo stesso lessico di confronto per entrambe. In una prova usa Prova scura e lascia le due formulazioni equivalenti nel trattamento.
-
-###### PASSI · Passi 01–02–03
+###### PASSI · Passi 01–02–03 (slide 7 del campionario)
 
 - Per seguire una procedura attestata. Fondo chiaro e tre righe con filetti a `y=2,72 / 3,95 / 5,19`. In ogni riga usa numero a 46 pt in primario da `x=0,75` in un riquadro da `0,95 × 0,75`, verbo a 26 pt in grassetto da `x=2,50` e risultato a 20 pt da `x=5,75` con fino a `6,83` di larghezza. Verbo e risultato usano il colore testo. Nella prima riga i tre elementi iniziano a `y=2,97 / 3,13 / 3,21`, le righe seguenti hanno un passo di circa `1,24`.
 - **Massimo 45 parole.** Consenti due o quattro righe se previsto, ridistribuendo lo spazio e mantenendo leggibile un risultato per azione. Usa la numerazione per un ordine documentato.
+###### CICLO · Ciclo (slide 8 del campionario)
 
-###### RELAZIONI · Albero a due rami
+- Per mostrare un processo ricorrente, per esempio osservare → documentare → interpretare → progettare. Fondo chiaro e da 3 a 5 fasi disposte in cerchio o in anello con forme native. Per `n` fasi, disponi i centri dei riquadri su un’ellisse centrata in `(6,667, 4,52)` con raggi `3,60 / 1,48`. Parti dall’alto e avanza in senso orario di `360° / n`. Usa riquadri da `3,30 × 0,76` e frecce native da 2,8 pt in primario, compresa la freccia dall’ultima fase alla prima. Lascia circa `0,12` pollici fra ogni estremità della freccia e il riquadro.
+- Centra le etichette a 26 pt in primario e l’eventuale spiegazione sotto ciascuna a 20 pt in colore testo. Se il parlato commenta una fase in particolare, evidenzia quella sola con un riquadro primario e testo chiaro, con l’etichetta in grassetto.
+- **Massimo 50 parole**, con etichette di massimo 3 parole ed eventuale riga di spiegazione di massimo 8 parole per fase. Il disegno di riferimento resta fra `y=2,66` e `y=6,38`. La fase in alto termina entro `x=8,32`. Verifica anche gli ingombri delle frecce e delle punte quando adatti il disegno alle riserve del tema.
+###### FLUSSO · Flusso con frecce (slide 9 del campionario)
+
+- Per percorsi e sequenze di decisione. Per le procedure operative usa «Passi 01–02–03», con numerazione. Fondo chiaro e da 3 a 5 passaggi in orizzontale, in riquadri nativi collegati da frecce da sinistra a destra. Usa l’area `(0,75, 3,63, 11,83, 1,52)`. Per `n` passaggi lascia `0,46` pollici tra i riquadri e assegna a ciascuno la larghezza `(11,83 − (n − 1) × 0,46) / n`. Allinea le frecce primarie da 2,8 pt a metà altezza, arretrando le estremità di circa `0,10` pollici rispetto ai riquadri.
+- Centra le etichette a 26 pt in primario, con l’eventuale spiegazione sotto ciascuna a 20 pt in colore testo. Usa un filetto in tinta intermedia per il bordo o un riquadro primario con testo chiaro e grassetto per il solo passaggio che il parlato mette in risalto.
+- **Massimo 50 parole**, con etichette di massimo 3 parole ed eventuale riga di spiegazione di massimo 8 parole per passaggio. Il corpo del disegno è sotto l’avatar di riferimento e finisce a `y=5,15`. Controlla di nuovo riquadri, testo e frecce se il tema sposta l’avatar o aumenta la riserva.
+###### RELAZIONI · Albero a due rami (slide 10 del campionario)
 
 - Per collegare un concetto alle sue due parti. Fondo chiaro e nodo primario in `(0,75, 3,55, 3,22, 1,67)` con testo chiaro a 26 pt. Connettori primari di circa `0,042` di spessore da `x=3,97` fino a `x=6,18`, con biforcazione a `x=5,07` e rami a `y=3,31 / 5,40`. A `x=6,56` metti etichette in primario a 26 pt e descrizioni in colore testo a 20 pt, rispettivamente a `y=3,14 / 5,22` e `y=3,70 / 5,78`. Tieni i testi dei rami entro `x=12,58`.
 - **Massimo 30 parole.** Per relazioni di appartenenza usa linee senza punta. Adatta lo schema ad altre relazioni documentate e indica la direzione con una freccia solo quando la fonte la attesta.
-
-###### CASO · Citazione con barra
+###### CASO · Citazione con barra (slide 11 del campionario)
 
 - Per osservare un episodio e riconoscere un criterio. Fondo chiaro e barra verticale primaria in `(0,75, 2,86, 0,083, 1,88)`. Accanto, episodio o citazione in colore testo a 46 pt in grassetto, da `(1,20, 2,93, 9,42, 0,75)`, con eventuale seconda riga a `y=3,70`. Filetto a `y=5,24`. Etichetta «PUNTO DI OSSERVAZIONE» a 20 pt in primario da `x=0,75, y=5,69` e criterio in primario a 26 pt da `(5,28, 5,63, 4,50, 0,42)`.
 - **Massimo 34 parole.** Distingui citazione, eventuale esempio redazionale e commento. Se il corsista deve dare una risposta, usa Prova scura.
-
-###### SINTESI · Riepilogo scuro
+###### SINTESI · Riepilogo scuro (slide 12 del campionario)
 
 - Per recuperare due o tre punti già trattati. Fondo scuro, titolo chiaro e righe separate da filetti a `y=2,73 / 3,94 / 5,16`. In ciascuna riga, richiamo in accento a 46 pt in grassetto da `x=0,75` con `5,00 × 0,75` e domanda o criterio a 26 pt in chiaro da `x=5,89` con fino a `6,69 × 0,42`. Nella prima riga iniziano a `y=2,95 / 3,12` e le successive hanno un passo di circa `1,22`.
 - **Massimo 36 parole.** Riprendi solo concetti già trattati. Per una chiusura di soli contatti conserva solo quelli.
-
-###### CONCETTO · Frase guida
+###### CONCETTO · Frase guida (slide 13 del campionario)
 
 - Per definire un concetto o spiegare una tesi. Fondo chiaro, frase guida in primario a 46 pt in grassetto da `(0,75, 2,82, 10,74, 0,75)` su una o due righe, con la seconda da `y=3,53`. Filetto a `y=4,93`, eventuale etichetta «ESEMPIO» in primario a 20 pt da `(0,75, 5,38, 1,42, 0,33)` e un esempio autorizzato in colore testo a 26 pt da `(3,85, 5,30, 7,74, 0,42)`, con seconda riga da `y=5,78`.
 - **Massimo 42 parole, di cui fino a 14 nella frase guida.** Usa questa composizione anche per un messaggio chiaro senza relazioni complesse.
