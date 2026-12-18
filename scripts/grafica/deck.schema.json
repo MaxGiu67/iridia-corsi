@@ -1,0 +1,1752 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contenuto strutturato della videolezione, versione 1.0",
+  "description": "La scaletta e le versioni approvate sono vincolanti. I campi di presentazione sono esclusi. Le fonti restano separate dal parlato. Le immagini esterne non sono ammesse.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "slides"
+  ],
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/meta"
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 60,
+      "items": {
+        "$ref": "#/$defs/slide"
+      }
+    }
+  },
+  "$defs": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "archetype",
+        "language",
+        "course_title",
+        "module",
+        "duration_min",
+        "outline_version"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "archetype": {
+          "enum": [
+            "sicurezza",
+            "normativa",
+            "tecnico",
+            "soft-skills",
+            "sanita",
+            "produzione",
+            "generale",
+            "didattica"
+          ]
+        },
+        "language": {
+          "enum": [
+            "it",
+            "en"
+          ]
+        },
+        "course_title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "module": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "duration_min": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "audience": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "outline_version": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      }
+    },
+    "definizione": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "term",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "definizione"
+        },
+        "term": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "text": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 220
+        }
+      }
+    },
+    "attenzione": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "attenzione"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "consequence": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      }
+    },
+    "esempio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "esempio"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "text": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 260
+        }
+      }
+    },
+    "ricorda": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "points"
+      ],
+      "properties": {
+        "type": {
+          "const": "ricorda"
+        },
+        "points": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 90
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "esercizio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "instruction"
+      ],
+      "properties": {
+        "type": {
+          "const": "esercizio"
+        },
+        "instruction": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "question": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 70
+          },
+          "uniqueItems": true
+        },
+        "answer": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Solo per il docente. Escludere da pagina, parlato e copie corsisti."
+        }
+      }
+    },
+    "corretto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "corretto"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 140
+        }
+      }
+    },
+    "scorretto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "scorretto"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 140
+        }
+      }
+    },
+    "riferimento_normativo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "source"
+      ],
+      "properties": {
+        "type": {
+          "const": "riferimento_normativo"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "text": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      }
+    },
+    "block": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/definizione"
+        },
+        {
+          "$ref": "#/$defs/attenzione"
+        },
+        {
+          "$ref": "#/$defs/esempio"
+        },
+        {
+          "$ref": "#/$defs/ricorda"
+        },
+        {
+          "$ref": "#/$defs/riferimento_normativo"
+        }
+      ]
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "heading",
+        "text"
+      ],
+      "properties": {
+        "heading": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "text": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "concept": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "heading",
+        "text"
+      ],
+      "properties": {
+        "heading": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "text": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      }
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "text"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "text": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 140
+        }
+      }
+    },
+    "category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "label"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 8
+        },
+        "label": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 30
+        }
+      }
+    },
+    "scale_entries": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 7,
+      "items": {
+        "$ref": "#/$defs/category"
+      },
+      "uniqueItems": true
+    },
+    "icon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "concept",
+        "alt"
+      ],
+      "properties": {
+        "kind": {
+          "const": "icon"
+        },
+        "concept": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "alt": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 150
+        }
+      }
+    },
+    "diagram": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "diagram_type",
+        "nodes",
+        "edges",
+        "alt"
+      ],
+      "properties": {
+        "diagram_type": {
+          "enum": [
+            "flow",
+            "cycle",
+            "hierarchy",
+            "compare"
+          ]
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "uniqueItems": true
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 15,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "uniqueItems": true
+          },
+          "uniqueItems": true
+        },
+        "alt": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 240
+        }
+      }
+    },
+    "visual_diagram": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "diagram_type",
+        "nodes",
+        "edges",
+        "alt"
+      ],
+      "properties": {
+        "kind": {
+          "const": "diagram"
+        },
+        "diagram_type": {
+          "enum": [
+            "flow",
+            "cycle",
+            "hierarchy",
+            "compare"
+          ]
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "uniqueItems": true
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 15,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "uniqueItems": true
+          },
+          "uniqueItems": true
+        },
+        "alt": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 240
+        }
+      }
+    },
+    "visual": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/icon"
+        },
+        {
+          "$ref": "#/$defs/visual_diagram"
+        }
+      ]
+    },
+    "series": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "values"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 45
+        },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "chart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "categories",
+        "series",
+        "alt"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "bar",
+            "column",
+            "line",
+            "pie"
+          ]
+        },
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 35
+          },
+          "uniqueItems": true
+        },
+        "series": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/series"
+          },
+          "uniqueItems": true
+        },
+        "alt": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "period": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        }
+      }
+    },
+    "copertina": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "copertina"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 70
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "subtitle": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "meta_line": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        }
+      }
+    },
+    "obiettivi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title",
+        "objectives"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "obiettivi"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "reference": {
+          "$ref": "#/$defs/riferimento_normativo"
+        },
+        "objectives": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 90
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "sezione": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title",
+        "number"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "sezione"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "reference": {
+          "$ref": "#/$defs/riferimento_normativo"
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        }
+      }
+    },
+    "concetto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "concetto"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "reference": {
+          "$ref": "#/$defs/riferimento_normativo"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 280
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "visual": {
+          "$ref": "#/$defs/visual"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "text"
+          ]
+        },
+        {
+          "required": [
+            "blocks"
+          ]
+        },
+        {
+          "required": [
+            "visual"
+          ]
+        }
+      ]
+    },
+    "elenco": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title",
+        "items"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "elenco"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "reference": {
+          "$ref": "#/$defs/riferimento_normativo"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/entry"
+          }
+        }
+      }
+    },
+    "procedura": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title",
+        "steps"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "procedura"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "reference": {
+          "$ref": "#/$defs/riferimento_normativo"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        }
+      }
+    },
+    "confronto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title",
+        "wrong",
+        "right"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "confronto"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "reference": {
+          "$ref": "#/$defs/riferimento_normativo"
+        },
+        "wrong": {
+          "$ref": "#/$defs/scorretto"
+        },
+        "right": {
+          "$ref": "#/$defs/corretto"
+        }
+      }
+    },
+    "dato": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title",
+        "value",
+        "label",
+        "source"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "dato"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "reference": {
+          "$ref": "#/$defs/riferimento_normativo"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 8
+        },
+        "label": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "source": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "context": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      }
+    },
+    "grafico": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title",
+        "chart",
+        "takeaway",
+        "source"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "grafico"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "reference": {
+          "$ref": "#/$defs/riferimento_normativo"
+        },
+        "chart": {
+          "$ref": "#/$defs/chart"
+        },
+        "takeaway": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "source": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      }
+    },
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title",
+        "diagram"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "schema"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "reference": {
+          "$ref": "#/$defs/riferimento_normativo"
+        },
+        "diagram": {
+          "$ref": "#/$defs/diagram"
+        }
+      }
+    },
+    "verifica": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title",
+        "blocks"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "verifica"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "reference": {
+          "$ref": "#/$defs/riferimento_normativo"
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "$ref": "#/$defs/esercizio"
+          }
+        },
+        "scale": {
+          "$ref": "#/$defs/scale_entries"
+        }
+      }
+    },
+    "riepilogo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title",
+        "blocks"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "riepilogo"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "reference": {
+          "$ref": "#/$defs/riferimento_normativo"
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "$ref": "#/$defs/ricorda"
+          }
+        }
+      }
+    },
+    "chiusura": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title",
+        "text"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "chiusura"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "reference": {
+          "$ref": "#/$defs/riferimento_normativo"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "contacts": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      }
+    },
+    "scala": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title",
+        "text",
+        "categories"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "scala"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "reference": {
+          "$ref": "#/$defs/riferimento_normativo"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "categories": {
+          "$ref": "#/$defs/scale_entries"
+        },
+        "selected": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 8
+        }
+      }
+    },
+    "caso": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title",
+        "text",
+        "focus"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "caso"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "reference": {
+          "$ref": "#/$defs/riferimento_normativo"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 260
+        },
+        "focus": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      }
+    },
+    "riscontro": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title",
+        "answer",
+        "explanation",
+        "exercise_slide"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "riscontro"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "reference": {
+          "$ref": "#/$defs/riferimento_normativo"
+        },
+        "answer": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "explanation": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "exercise_slide": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 59
+        }
+      }
+    },
+    "tabella": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title",
+        "headers",
+        "rows",
+        "alt"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "tabella"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "reference": {
+          "$ref": "#/$defs/riferimento_normativo"
+        },
+        "headers": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "uniqueItems": true
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1,
+              "maxLength": 85
+            }
+          }
+        },
+        "alt": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 240
+        }
+      }
+    },
+    "confronto_neutro": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slide_type",
+        "title",
+        "left",
+        "right"
+      ],
+      "properties": {
+        "slide_type": {
+          "const": "confronto_neutro"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "reference": {
+          "$ref": "#/$defs/riferimento_normativo"
+        },
+        "left": {
+          "$ref": "#/$defs/criterion"
+        },
+        "right": {
+          "$ref": "#/$defs/criterion"
+        }
+      }
+    },
+    "slide": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/copertina"
+        },
+        {
+          "$ref": "#/$defs/obiettivi"
+        },
+        {
+          "$ref": "#/$defs/sezione"
+        },
+        {
+          "$ref": "#/$defs/concetto"
+        },
+        {
+          "$ref": "#/$defs/elenco"
+        },
+        {
+          "$ref": "#/$defs/procedura"
+        },
+        {
+          "$ref": "#/$defs/confronto"
+        },
+        {
+          "$ref": "#/$defs/dato"
+        },
+        {
+          "$ref": "#/$defs/grafico"
+        },
+        {
+          "$ref": "#/$defs/schema"
+        },
+        {
+          "$ref": "#/$defs/verifica"
+        },
+        {
+          "$ref": "#/$defs/riepilogo"
+        },
+        {
+          "$ref": "#/$defs/chiusura"
+        },
+        {
+          "$ref": "#/$defs/scala"
+        },
+        {
+          "$ref": "#/$defs/caso"
+        },
+        {
+          "$ref": "#/$defs/riscontro"
+        },
+        {
+          "$ref": "#/$defs/tabella"
+        },
+        {
+          "$ref": "#/$defs/confronto_neutro"
+        }
+      ]
+    },
+    "outline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "slides"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "slides": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 60,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "slide_type",
+              "title"
+            ],
+            "properties": {
+              "slide_type": {
+                "enum": [
+                  "copertina",
+                  "obiettivi",
+                  "sezione",
+                  "concetto",
+                  "elenco",
+                  "procedura",
+                  "confronto",
+                  "dato",
+                  "grafico",
+                  "schema",
+                  "verifica",
+                  "riepilogo",
+                  "chiusura",
+                  "scala",
+                  "caso",
+                  "riscontro",
+                  "tabella",
+                  "confronto_neutro"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "pattern": "\\S",
+                "minLength": 1,
+                "maxLength": 70
+              }
+            }
+          }
+        }
+      },
+      "description": "Rappresentazione della scaletta approvata. Non derivarla dal deck."
+    }
+  }
+}

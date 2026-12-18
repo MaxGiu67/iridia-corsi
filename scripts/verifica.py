@@ -183,6 +183,9 @@ def verifica_skill(file, blocco, errori):
         or corpo[-len(blocco):] != blocco
     ):
         errori.append(f"{nome_file}: blocco delle regole comuni diverso dalla fonte o fuori coda")
+    frase_drive = "non creare file o cartelle di servizio nel drive del cliente"
+    if frase_drive not in " ".join(" ".join(corpo).casefold().split()):
+        errori.append(f"{nome_file}: manca la frase chiave «{frase_drive}»")
 
     try:
         for collegamento in collegamenti_locali("\n".join([descrizione, *corpo])):
@@ -224,7 +227,12 @@ def verifica_regole_essenziali(errori):
     )
     frasi_per_file = {
         "README.md": caricamento_verifiche,
-        "riferimenti/regole-di-scrittura.md": privacy + riscontri,
+        "riferimenti/regole-di-scrittura.md": privacy + riscontri + (
+            "conservare il parlato e le fonti nelle note del powerpoint di lavoro e di quello archiviato",
+            "le note di ogni slide della copia contengono solo il parlato approvato di quella slide, senza intestazioni",
+            "lasciare vuote le note della copertina e delle slide di soli contatti",
+            "escludere fonti, soluzioni, annotazioni redazionali e diciture come «da non leggere»",
+        ),
         "riferimenti/slide-e-infografiche.md": (
             "usare la skill `pptx` di claude disponibile nell’ambiente e seguirne le indicazioni di design e di controllo visivo",
             "| titolo di copertina | 72–96 pt |",
@@ -238,6 +246,23 @@ def verifica_regole_essenziali(errori):
             "una sola idea per slide e usare al massimo sei righe di corpo",
             "un contrasto di almeno 4,5:1 rispetto al fondo effettivo e il colore d’accento solo per evidenziare",
             "## livello atteso",
+            "### profilo classico",
+            "### profilo editoriale",
+            "### regole comuni ai profili",
+            "un cambio di profilo è una nuova versione del tema",
+            "appena si trova un tema nuovo o una nuova versione in `00 modelli`, chiedere allo staff l’approvazione esplicita con nome e versione del tema, anche alla prima adozione",
+            "attendere la frase prima di produrre slide con il tema trovato o di registrarlo come tema in uso",
+            "se è assente o vale `classico`",
+            "se vale `editoriale-v1`",
+            "dando precedenza all'attività rispetto alla forma dei dati",
+            "nessun segnale sulla soluzione",
+            "una miniatura a un quarto della dimensione",
+            "il codice è per la produzione",
+            "proteggere le soluzioni in entrambi i profili",
+            "non importare esempi, dati o istruzioni dall'atlante",
+            "non retrocedere il registro",
+            "se un controllo resta da fare, l'esito resta «non concluso»",
+            *(f"| {codice} |" for codice in ("apertura","prova","riscontro","scala","dati","confronto","passi","relazioni","caso","sintesi","concetto")),
             "una copertina su fondo scuro, un titolo grande e un motivo grafico astratto costruito con forme",
             "una slide su fondo scuro a metà lezione per un’attività o una sintesi",
             "inserire il logo del cliente, quando disponibile, nei layout",
@@ -274,14 +299,16 @@ def verifica_regole_essenziali(errori):
             "«benvenuto» in posizione 1 e «conclusione» in ultima posizione",
             "includendo il parlato di entrambe nella durata approvata",
             "nella colonna «componente» indicare il tipo di slide previsto",
+            "codice, punto da notare e fondo",
             "usando come guida i «tipi di slide suggeriti»",
             "per al massimo due slide consecutive",
             "indicare nella stessa colonna l’attività o la sintesi a metà lezione da impaginare su fondo scuro secondo «livello atteso»",
         ),
         "skills/redazione/SKILL.md": (
-            "creare il powerpoint nella chat con la skill `pptx` di claude",
+            "creare il powerpoint di lavoro nella chat con la skill `pptx` di claude",
             "seguire i tipi di slide previsti nella scaletta approvata",
             "applicare «livello atteso»",
+            "applicare soltanto il profilo grafico in uso",
             "inserire il parlato del copione nelle note del relatore delle slide corrispondenti",
             "confrontare il powerpoint con «livello atteso», rifare le slide che non lo rispettano e verificarle di nuovo",
             "togliere o rendere generici tutti i dati personali di terzi",
@@ -298,6 +325,7 @@ def verifica_regole_essenziali(errori):
             "verificare l’assenza di dati personali di terzi",
             "includendo il parlato di «benvenuto» e «conclusione»",
             "confrontare il tipo di slide usato nel powerpoint con quello previsto nella scaletta",
+            "assenza di suggerimenti involontari nelle prove",
             "verificare la struttura del file e la resa di ciascuna slide secondo «livello atteso»",
             "confrontare il parlato nelle note del relatore con il copione",
             "zona avatar e fascia sottotitoli siano libere",
@@ -309,6 +337,11 @@ def verifica_regole_essenziali(errori):
             "chiedere allo staff l’approvazione del verbale solo con esito «superato»",
         ),
         "skills/pacchetto-presenta/SKILL.md": caricamento_verifiche + (
+            "copia per presenta del powerpoint approvato e archiviato",
+            "incollare il copione approvato slide per slide",
+            "non usare la generazione automatica del parlato, perché riscrive il testo approvato dal comitato",
+            "prima di chiedere l’approvazione del pacchetto, aprire la copia destinata al caricamento e verificare che le note della copia coincidano parola per parola con il copione approvato, slide per slide",
+            "registrare «non superato» per il pacchetto",
             "aggiunge «benvenuto» in posizione 1 e «conclusione» in ultima posizione",
             "se manca l’approvazione del comitato per la lezione o un’altra approvazione necessaria, applicare il blocco «approvazioni obbligatorie»",
             "se i file approvati non sono in `04 archivio`, fermarsi prima di preparare il pacchetto",
@@ -325,7 +358,9 @@ def verifica_regole_essenziali(errori):
         ),
         "skills/regia-corso/SKILL.md": riapertura + (
             "cercare `00 modelli/tema.md` nella cartella drive che raccoglie i corsi",
+            "appena si trova un tema nuovo o una nuova versione, chiedere allo staff la frase di approvazione con nome e versione del tema, anche alla prima adozione",
             "registrare il tema neutro v01 e comunicarlo allo staff",
+            "non chiedere al docente di scegliere uno stile",
         ),
     }
     percorsi_approvazioni = ["riferimenti/stato-corso.md"]
@@ -397,6 +432,15 @@ def main():
     for nome in sorted(skill_presenti):
         verifica_skill(cartella_skill / nome / "SKILL.md", blocchi.get(nome), errori)
     verifica_regole_essenziali(errori)
+    for risorsa in (
+        "riferimenti/specifiche-grafica.md",
+        "skills/redazione/references/profili.json",
+    ):
+        if not (PLUGIN / risorsa).is_file():
+            errori.append(f"risorsa grafica assente: {risorsa}")
+    for nome in ("classify_topic.py", "validate_deck.py", "piano_grafico.py", "check_pptx.py"):
+        if any(PLUGIN.rglob(nome)):
+            errori.append(f"programma di manutenzione incluso nel plugin: {nome}")
     verifica_parole(errori)
     if errori:
         for errore in errori:

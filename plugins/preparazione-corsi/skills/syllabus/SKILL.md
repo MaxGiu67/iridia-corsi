@@ -39,7 +39,7 @@ Conservare `stato-corso` alla radice della cartella del corso come documento leg
 - **Chi approva** · Persone incaricate dallo staff per le varie fasi e referente del comitato scientifico
 - **Nome del relatore: autorizzato da [nome e cognome], il [data]** · Compilare dopo l’autorizzazione esplicita di una persona dell’elenco «Chi approva» e rileggere prima di ogni lezione successiva. In assenza di un’autorizzazione valida, usare «relatore» nei materiali.
 - **Materiali e impostazioni** · Collegamento al modello PowerPoint, quantità di domande per modulo, soglia di superamento del corso, avatar e voce quando confermati
-- **Tema slide in uso** · Nome, file o collegamento Drive, versione e posizione dell’avatar. Per una modifica registrare nello «Storico» chi ha approvato la nuova versione e quando.
+- **Tema slide in uso** · Nome, file o collegamento Drive, versione e posizione dell’avatar. Per la prima adozione di un tema da `00 Modelli` e per ogni modifica registrare nello «Storico» chi ha approvato la versione e quando.
 
 #### Materiali esistenti
 
@@ -106,7 +106,7 @@ In «Fonti e versioni» registrare le fonti effettivamente usate da ogni lezione
 ### Esiti dei controlli e correzioni
 
 - **Bloccante.** Affermazione fattuale non sostenuta o contraria alla fonte, risposta del test errata, argomento del syllabus assente, dato personale da rimuovere secondo «Regole di scrittura», scostamento superiore al 10% dalla durata approvata o file illeggibile.
-- **Minore.** Rilievo di formulazione, etichetta, rimando impreciso ma rintracciabile, scostamento di durata entro il 10% o scelta didattica, purché il rilievo stesso non rientri fra i bloccanti. Elencare i minori nel verbale e portarli al comitato. Correggerli subito solo su richiesta dello staff, mantenendo la fase corrente.
+- **Minore.** Rilievo di formulazione, etichetta, rimando impreciso ma rintracciabile, scostamento di durata entro il 10% o scelta didattica, purché il rilievo stesso non rientri fra i bloccanti. Elencare i minori nel verbale e portarli al comitato. Nella revisione iniziale, correggere i minori solo su richiesta dello staff, mantenendo la fase corrente.
 
 | Esito del verbale | Quando registrarlo | Come proseguire |
 | --- | --- | --- |
@@ -118,9 +118,13 @@ Per un verbale precedente privo di esito esplicito, ricavare l’esito dai contr
 
 Per i rilievi dei controlli o del comitato, riaprire `scrittura` solo per i bloccanti e negli ambiti interessati. Se un bloccante già accertato impedisce di ultimare i controlli, registrare «non concluso» con i controlli rimasti aperti e correggere il bloccante. Se la correzione richiede di modificare titoli o durate approvati, ottenere prima l’approvazione della nuova versione del programma.
 
+A ogni correzione ricalcolare la durata totale della lezione dal parlato, includendo «Benvenuto», «Conclusione» e il tempo previsto per pause e attività. Indicare il totale stimato e lo scostamento dalla durata approvata nel programma. Se la stima supera l’obiettivo approvato di oltre il 5%, proporre tagli prima di consegnare la nuova versione.
+
 Presentare insieme tutti i file corretti, banca inclusa se aggiornata. Chiedere allo staff una sola frase di approvazione con ambito, file e versioni, prima dei controlli sulle nuove versioni. Questa approvazione congiunta è un’eccezione alla sequenza dispensa–banca riservata alle correzioni. Se cambia la dispensa e il contenuto dei quesiti resta identico, aggiornare i rimandi della banca mantenendo l’approvazione dei quesiti. Includere la banca nella richiesta per la revisione dei rimandi. Annotare nello storico la nuova versione della dispensa e della banca, i rimandi aggiornati e l’approvazione dei quesiti che rimane valida.
 
 Per la revisione successiva partire dall’ultimo verbale e confrontare le versioni. Verificare solo i passaggi modificati, i rilievi bloccanti precedenti e gli effetti sugli altri file. Completare i controlli rimasti aperti e riportare gli esiti già validi per i passaggi invariati. Riaprire un passaggio invariato già controllato solo se emerge un bloccante evidente e motivarlo nel nuovo verbale. Sottoporre al comitato le nuove versioni dopo l’approvazione del verbale aggiornato.
+
+Dopo la prima correzione, annotare i nuovi rilievi minori emersi durante il controllo mirato in un elenco per il comitato nel verbale aggiornato. Proseguire con l’approvazione del verbale quando l’esito è «superato». I nuovi rilievi minori non aprono un nuovo ciclo di correzione.
 
 ### Passaggi verso il pacchetto
 
@@ -128,9 +132,15 @@ Alla prima risposta operativa per l’ambito e quando serve orientare lo staff, 
 
 ## Cartella del corso su Google Drive
 
-Conservare nella cartella del corso e nelle sue sottocartelle solo i materiali del corso e il registro `stato-corso`. Usare un’area di lavoro esterna alla cartella del corso per script, file temporanei e altri file di servizio.
+Sul Drive del cliente salvare solo i materiali del corso nelle rispettive cartelle, il registro `stato-corso` e i file di `00 Modelli` quando l’utente li approva. Non creare altri file o cartelle in nessun punto del Drive del cliente, inclusa la radice.
 
-Conservare il tema del cliente in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi.
+Conservare il tema approvato del cliente in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi.
+
+Tenere script, file temporanei, PDF di lavoro e immagini di anteprima nello spazio temporaneo dell’ambiente di Claude, fuori dal Drive del cliente. A fine lavoro cancellarli e confermare la rimozione in chat dopo averla verificata.
+
+Se l’ambiente blocca un’operazione, per esempio negando l’accesso a un file o impedendo di cancellare un temporaneo, spiegare in una frase semplice che cosa è bloccato e che cosa cambia per il corso. Omettere percorsi di sistema e istruzioni tecniche. Se non è possibile lavorare fuori dal Drive, chiedere una sola volta allo staff dove lavorare. Non creare file o cartelle di servizio nel Drive del cliente.
+
+Mostrare le anteprime in chat o descriverle. Non salvarle sul Drive del cliente.
 
 ```text
 [Titolo del corso]
@@ -148,6 +158,8 @@ Conservare il tema del cliente in `00 Modelli/tema.md` nella cartella Drive che 
 | `03 Comitato` | Indice dei materiali per la revisione scientifica, copie delle versioni inviate con i rimandi alle fonti, verbale del comitato e nuove versioni delle correzioni ricevute. |
 | `04 Archivio` | Copie delle versioni approvate dal comitato, con il relativo indice e verbale, e dispense per i corsisti prodotte dopo l’approvazione, collegate alla versione approvata. Conservare anche le versioni già archiviate che diventano superate e indicarne lo stato nell’indice. |
 | `stato-corso` | Registro alla radice con fonti, fasi e approvazioni (vedi «Stato del corso»). Tenere qui anche le revisioni datate se occorre creare un nuovo file. |
+
+Al momento dell’archiviazione verificare dentro ogni file che le diciture di stato corrispondano all’approvazione. Rimuovere le diciture provvisorie come «da approvare» o «bozza», oppure sostituirle con lo stato effettivo e la versione approvata. Limitare l’intervento alle diciture di stato e conservare il contenuto approvato.
 
 Usare nomi che mostrino l’ambito, il tipo di materiale e la versione, per esempio `M01-L02-slide-v02.pptx`, `M01-domande-v01.json` o `F03-L02-fonte-pulita-v02.md`. Assegnare un nuovo nome e una nuova versione ai file corretti, anche se la correzione arriva da una persona. Usare link diretti e nomi dei file nell’indice e nel registro, così è possibile ritrovare la versione esatta.
 
@@ -167,7 +179,7 @@ Se il connettore non consente una scrittura o una copia, consegnare allo staff i
 ### Fonti e dati personali
 
 - Ancorare ogni affermazione fattuale alla versione e al passo effettivamente consultato. Esempi di rimando sono `[F01 v02, p. 12]`, `[F02 v01, § 3.2]` e `[F03 v01, L2 00:14:32]`. Nelle fonti da webinar conservare il rimando originale `[L<n> hh:mm:ss]`, con numero di lezione e istante della registrazione.
-- Usare i riferimenti nella dispensa, nelle note delle slide per ogni elemento visivo con contenuto e separatamente per il copione. Il riferimento deve poter essere ricondotto all’affermazione precisa. Distinguere citazioni, parafrasi ed esempi didattici. Se il documento non ha numeri di pagina, usare il titolo della sezione e un paragrafo o un breve estratto riconoscibile.
+- Usare i riferimenti nella dispensa, nelle note delle slide del PowerPoint di lavoro per ogni elemento visivo con contenuto e separatamente per il copione. Il riferimento deve poter essere ricondotto all’affermazione precisa. Distinguere citazioni, parafrasi ed esempi didattici. Se il documento non ha numeri di pagina, usare il titolo della sezione e un paragrafo o un breve estratto riconoscibile.
 - Per i termini tecnici che la fonte non definisce aggiungere una breve «spiegazione redazionale». Segnare gli esempi didattici aggiunti come «esempio redazionale» e indicare come contributi della redazione anche i consigli aggiunti e i raccordi che aggiungono contenuto. Nella dispensa identificare ciascun passaggio nel punto in cui compare. Nel copione elencare ogni passaggio redazionale nelle note del relativo blocco, fuori dal parlato. Riportare tutti i passaggi nel verbale per il comitato con file, versione e posizione. Per le affermazioni fattuali eventualmente presenti in questi passaggi, riportare il relativo riscontro.
 - Usare la dispensa di lavoro con i rimandi per i controlli e il comitato. Dopo l’approvazione del comitato, riprendere lo stesso testo per la dispensa dei corsisti, rimuovendo i codici dei rimandi e aggiungendo la bibliografia finale.
 - Quando manca un riscontro, scrivere «da verificare» e precisare quale fonte o controllo serve. Evitare di inventare valori, norme, autori, riferimenti e passi di una fonte. Rimettere la verifica dei contenuti al comitato scientifico.
@@ -176,5 +188,9 @@ Se il connettore non consente una scrittura o una copia, consegnare allo staff i
 - Togliere o rendere generico ogni dato che identifica una persona diversa dal relatore, compresi nomi di partecipanti, colleghi, alunni o familiari, scuole, enti, luoghi e dettagli che permettono di riconoscerli, email, telefoni, presenze, chat, condizioni di salute e situazioni personali. Negli esempi usare formule come «un’insegnante» o «un bambino di quattro anni». Applicare la regola anche dentro gli interventi del relatore e nelle sue risposte alle domande.
 - Restano i nomi di autori, studiosi e figure pubbliche citati per le loro opere, teorie o posizioni pubbliche, e i riferimenti a norme ed enti istituzionali: non sono dati personali da togliere.
 - Nei webinar mantenere il nome del relatore solo con l’autorizzazione esplicita di una persona dell’elenco «Chi approva», registrata nello stato del corso (vedi «Stato del corso»). Rileggere l’autorizzazione prima di lavorare a ogni lezione successiva. Registrare i nomi delle persone che approvano nel registro e nei verbali di approvazione.
+
+### Note del PowerPoint
+
+Conservare il parlato e le fonti nelle note del PowerPoint di lavoro e di quello archiviato. Nel pacchetto per Presenta usare una copia distinta. Le note di ogni slide della copia contengono solo il parlato approvato di quella slide, senza intestazioni. Lasciare vuote le note della copertina e delle slide di soli contatti. Escludere fonti, soluzioni, annotazioni redazionali e diciture come «da non leggere».
 
 <!-- fine regole comuni -->

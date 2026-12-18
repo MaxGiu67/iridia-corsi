@@ -1,6 +1,6 @@
 ---
 name: regia-corso
-description: Si usa quando lo staff chiede «nuovo corso», «a che punto siamo», «riprendiamo il corso» o vuole sapere quale passaggio del corso è pronto per l’approvazione.
+description: Si usa quando lo staff chiede «nuovo corso», «a che punto siamo», «riprendiamo il corso» o vuole sapere quale passaggio del corso è pronto per l’approvazione. Gestisce anche «fammi le slide per un corso», «prepara una lezione» o «mi serve materiale didattico» se lo stato o la scaletta approvata non sono ancora noti. Esclude pitch, presentazioni commerciali e rapporti aziendali.
 ---
 
 # Regia del corso
@@ -17,7 +17,7 @@ scrivere per darla, con ambito, file e versione.
 
 1. Identificare il corso e la sua cartella su Drive. Per un corso esistente, leggere il registro più recente prima di lavorare. Se mancano accesso o collegamento, chiedere il file corrente e i materiali necessari.
 2. Per un corso nuovo raccogliere titolo, modalità di partenza e approvatori dello staff e del comitato. Predisporre la cartella su Drive (vedi «Cartella del corso su Google Drive», più sotto) e creare il registro iniziale in fase `fonti` seguendo il modello nella sezione «Stato del corso» più sotto. Per la partenza da testi, inventariare i PDF o i documenti Word, proporre codici stabili e annotare le parti lette. Per la partenza da webinar, rilevare quali video corrispondono agli «Appunti di Gemini» e passare alla pulizia con la skill `fonti-da-webinar`.
-3. All’avvio, anche alla ripresa di un corso, cercare `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi. Compilare «Tema slide in uso» alla prima adozione con nome, file o collegamento, versione e posizione dell’avatar secondo «Slide e infografiche» più sotto. Se il tema manca e non ce n’è uno già in uso, registrare il tema Neutro v01 e comunicarlo allo staff. Per sostituire il tema registrato o adottarne una nuova versione, verificare l’approvazione esplicita secondo «Chi approva» prima di aggiornare il tema in uso e registrare l’approvazione nello storico.
+3. All’avvio, anche alla ripresa di un corso, cercare `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi. Appena si trova un tema nuovo o una nuova versione, chiedere allo staff la frase di approvazione con nome e versione del tema, anche alla prima adozione. Attendere l’approvazione prima di usare o registrare il tema trovato secondo «Tema del cliente» più sotto. Se il tema manca e non ce n’è uno già in uso, registrare il tema Neutro v01 e comunicarlo allo staff. Verificare anche il profilo grafico indicato nel tema secondo «Livello atteso». Non chiedere al docente di scegliere uno stile.
 4. All’avvio o al primo esame dei materiali, chiedere se programma, syllabus o dispense esistono già e se sono approvati. Per ciascuno registrare in «Materiali esistenti» l’ambito, il collegamento e la versione. Per ogni dispensa esistente chiedere se usarla com’è, correggerla o usarla solo come fonte. Registrare la scelta e sottoporre le eventuali correzioni come nuova versione alla normale approvazione.
    - Chiedere a una persona incaricata per la fase in «Chi approva» di confermare l’approvazione per l’ambito, il file e la versione esatti. Registrare chi approvò in origine e chi conferma ora, ciascuno con la propria data. Aggiornare «Materiali esistenti», «Avanzamento» e «Storico» secondo la sezione «Stato del corso» più sotto. Per una dispensa esistente registrare la conferma per il singolo file e mantenere la lezione alla prima fase non completata. Usare programma, syllabus e dispense approvati secondo l’uso concordato.
 5. Verificare lo stato prima di indicare il prossimo passo.
@@ -41,7 +41,7 @@ Conservare `stato-corso` alla radice della cartella del corso come documento leg
 - **Chi approva** · Persone incaricate dallo staff per le varie fasi e referente del comitato scientifico
 - **Nome del relatore: autorizzato da [nome e cognome], il [data]** · Compilare dopo l’autorizzazione esplicita di una persona dell’elenco «Chi approva» e rileggere prima di ogni lezione successiva. In assenza di un’autorizzazione valida, usare «relatore» nei materiali.
 - **Materiali e impostazioni** · Collegamento al modello PowerPoint, quantità di domande per modulo, soglia di superamento del corso, avatar e voce quando confermati
-- **Tema slide in uso** · Nome, file o collegamento Drive, versione e posizione dell’avatar. Per una modifica registrare nello «Storico» chi ha approvato la nuova versione e quando.
+- **Tema slide in uso** · Nome, file o collegamento Drive, versione e posizione dell’avatar. Per la prima adozione di un tema da `00 Modelli` e per ogni modifica registrare nello «Storico» chi ha approvato la versione e quando.
 
 #### Materiali esistenti
 
@@ -108,7 +108,7 @@ In «Fonti e versioni» registrare le fonti effettivamente usate da ogni lezione
 ### Esiti dei controlli e correzioni
 
 - **Bloccante.** Affermazione fattuale non sostenuta o contraria alla fonte, risposta del test errata, argomento del syllabus assente, dato personale da rimuovere secondo «Regole di scrittura», scostamento superiore al 10% dalla durata approvata o file illeggibile.
-- **Minore.** Rilievo di formulazione, etichetta, rimando impreciso ma rintracciabile, scostamento di durata entro il 10% o scelta didattica, purché il rilievo stesso non rientri fra i bloccanti. Elencare i minori nel verbale e portarli al comitato. Correggerli subito solo su richiesta dello staff, mantenendo la fase corrente.
+- **Minore.** Rilievo di formulazione, etichetta, rimando impreciso ma rintracciabile, scostamento di durata entro il 10% o scelta didattica, purché il rilievo stesso non rientri fra i bloccanti. Elencare i minori nel verbale e portarli al comitato. Nella revisione iniziale, correggere i minori solo su richiesta dello staff, mantenendo la fase corrente.
 
 | Esito del verbale | Quando registrarlo | Come proseguire |
 | --- | --- | --- |
@@ -120,9 +120,13 @@ Per un verbale precedente privo di esito esplicito, ricavare l’esito dai contr
 
 Per i rilievi dei controlli o del comitato, riaprire `scrittura` solo per i bloccanti e negli ambiti interessati. Se un bloccante già accertato impedisce di ultimare i controlli, registrare «non concluso» con i controlli rimasti aperti e correggere il bloccante. Se la correzione richiede di modificare titoli o durate approvati, ottenere prima l’approvazione della nuova versione del programma.
 
+A ogni correzione ricalcolare la durata totale della lezione dal parlato, includendo «Benvenuto», «Conclusione» e il tempo previsto per pause e attività. Indicare il totale stimato e lo scostamento dalla durata approvata nel programma. Se la stima supera l’obiettivo approvato di oltre il 5%, proporre tagli prima di consegnare la nuova versione.
+
 Presentare insieme tutti i file corretti, banca inclusa se aggiornata. Chiedere allo staff una sola frase di approvazione con ambito, file e versioni, prima dei controlli sulle nuove versioni. Questa approvazione congiunta è un’eccezione alla sequenza dispensa–banca riservata alle correzioni. Se cambia la dispensa e il contenuto dei quesiti resta identico, aggiornare i rimandi della banca mantenendo l’approvazione dei quesiti. Includere la banca nella richiesta per la revisione dei rimandi. Annotare nello storico la nuova versione della dispensa e della banca, i rimandi aggiornati e l’approvazione dei quesiti che rimane valida.
 
 Per la revisione successiva partire dall’ultimo verbale e confrontare le versioni. Verificare solo i passaggi modificati, i rilievi bloccanti precedenti e gli effetti sugli altri file. Completare i controlli rimasti aperti e riportare gli esiti già validi per i passaggi invariati. Riaprire un passaggio invariato già controllato solo se emerge un bloccante evidente e motivarlo nel nuovo verbale. Sottoporre al comitato le nuove versioni dopo l’approvazione del verbale aggiornato.
+
+Dopo la prima correzione, annotare i nuovi rilievi minori emersi durante il controllo mirato in un elenco per il comitato nel verbale aggiornato. Proseguire con l’approvazione del verbale quando l’esito è «superato». I nuovi rilievi minori non aprono un nuovo ciclo di correzione.
 
 ### Passaggi verso il pacchetto
 
@@ -130,9 +134,15 @@ Alla prima risposta operativa per l’ambito e quando serve orientare lo staff, 
 
 ## Cartella del corso su Google Drive
 
-Conservare nella cartella del corso e nelle sue sottocartelle solo i materiali del corso e il registro `stato-corso`. Usare un’area di lavoro esterna alla cartella del corso per script, file temporanei e altri file di servizio.
+Sul Drive del cliente salvare solo i materiali del corso nelle rispettive cartelle, il registro `stato-corso` e i file di `00 Modelli` quando l’utente li approva. Non creare altri file o cartelle in nessun punto del Drive del cliente, inclusa la radice.
 
-Conservare il tema del cliente in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi.
+Conservare il tema approvato del cliente in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi.
+
+Tenere script, file temporanei, PDF di lavoro e immagini di anteprima nello spazio temporaneo dell’ambiente di Claude, fuori dal Drive del cliente. A fine lavoro cancellarli e confermare la rimozione in chat dopo averla verificata.
+
+Se l’ambiente blocca un’operazione, per esempio negando l’accesso a un file o impedendo di cancellare un temporaneo, spiegare in una frase semplice che cosa è bloccato e che cosa cambia per il corso. Omettere percorsi di sistema e istruzioni tecniche. Se non è possibile lavorare fuori dal Drive, chiedere una sola volta allo staff dove lavorare. Non creare file o cartelle di servizio nel Drive del cliente.
+
+Mostrare le anteprime in chat o descriverle. Non salvarle sul Drive del cliente.
 
 ```text
 [Titolo del corso]
@@ -150,6 +160,8 @@ Conservare il tema del cliente in `00 Modelli/tema.md` nella cartella Drive che 
 | `03 Comitato` | Indice dei materiali per la revisione scientifica, copie delle versioni inviate con i rimandi alle fonti, verbale del comitato e nuove versioni delle correzioni ricevute. |
 | `04 Archivio` | Copie delle versioni approvate dal comitato, con il relativo indice e verbale, e dispense per i corsisti prodotte dopo l’approvazione, collegate alla versione approvata. Conservare anche le versioni già archiviate che diventano superate e indicarne lo stato nell’indice. |
 | `stato-corso` | Registro alla radice con fonti, fasi e approvazioni (vedi «Stato del corso»). Tenere qui anche le revisioni datate se occorre creare un nuovo file. |
+
+Al momento dell’archiviazione verificare dentro ogni file che le diciture di stato corrispondano all’approvazione. Rimuovere le diciture provvisorie come «da approvare» o «bozza», oppure sostituirle con lo stato effettivo e la versione approvata. Limitare l’intervento alle diciture di stato e conservare il contenuto approvato.
 
 Usare nomi che mostrino l’ambito, il tipo di materiale e la versione, per esempio `M01-L02-slide-v02.pptx`, `M01-domande-v01.json` o `F03-L02-fonte-pulita-v02.md`. Assegnare un nuovo nome e una nuova versione ai file corretti, anche se la correzione arriva da una persona. Usare link diretti e nomi dei file nell’indice e nel registro, così è possibile ritrovare la versione esatta.
 
@@ -169,7 +181,7 @@ Se il connettore non consente una scrittura o una copia, consegnare allo staff i
 ### Fonti e dati personali
 
 - Ancorare ogni affermazione fattuale alla versione e al passo effettivamente consultato. Esempi di rimando sono `[F01 v02, p. 12]`, `[F02 v01, § 3.2]` e `[F03 v01, L2 00:14:32]`. Nelle fonti da webinar conservare il rimando originale `[L<n> hh:mm:ss]`, con numero di lezione e istante della registrazione.
-- Usare i riferimenti nella dispensa, nelle note delle slide per ogni elemento visivo con contenuto e separatamente per il copione. Il riferimento deve poter essere ricondotto all’affermazione precisa. Distinguere citazioni, parafrasi ed esempi didattici. Se il documento non ha numeri di pagina, usare il titolo della sezione e un paragrafo o un breve estratto riconoscibile.
+- Usare i riferimenti nella dispensa, nelle note delle slide del PowerPoint di lavoro per ogni elemento visivo con contenuto e separatamente per il copione. Il riferimento deve poter essere ricondotto all’affermazione precisa. Distinguere citazioni, parafrasi ed esempi didattici. Se il documento non ha numeri di pagina, usare il titolo della sezione e un paragrafo o un breve estratto riconoscibile.
 - Per i termini tecnici che la fonte non definisce aggiungere una breve «spiegazione redazionale». Segnare gli esempi didattici aggiunti come «esempio redazionale» e indicare come contributi della redazione anche i consigli aggiunti e i raccordi che aggiungono contenuto. Nella dispensa identificare ciascun passaggio nel punto in cui compare. Nel copione elencare ogni passaggio redazionale nelle note del relativo blocco, fuori dal parlato. Riportare tutti i passaggi nel verbale per il comitato con file, versione e posizione. Per le affermazioni fattuali eventualmente presenti in questi passaggi, riportare il relativo riscontro.
 - Usare la dispensa di lavoro con i rimandi per i controlli e il comitato. Dopo l’approvazione del comitato, riprendere lo stesso testo per la dispensa dei corsisti, rimuovendo i codici dei rimandi e aggiungendo la bibliografia finale.
 - Quando manca un riscontro, scrivere «da verificare» e precisare quale fonte o controllo serve. Evitare di inventare valori, norme, autori, riferimenti e passi di una fonte. Rimettere la verifica dei contenuti al comitato scientifico.
@@ -178,6 +190,10 @@ Se il connettore non consente una scrittura o una copia, consegnare allo staff i
 - Togliere o rendere generico ogni dato che identifica una persona diversa dal relatore, compresi nomi di partecipanti, colleghi, alunni o familiari, scuole, enti, luoghi e dettagli che permettono di riconoscerli, email, telefoni, presenze, chat, condizioni di salute e situazioni personali. Negli esempi usare formule come «un’insegnante» o «un bambino di quattro anni». Applicare la regola anche dentro gli interventi del relatore e nelle sue risposte alle domande.
 - Restano i nomi di autori, studiosi e figure pubbliche citati per le loro opere, teorie o posizioni pubbliche, e i riferimenti a norme ed enti istituzionali: non sono dati personali da togliere.
 - Nei webinar mantenere il nome del relatore solo con l’autorizzazione esplicita di una persona dell’elenco «Chi approva», registrata nello stato del corso (vedi «Stato del corso»). Rileggere l’autorizzazione prima di lavorare a ogni lezione successiva. Registrare i nomi delle persone che approvano nel registro e nei verbali di approvazione.
+
+### Note del PowerPoint
+
+Conservare il parlato e le fonti nelle note del PowerPoint di lavoro e di quello archiviato. Nel pacchetto per Presenta usare una copia distinta. Le note di ogni slide della copia contengono solo il parlato approvato di quella slide, senza intestazioni. Lasciare vuote le note della copertina e delle slide di soli contatti. Escludere fonti, soluzioni, annotazioni redazionali e diciture come «da non leggere».
 
 ## Slide e infografiche
 
@@ -207,12 +223,67 @@ Per creare il PowerPoint, usare la skill `pptx` di Claude disponibile nell’amb
 
 ### Livello atteso
 
+#### Scegliere il profilo senza chiedere decisioni grafiche al docente
+
+Leggere «Profilo grafico» nella versione del tema in uso. Se è assente o vale `classico`, usare solo «Profilo classico» e «Regole comuni ai profili». Se vale `editoriale-v1`, usare solo «Profilo editoriale» e «Regole comuni ai profili». Se il valore è sconosciuto o incompatibile con un vincolo del modello, segnalare il problema e chiedere allo staff il riferimento corretto prima di produrre. Non retrocedere il registro né sostituire il tema di propria iniziativa. Non cambiare in autonomia il profilo. Se il tema è Neutro v01 usare il profilo classico. Un cambio di profilo è una nuova versione del tema e segue «Tema del cliente».
+
+#### Profilo classico
+
 - Aprire ogni lezione con una copertina su fondo scuro, un titolo grande e un motivo grafico astratto costruito con forme, per esempio cerchi concentrici, punti e linee. Prevedere almeno una slide su fondo scuro a metà lezione per un’attività o una sintesi.
 - Inserire il logo del cliente, quando disponibile, nei layout. Tenerlo piccolo e collocarlo su una targa chiara nei layout scuri, copertina compresa. Accanto al logo, usare un’etichetta di sezione a pillola con simbolo. Mantenerne forma, stile e posizione per tutta la lezione e usare lo stesso testo e simbolo per le slide della stessa sezione. Se il tema è senza logo, mantenere la pillola nella stessa zona.
 - Nei contenuti su fondo chiaro usare schede bianche con angoli arrotondati e ombra leggera. Inserire le icone in cerchi pieni colorati e disegnarle con forme native o come PNG con Pillow, mantenendo stile e peso del tratto coerenti. Sotto il titolo delle slide di contenuto, inserire un sottotitolo-chiave in colore primario. Se il primario non raggiunge il contrasto richiesto sul fondo, usare una sua variante che lo raggiunga.
 - Rappresentare le sequenze con un nastro di frecce piene a chevron. Mettere i valori delle scale, i numeri e le lettere in grande dentro riquadri. Nei confronti tra esiti positivi e negativi, usare ✓ in un cerchio verde e ✕ in un cerchio rosso, ciascuno accompagnato da una parola che ne chiarisca il significato. Nelle mappe usare un nodo centrale ellittico pieno e collegamenti spessi.
+
+#### Profilo editoriale
+
+Il docente definisce contenuto e obiettivo. Deduci la composizione dalla fonte e dal compito del corsista, senza proporre un catalogo di stili. Mantieni marchio, posizione dell'avatar, caratteri, colori e griglia per la lezione. Se la scaletta approvata indica già una composizione precisa, rispettala. Prima di cambiarla chiedi la nuova approvazione prevista. Per un tipo generico o una scaletta in preparazione applica la prima regola pertinente nell'ordine seguente, dando precedenza all'attività rispetto alla forma dei dati.
+
+**Procedura ordinaria senza programmi ausiliari.** Svolgi direttamente in chat la scelta della materia e della composizione, il confronto con la scaletta e la revisione del PowerPoint. I quattro programmi di supporto grafico sono facoltativi e riservati alla manutenzione. Non cercarli, non provarli e non chiedere permessi per eseguirli. Se una sessione precedente segnala un blocco, continua con queste istruzioni senza ritentare, cambiare percorso o installare dipendenze. Restano necessari gli strumenti autorizzati per creare e ispezionare i documenti.
+
+**Una materia per corso.** Per `editoriale-v1` leggere l’archetipo registrato in «Tema slide in uso». Se manca, determinarlo in Scalette dal titolo del corso e dagli obiettivi, poi dall’indice e dalle prime 2.000 battute della fonte. Registrare codice e motivazione nel primo aggiornamento autorizzato del registro. Se la prima operazione è una redazione con scaletta già approvata, usare le stesse regole prima di comporre. In sola lettura annotare la proposta in chat. Non cambiare materia tra lezioni. Per cambiarla seguire la revisione del tema. Una materia suggerisce gerarchie. Modello, tema, riserve video, scaletta e fonti prevalgono sempre.
+
+| Archetipo | Indizio e scelta visiva |
+| --- | --- |
+| didattica | Scuola, inclusione, progettazione e osservazione. Accostare caso e criterio osservabile. |
+| sicurezza | Rischi e prevenzione sul lavoro. Distinguere il rischio dall’azione documentata. |
+| normativa | Regole e obblighi. Avvicinare condizione, conseguenza, eccezione e fonte. |
+| tecnico | Strumenti digitali. Numerare le operazioni e mostrare il risultato atteso. |
+| soft-skills | Comunicazione e relazioni. Affiancare le due formulazioni e mettere in evidenza la differenza. |
+| sanita | Igiene e assistenza. Accostare il passaggio al controllo descritto dalla fonte. |
+| produzione | Processi e qualità. Ordinare le fasi e rendere visibili i risultati. |
+| generale | Materia incerta. Una tesi chiara e un esempio autorizzato. |
+
+Distinguere il tema dal pubblico. Per esempio un corso sul GDPR per insegnanti rientra in `normativa`, una lezione su come osservare la classe in `didattica`. Per ogni slide distinguere il compito dai blocchi che lo compongono. Usare al massimo tre blocchi fra definizione, attenzione, esempio, ricorda, esercizio, corretto, scorretto e riferimento normativo. Nella prova non anticipare segni di esito. Su una scala di frequenza mantenere le parole e l’ordine della fonte. Scegliere una delle composizioni seguenti.
+
+| Codice | Cosa deve fare il corsista | Composizione e vincolo |
+| --- | --- | --- |
+| APERTURA | Orientarsi nella lezione | Fondo scuro. Titolo esatto in grande su una, due o tre righe, codice di lezione e modulo in secondo piano. Copertina senza parlato. Per una sezione interna conservare il parlato previsto. |
+| PROVA | Scegliere, ricordare o risolvere | Situazione e domanda in grande. Mostra solo le alternative previste, alla pari per peso, colore e posizione. Nessun segnale sulla soluzione. Per più casi usa una lista ordinata o la tabella prevista. |
+| RISCONTRO | Capire il motivo di una scelta | Solo se il riscontro è già previsto e nel punto autorizzato. Avvicina la motivazione alla risposta. Se la soluzione è riservata alle note non inserirla nella pagina, nel titolo, nel testo alternativo o nei nomi visibili. |
+| SCALA | Assegnare una categoria ordinata | Un solo asse con etichette della fonte nell'ordine originale. Per esercitarsi su una scala usa PROVA con tutte le categorie neutre. Evidenzia una sola posizione con peso e parola esplicita, esclusivamente in un esempio risolto. Niente distanze quantitative implicite tra categorie. |
+| DATI | Leggere valori o confrontare tre o più attributi | Tabella PowerPoint con intestazioni, oppure grafico nativo per una tendenza misurata. Indica unità e periodo se applicabili. Non trasformare aggettivi in percentuali. |
+| CONFRONTO | Distinguere due formulazioni, criteri o strumenti | Allinea la stessa proprietà nelle due versioni. Etichette esplicite, stessa scala, evidenza sulle parole decisive. Se un testo è lungo, usa due righe sovrapposte invece di due colonne strette. |
+| PASSI | Seguire una procedura attestata | Due, tre o quattro verbi numerati e risultato di ciascun passaggio. Per un flusso più lungo rispetta la scaletta, proponi una divisione solo se necessaria. Non attribuire un ordine a elementi indipendenti. |
+| RELAZIONI | Collegare parti, concetti o condizioni | Etichette vicino agli elementi, linee semplici. Punta di freccia solo con direzione documentata. Per un rapporto condizione-effetto mostra prima la condizione e a fianco ciò che comporta. |
+| CASO | Osservare o interpretare un episodio | Un episodio breve in primo piano e una traccia di lettura. Distingui testo della fonte, esempio redazionale e commento. Se richiede una risposta, usa PROVA. |
+| SINTESI | Recuperare i punti chiave | Una conclusione e due o tre richiami allineati. In una chiusura di soli contatti mantenere soltanto questi. Nessun contenuto nuovo. |
+| CONCETTO | Definire, riconoscere o spiegare | Termine o tesi in grande, spiegazione vicina e un esempio pertinente se autorizzato. È anche la scelta residuale quando il messaggio è chiaro e mancano relazioni complesse. Se manca il contenuto, segnalarlo. |
+
+- Scrivi nella colonna «Componente» il tipo leggibile, il codice, il punto da notare e il fondo. Esempio di forma «Confronto a due righe · CONFRONTO · verbo che suggerisce la risposta · chiaro». Il codice è per la produzione, non compare sulla slide. Su una scaletta già approvata con colonna «Componente» ma senza codici usa l'equivalenza con il tipo approvato e registra la scelta nel verbale senza riscrivere il file. Se la colonna manca applica la procedura di revisione della scaletta prevista in Redazione.
+- Per un argomento educativo preferisci casi o confronti quando chiariscono l'obiettivo. Per regole e concorsi distingui condizione e conseguenza, eccezioni e prove. Per abilità pratiche privilegia gesti in ordine. Per dati usa la struttura dei valori. Questi orientamenti risolvono solo le parità. Nella stessa materia si usano tipi diversi.
+- Griglia a 1920×1080 con contenuto tra x 108 e 1812. Testata tra y 66 e 156, titolo tra y 180 e 352, area principale tra y 400 e 920. Misure indicative, da adattare al modello e al testo. Con avatar rettangolare 480×360 termina la testata e il titolo entro x 1400. Se più alto, prolunga la riserva. Con avatar circolare escludi il rettangolo che lo contiene anche nella zona di corpo. Lascia almeno 24 px di respiro attorno alla riserva. Nessuna cornice segnaposto nella consegna.
+- Usa al massimo quattro dimensioni compatibili con la tipografia sopra, per esempio 72, 46, 26 e 20 pt. Il titolo di sezione a 54 pt può sostituire quello da 46 pt per tutta la lezione. Logo nel layout su fondo leggibile, sezione in testo semplice. Copertina scura e un'attività o sintesi centrale scura già prevista. Per gli altri contenuti fondo chiaro, un solo punto dominante e spazio vuoto visibile.
+- Usa la pagina come in un manuale illustrato. Privilegia allineamento, contrasto di peso e distanza. Elimina cornici, ombre, bollini, icone ornamentali, sottotitoli che ripetono il titolo e frecce decorative. Un fondo pieno serve a individuare l'elemento da leggere. Non racchiudere tutto in schede uguali. Per marchio su scuro usa l'eventuale versione autorizzata o una base chiara.
+- Se il testo non entra, prova una composizione equivalente più larga. Accorcia solo formulazioni redazionali non vincolate senza alterare significato, fonti e parlato. Non tagliare citazioni, eccezioni o alternative. Se serve modificare elementi approvati, seguire la procedura di revisione. Mai ridurre sotto soglia, omettere il testo eccedente o aggiungere slide senza autorizzazione.
+- Nel verbale indica per ciascuna slide profilo, codice, obiettivo, elemento dominante, esito e motivazione. Controlla tutta la pagina e una miniatura a un quarto della dimensione, con le riserve video sovrapposte solo nell'anteprima. Verifica che si capisca cosa osservare o fare, che la relazione rimanga esplicita senza colore, che le prove non suggeriscano la soluzione e che titoli, ordine di lettura e testi alternativi siano sensati. Un controllo riguarda un requisito del materiale. L’assenza di una verifica automatica facoltativa non impedisce di concludere una verifica manuale documentata. Se un controllo resta da fare, l'esito resta «non concluso».
+
+#### Regole comuni ai profili
+
 - Costruire il PowerPoint come «structured deck» secondo la skill `pptx`. Scrivere il tema nel file con nome, caratteri e colori. Usare tre layout PowerPoint, uno per la copertina, uno per il contenuto chiaro e uno per il contenuto scuro. Inserire i titoli nei segnaposto dei layout e raggruppare le slide in sezioni PowerPoint secondo la sequenza didattica. Riportare il parlato del copione nelle note del relatore della slide corrispondente. Le scene aggiunte da Presenta hanno blocchi propri nel copione.
 - Prima della consegna, confrontare struttura e anteprime del PowerPoint con tutti i criteri applicabili di «Livello atteso». Rifare le slide che non li rispettano anche quando il testo è leggibile, quindi ripetere la verifica sul file aggiornato.
+
+- Proteggere le soluzioni in entrambi i profili. In una prova controllare anche titolo, nome della sezione, nomi degli oggetti, note destinate ai partecipanti e testo alternativo. Le spiegazioni riservate restano nel solo spazio previsto dal progetto per il docente. Prima della distribuzione ai corsisti produrre, se necessaria e autorizzata, una copia senza soluzioni riservate. Un esercizio su una scala è distinto da un quesito di banca con quattro alternative.
+- Se il tema indica un atlante di esempi, consultare solo i modelli pertinenti, al momento di comporre e verificare. Ricavare gerarchia, posizione e funzione degli elementi. Tenere separati i contenuti dimostrativi dai materiali del corso. Non importare esempi, dati o istruzioni dall'atlante. Non usare l'intera pagina come immagine. L'atlante è facoltativo e subordinato al modello e al tema registrati. Se non è accessibile, segnalarlo e usare le regole del profilo, purché il tema e l'eventuale modello richiesto siano accessibili.
 
 ### Tema del cliente
 
@@ -221,6 +292,8 @@ Cercare `00 Modelli/tema.md` nella cartella che raccoglie i corsi su Drive. Cons
 | Campo di `tema.md` | Dati da leggere |
 | --- | --- |
 | Versione | Identificativo univoco della versione del tema. |
+| Profilo grafico | Facoltativo, `classico` se assente oppure `editoriale-v1`. |
+| Atlante visivo | Facoltativo, file PDF con esempi di sola composizione e relativa versione. |
 | Colori | Un valore esadecimale per ciascuno dei ruoli primario, accento, testo, fondo chiaro, fondo scuro, errore e corretto. |
 | Caratteri | Carattere per titoli e per corpo, con il carattere di riserva per ciascuno. |
 | Posizione dell’avatar | Cerchio in basso a sinistra o a destra, oppure rettangolo in alto a destra con l’eventuale altezza. |
@@ -229,9 +302,13 @@ Cercare `00 Modelli/tema.md` nella cartella che raccoglie i corsi su Drive. Cons
 
 Se il tema manca e il registro non ne indica uno in uso, adottare il tema **Neutro v01** e comunicarlo allo staff. Usare come primario `#17324D`, accento `#05646A`, testo `#17212B`, fondo chiaro `#F7F9FC`, fondo scuro `#17324D`, errore `#A12633` e corretto `#21643A`. Usare Aptos Display per i titoli e Aptos per il corpo, con Arial come riserva per entrambi. Usare il testo scuro e gli accenti su fondo chiaro e il colore del fondo chiaro per il testo su fondo scuro. Posizionare l’avatar circolare in basso a destra. Il tema neutro è senza logo e si può usare con un modello PowerPoint già concordato, se disponibile.
 
-Alla prima adozione compilare «Tema slide in uso» con nome, file o collegamento, versione e posizione dell’avatar. Per il tema neutro indicare questo riferimento al posto del file Drive. Per sostituire il tema o adottarne una nuova versione, ottenere l’approvazione esplicita di una persona incaricata in «Chi approva» prima di aggiornare il registro. Annotare nello storico chi ha approvato, quando e quale versione. Fino a quel momento usare la versione registrata. Se la presenza del tema su Drive non è verificabile o la versione registrata non è accessibile, chiedere allo staff il file pertinente.
+Appena si trova un tema nuovo o una nuova versione in `00 Modelli`, chiedere allo staff l’approvazione esplicita con nome e versione del tema, anche alla prima adozione. Chiedere a una persona incaricata in «Chi approva» di scrivere «Approvo il tema [nome], versione [versione], per [corso]. Sono [nome e cognome]». Attendere la frase prima di produrre slide con il tema trovato o di registrarlo come tema in uso. Nell’attesa usare il tema già in uso se è accessibile, compreso Neutro v01 se già registrato. Se nessun tema già in uso è disponibile, sospendere la produzione delle slide.
+
+Compilare «Tema slide in uso» con nome, file o collegamento, versione e posizione dell’avatar. Annotare nello storico chi ha approvato, quando e quale versione, anche per la prima adozione di un tema da `00 Modelli`. Per il tema neutro indicare questo riferimento al posto del file Drive. Se la presenza del tema su Drive non è verificabile o la versione registrata non è accessibile, chiedere allo staff il file pertinente.
 
 ### Tipi di slide suggeriti
+
+Per il profilo editoriale la tabella seguente è solo un elenco di tipi generali. La composizione segue «Profilo editoriale».
 
 | Tipo di slide | Quando usarlo |
 | --- | --- |
@@ -248,9 +325,9 @@ Alla prima adozione compilare «Tema slide in uso» con nome, file o collegament
 
 ### Dalla scaletta alla verifica del PowerPoint
 
-1. Per ogni slide, indicare nella colonna «Componente» il tipo di slide previsto in base all’obiettivo didattico. Usare come guida i tipi suggeriti e prevedere lo stesso tipo per al massimo due slide consecutive, salvo motivazione annotata nella scaletta. Indicare nella stessa colonna quale attività o sintesi a metà lezione avrà il fondo scuro. Se la scaletta è già approvata e manca questa indicazione, usare il fondo scuro per un’attività o una sintesi già prevista a metà lezione. Se occorre intervenire sulla sequenza didattica o sui contenuti approvati, sottoporre allo staff la scaletta aggiornata prima di usarla. Le scene che Presenta aggiunge hanno voci a parte.
+1. Per ogni slide, indicare nella colonna «Componente» il tipo di slide previsto in base all’obiettivo didattico. Nel profilo editoriale seguire la tabella del profilo. Per il classico usare come guida i tipi suggeriti. In entrambi i profili prevedere lo stesso tipo per al massimo due slide consecutive, salvo motivazione annotata nella scaletta. Indicare nella stessa colonna quale attività o sintesi a metà lezione avrà il fondo scuro. Se la scaletta è già approvata e manca questa indicazione, usare il fondo scuro per un’attività o una sintesi già prevista a metà lezione. Se occorre intervenire sulla sequenza didattica o sui contenuti approvati, sottoporre allo staff la scaletta aggiornata prima di usarla. Le scene che Presenta aggiunge hanno voci a parte.
 2. Nella chat del cliente, creare il file `.pptx` seguendo la skill `pptx` e «Livello atteso». Partire dal modello del cliente quando presente e adattare le composizioni al tema in uso e alle aree riservate. Applicare i caratteri di riserva del tema quando servono, entro il limite di due famiglie. Costruire testo e schemi come elementi nativi modificabili. Seguire tipi, numeri e sequenza della scaletta e conservare titolo e durata del programma.
-3. Riportare nelle note della slide la fonte di ogni elemento visivo con contenuto. Associare il rimando, con versione e passo, all’etichetta o alla posizione dell’elemento. Marcare gli esempi aggiunti come «esempio redazionale» e citare il riscontro per le eventuali affermazioni fattuali. Riportare nelle note della copertina la versione del tema e la posizione dell’avatar usate per il file.
+3. Riportare nelle note della slide la fonte di ogni elemento visivo con contenuto nel PowerPoint di lavoro. Associare il rimando, con versione e passo, all’etichetta o alla posizione dell’elemento. Marcare gli esempi aggiunti come «esempio redazionale» e citare il riscontro per le eventuali affermazioni fattuali. Riportare nelle note della copertina la versione del tema e la posizione dell’avatar usate per il file di lavoro.
 4. Ispezionare ogni slide seguendo la verifica visiva della skill `pptx` e «Livello atteso». Verificare che il testo sia leggibile senza tagli o sovrapposizioni e che zona avatar e fascia sottotitoli siano libere. Controllare nel file la dimensione minima del testo e i limiti di famiglie e dimensioni nell’intera lezione. Verificare il contrasto di testi, icone e dati rispetto al fondo effettivo e accertare che il colore sia accompagnato da parole, simboli o forme quando comunica un significato. Elencare l’esito e gli eventuali rilievi per slide, indicando file e versione. Se non è possibile vedere le slide, dichiararlo, chiedere allo staff di eseguire la verifica indicando i controlli in sospeso e attenderne l’esito prima della consegna.
 
 <!-- fine regole comuni -->
