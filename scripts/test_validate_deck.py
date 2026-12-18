@@ -4,8 +4,7 @@ from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 import unittest
 
-PATH = (Path(__file__).resolve().parents[1]
-        / "plugins/preparazione-corsi/skills/redazione/scripts/validate_deck.py")
+PATH = Path(__file__).resolve().parent / "grafica/validate_deck.py"
 SPEC = spec_from_file_location("validate_deck", PATH)
 checker = module_from_spec(SPEC)
 SPEC.loader.exec_module(checker)

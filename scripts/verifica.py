@@ -421,15 +421,13 @@ def main():
     verifica_regole_essenziali(errori)
     for risorsa in (
         "riferimenti/specifiche-grafica.md",
-        "skills/scalette/scripts/classify_topic.py",
         "skills/redazione/references/profili.json",
-        "skills/redazione/scripts/deck.schema.json",
-        "skills/redazione/scripts/validate_deck.py",
-        "skills/redazione/scripts/piano_grafico.py",
-        "skills/controlli/scripts/check_pptx.py",
     ):
         if not (PLUGIN / risorsa).is_file():
             errori.append(f"risorsa grafica assente: {risorsa}")
+    for nome in ("classify_topic.py", "validate_deck.py", "piano_grafico.py", "check_pptx.py"):
+        if any(PLUGIN.rglob(nome)):
+            errori.append(f"programma di manutenzione incluso nel plugin: {nome}")
     verifica_parole(errori)
     if errori:
         for errore in errori:

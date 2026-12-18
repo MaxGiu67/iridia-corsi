@@ -1,8 +1,8 @@
-# Specifiche del modulo grafico per videolezioni · 0.1.9
+# Specifiche del modulo grafico per videolezioni · 0.1.10
 
 ## 1. Obiettivo e perimetro
 
-Lo staff indica materia, destinatari, obiettivi e fonti. Il modulo seleziona il trattamento della materia e propone per ogni passaggio una composizione coerente con il compito del corsista. Il docente può chiedere «Spiega come scegliere una categoria, poi proponi una situazione nuova» senza impostare colori, dimensioni o geometrie. La sequenza effettiva segue la scaletta approvata. La skill `pptx` disponibile in Claude costruisce il PowerPoint nativo. Gli strumenti del modulo producono vincoli, piano di composizione e controlli tecnici. Da soli non generano una videolezione.
+Lo staff indica materia, destinatari, obiettivi e fonti. Il modulo seleziona il trattamento della materia e propone per ogni passaggio una composizione coerente con il compito del corsista. Il docente può chiedere «Spiega come scegliere una categoria, poi proponi una situazione nuova» senza impostare colori, dimensioni o geometrie. La sequenza effettiva segue la scaletta approvata. La skill `pptx` disponibile in Claude costruisce il PowerPoint nativo. Il plugin applica le tabelle e le regole direttamente in chat. La classificazione, il piano grafico e la revisione delle slide si svolgono anche in assenza dei quattro programmi ausiliari. Questi sono facoltativi e riservati alla manutenzione esterna al plugin. Non tentare di eseguirli in chat e non chiedere permessi aggiuntivi. Se un tentativo è stato negato, rispettare il blocco e proseguire con la procedura manuale senza nuovi tentativi.
 
 Le dieci skill del plugin restano in uso. Il modulo grafico interessa quattro fasi.
 
@@ -10,7 +10,7 @@ Le dieci skill del plugin restano in uso. Il modulo grafico interessa quattro fa
 | --- | --- | --- |
 | Regia del corso | Recuperare tema, versione, materiali consentiti e riserve video. Applicare le regole del registro per le modifiche. | Tema in uso identificato con la sua versione. |
 | Scalette | Classificare la materia e scegliere il tipo di pagina a partire dall’azione didattica. | Colonna «Componente» con tipo, codice di composizione, punto da notare e fondo. |
-| Redazione | Separare una trascrizione della scaletta dai contenuti, verificarli, preparare il piano e costruire il file. | PowerPoint modificabile, fonti e parlato delle slide nelle note secondo le regole del corso. |
+| Redazione | Confrontare la scaletta approvata con le slide, applicare le composizioni e verificare il file. | PowerPoint modificabile, fonti e parlato delle slide nelle note secondo le regole del corso. |
 | Controlli | Confrontare contenuti e resa con scaletta, copione, fonti e tema. | Verbale per versione e slide con esito, rilievi e controlli ancora necessari. |
 
 ### Precedenze
@@ -23,9 +23,11 @@ Le dieci skill del plugin restano in uso. Il modulo grafico interessa quattro fa
 
 ## 2. Selezione della materia e catalogo
 
-Il classificatore normalizza maiuscole, accenti e punteggiatura. Ogni espressione conta una volta per campo. Titolo ×3, obiettivi ×2, indice ×2 e primi 2.000 caratteri del testo ×1. Le regole esplicite del titolo precedono il punteggio. Per esempio, un corso sulla protezione dei dati intitolato «GDPR per il personale sanitario» privilegia la norma, mentre «Sicurezza informatica» identifica una materia tecnica.
+Nella lezione riprendere la materia registrata. In sua assenza usare titolo, obiettivi, indice e contenuti con la tabella seguente. Dare priorità alla competenza da insegnare rispetto ai destinatari. Se mancano elementi sufficienti usare `generale`. Motivare la scelta senza assegnare punteggi fittizi.
 
-La soglia ordinaria è 4. Un titolo univoco a 3 punti è sufficiente se nessun profilo raggiunge 4. Se il punteggio maggiore supera il secondo di almeno il 25%, prevale il maggiore. Con minore separazione, fra i candidati oltre l’80% del massimo vale la priorità della tabella, dall’alto in basso. In assenza di indizi sufficienti si usa `generale`. I punteggi non sono percentuali di certezza. Conservare codice e motivazione con la scaletta, senza registrare estratti personali.
+Solo nelle prove tecniche facoltative il classificatore normalizza maiuscole, accenti e punteggiatura. Ogni espressione conta una volta per campo. Titolo ×3, obiettivi ×2, indice ×2 e primi 2.000 caratteri del testo ×1. Le regole esplicite del titolo precedono il punteggio. Per esempio, un corso sulla protezione dei dati intitolato «GDPR per il personale sanitario» privilegia la norma, mentre «Sicurezza informatica» identifica una materia tecnica.
+
+Nel classificatore esterno la soglia ordinaria è 4. Un titolo univoco a 3 punti è sufficiente se nessun profilo raggiunge 4. Se il punteggio maggiore supera il secondo di almeno il 25%, prevale il maggiore. Con minore separazione, fra i candidati oltre l’80% del massimo vale la priorità della tabella, dall’alto in basso. In assenza di indizi sufficienti si usa `generale`. I punteggi non sono percentuali di certezza. Conservare codice e motivazione con la scaletta, senza registrare estratti personali.
 
 | Archetipo | Trattamento | Composizioni privilegiate |
 | --- | --- | --- |
@@ -38,11 +40,11 @@ La soglia ordinaria è 4. Un titolo univoco a 3 punti è sufficiente se nessun p
 | `soft-skills` | Confronto tra formulazioni e conseguenze. Evitare giudizi assoluti privi di riscontro. | Caso, confronto, prova. |
 | `generale` | Una spiegazione breve, esempio pertinente e sintesi. Indicazioni d’ordine solo se documentate. | Concetto, caso, sintesi. |
 
-Il catalogo `profili.json` riunisce regole comuni, scala tipografica, etichette italiane e inglesi, indicazioni di uso e limiti. Per ciascun archetipo contiene colori per ruolo, caratteri, forme, interlinea, peso delle eventuali icone, serie dei grafici e trattamento degli otto componenti. Usare i valori di catalogo solo per le proprietà lasciate libere dal tema. Leggere il profilo selezionato e ricalcolare i contrasti dopo l’adattamento.
+Il catalogo `profili.json` riunisce regole comuni, scala tipografica, etichette italiane e inglesi, indicazioni di uso e limiti. Per ciascun archetipo contiene colori per ruolo, caratteri, forme, interlinea, peso delle eventuali icone, serie dei grafici e trattamento degli otto componenti. Usare i valori di catalogo solo per le proprietà lasciate libere dal tema. Consultare il profilo come testo se accessibile, altrimenti usare le tabelle e il tema. Verificare sempre i contrasti dopo l’adattamento.
 
 ## 3. Componenti e composizioni
 
-Ogni componente espone il ruolo nel campo `type`. Le etichette provengono dal catalogo nella lingua del corso. Quando manca un’icona autorizzata, mantenere la parola esplicativa. Le lunghezze sono espresse in caratteri, spazi compresi.
+Il campo `type` identifica il ruolo nel formato tecnico facoltativo. Le etichette provengono dal catalogo nella lingua del corso. Quando manca un’icona autorizzata, mantenere la parola esplicativa. Le lunghezze sono espresse in caratteri, spazi compresi.
 
 | Ruolo | Campi e limiti | Impiego |
 | --- | --- | --- |
@@ -71,22 +73,11 @@ Le undici composizioni seguono l’obiettivo. I diciotto valori di `slide_type` 
 | RISCONTRO | Motivazione della scelta in una pagina di restituzione già prevista dalla scaletta. |
 | SINTESI | Richiami conclusivi che non introducono contenuti nuovi. |
 
-## 4. Contratto JSON e comandi
+## 4. Procedura in chat e formato tecnico facoltativo
 
-Eseguire le istruzioni dalla radice del plugin, in un ambiente con Python 3.11. Per validazione e piano è richiesto `jsonschema` dalla versione 4.18. Il classificatore e il controllo del file usano la libreria standard. L’ambiente deve consentire la lettura delle risorse e l’esecuzione degli script. Se un controllo non è eseguibile, registrarlo come non concluso. Il docente può continuare a operare dalla chat senza impartire comandi.
+Confrontare il materiale direttamente con la versione approvata della scaletta. Controllare numerazione, sequenza, titoli, tipi, fonti e funzioni didattiche. Verificare le soluzioni riservate, la corrispondenza del parlato e la resa visiva sul documento effettivo. Correggere le discrepanze nel rispetto delle approvazioni.
 
-```sh
-python3 skills/scalette/scripts/classify_topic.py "Osservazione educativa" --objectives "Distinguere due azioni"
-python3 skills/redazione/scripts/validate_deck.py deck.json --scaletta scaletta.json
-python3 skills/redazione/scripts/piano_grafico.py deck.json --scaletta scaletta.json --archetipo didattica
-python3 skills/controlli/scripts/check_pptx.py lezione.pptx --avatar rettangolo --altezza 360
-```
-
-- Il classificatore accetta anche `--json FILE` o `--json -` con `title` e, facoltativamente, `objectives`, `index`, `text`. Restituisce `archetype`, `scores`, `reason`.
-- Trascrivere la scaletta da una versione approvata indipendentemente dal file da controllare. Escludere le scene video aggiunte alla presentazione. Ricavare la scaletta dal deck annullerebbe il valore del confronto.
-- Il validatore confronta versione, numero, ordine, titoli e tipi. L’opzione alternativa `--solo-struttura` serve per la diagnosi e non conferma la corrispondenza alla scaletta. Uscita 0 per i controlli superati, 1 per violazioni, 2 per errori di lettura o argomenti. Gli avvisi vanno riesaminati.
-- Passare al piano l’archetipo restituito dal classificatore. Il comando verifica struttura, corrispondenza alla scaletta e archetipo. Emette sullo standard output il profilo e il piano delle composizioni senza riportare i testi didattici. Il piano guida la skill `pptx`. I dati originali restano necessari per la redazione.
-- Il controllo PowerPoint legge il pacchetto in sola lettura. Specificare la posizione effettiva dell’avatar con `rettangolo`, `cerchio-sx` o `cerchio-dx`. Un codice di uscita 0 indica solo l’assenza di errori tecnici bloccanti rilevati.
+Le strutture JSON seguenti documentano il formato per i collaudi esterni. Non generare trascrizioni JSON per impaginare o verificare una lezione ordinaria. La banca domande conserva le proprie regole. Gli esempi non sono prerequisiti per la consegna.
 
 ### Esempio minimo per la verifica del formato
 
@@ -154,11 +145,11 @@ Lo schema `deck.schema.json` usa JSON Schema 2020-12. Ogni oggetto rifiuta propr
 | `riepilogo` | Un blocco `ricorda`. |
 | `chiusura` | `text` ed eventuali `contacts`. Può comparire solo in ultima posizione. |
 
-## 5. Tracciabilità delle venti verifiche
+## 5. Tracciabilità delle venti verifiche tecniche facoltative
 
-I codici della tabella identificano i requisiti. I messaggi di esecuzione possono riunire più controlli sotto un codice di schema o aggiungere codici specifici per scaletta, dati e prove.
+I codici descrivono il validatore esterno. Un blocco del formato tecnico riguarda soltanto quella prova. Verificare comunque ogni eventuale problema reale nel materiale. I messaggi di esecuzione possono riunire più controlli sotto un codice di schema o aggiungere codici specifici per scaletta, dati e prove.
 
-| ID | Trattamento nella versione 0.1.9 |
+| ID | Trattamento nel collaudo facoltativo |
 | --- | --- |
 | V01 | Blocco se l’archetipo non appartiene al catalogo. Il piano confronta anche l’archetipo atteso. |
 | V02 | Blocco delle chiavi estranee, incluse coordinate, font e colori, anche nei blocchi annidati. |
@@ -187,10 +178,10 @@ Altri controlli rilevano dimensioni incompatibili nelle serie e nelle tabelle, c
 
 - Usare il formato 16:9 di 13,333 × 7,5 pollici. A 1920 × 1080 lasciare liberi gli ultimi 120 px per i sottotitoli. L’avatar rettangolare occupa i 480 px a destra in alto fino all’altezza registrata, normalmente 360 px. Il cerchio ha diametro 250 px, distanza laterale 30 px e distanza dal fondo 50 px. Applicare entrambe le riserve quando si sovrappongono.
 - Il profilo editoriale propone 72, 46, 26 e 20 punti. Massimo quattro dimensioni e due famiglie. Nessun testo sotto i 20 punti. Un solo punto dominante e fino a sei righe effettive di corpo. Contrastare il testo almeno 4,5 a 1 e gli elementi grafici significativi almeno 3 a 1. Aggiungere parole o segni quando il colore comunica un esito.
-- Il precontrollo XML rileva formato errato, file illeggibile, dimensioni esplicite troppo piccole e numero eccessivo di dimensioni. Segnala a parte rischi su note, titoli, forme, font ereditati, elementi fuori pagina e riserve video. Un oggetto decorativo può richiedere verifica senza costituire un errore. La geometria ereditata, ruotata o raggruppata non sempre è ricostruibile.
+- Il precontrollo XML facoltativo, esterno al plugin, rileva formato errato, file illeggibile, dimensioni esplicite troppo piccole e numero eccessivo di dimensioni. Segnala a parte rischi su note, titoli, forme, font ereditati, elementi fuori pagina e riserve video. Un oggetto decorativo può richiedere verifica senza costituire un errore. La geometria ereditata, ruotata o raggruppata non sempre è ricostruibile.
 - Verificare ogni pagina renderizzata a grandezza reale e in miniatura con guide video, poi rimuovere le guide. Controllare la leggibilità dopo sostituzione dei font, il contrasto effettivo, i tagli, la sovrapposizione di testi e grafici, l’ordine di lettura e l’editabilità. Riaprire il file, modificare un testo e una cella o un grafico, salvare una copia e riaprirla.
-- Confrontare le note con il copione, ogni riscontro con la fonte e ogni slide con la scaletta. Prima di distribuire ai corsisti verificare l’assenza di soluzioni riservate anche nelle note. Segnalare i controlli mancanti nel verbale e mantenere «non concluso» fino alla verifica.
-- Per la manutenzione, sincronizzare i riferimenti condivisi, verificare il catalogo ed eseguire le prove di classificazione, profili, validazione e controllo PowerPoint. Verificare nel contesto di destinazione l’accesso agli script, l’effettiva creazione dei file e il risultato video. I test unitari non dimostrano l’attivazione in chat o l’accesso alle cartelle private.
+- Confrontare le note con il copione, ogni riscontro con la fonte e ogni slide con la scaletta. Prima di distribuire ai corsisti verificare l’assenza di soluzioni riservate anche nelle note. Registrare la verifica manuale ed eventuali limiti reali nel verbale. Mantenere «non concluso» se manca ancora un riscontro obbligatorio. Un programma facoltativo non eseguito non cambia da solo l’esito.
+- Per la manutenzione, sincronizzare i riferimenti condivisi, verificare il catalogo ed eseguire le prove di classificazione, profili, validazione e controllo PowerPoint. Verificare nel contesto di destinazione la creazione dei file, la revisione delle pagine e il risultato video senza programmi ausiliari. I test unitari non dimostrano l’attivazione in chat o l’accesso alle cartelle private.
 
 ## 7. Mappa delle specifiche di partenza
 
@@ -205,5 +196,5 @@ L’indice generale, le nove sezioni tecniche e le sette schede di materia confl
 | 05 · Componenti | Otto ruoli e relative etichette in due lingue. Le cadenze didattiche rimangono subordinate alla scaletta. |
 | 06 · Icone e immagini | Solo risorse autorizzate disponibili e schemi nativi. Nessuna chiamata a generatori, download obbligatorio o fotografia caricata dal JSON. |
 | 07 · Istruzioni operative | Classificazione, progettazione e controllo integrati nelle fasi ordinarie. Nessun comando grafico aggiuntivo richiesto al docente. |
-| 08 · Contratto | Schema completo, confronto indipendente con la scaletta, tredici tipi iniziali e cinque estensioni. Tracciabilità V01–V20 nella sezione 5. |
+| 08 · Contratto | Schema esterno facoltativo, confronto diretto con la scaletta, tredici tipi iniziali e cinque estensioni. Tracciabilità V01–V20 nella sezione 5. |
 | 09 · Qualità | Prove automatiche e revisione visiva distinte. Per il rilascio verificare almeno il 95% dei casi di classificazione concordati e nessun errore nei casi critici. Misurare separatamente il comportamento di Claude nella chat di destinazione. |

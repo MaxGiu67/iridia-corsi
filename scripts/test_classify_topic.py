@@ -5,8 +5,7 @@ import sys
 import unittest
 from pathlib import Path
 
-SCRIPT = (Path(__file__).resolve().parents[1] / "plugins" / "preparazione-corsi" /
-          "skills" / "scalette" / "scripts" / "classify_topic.py")
+SCRIPT = Path(__file__).resolve().parent / "grafica/classify_topic.py"
 sys.path.insert(0, str(SCRIPT.parent))
 from classify_topic import classify
 

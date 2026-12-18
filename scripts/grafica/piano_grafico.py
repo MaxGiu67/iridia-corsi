@@ -5,7 +5,8 @@ from pathlib import Path
 import sys
 import validate_deck as contract
 
-CATALOG = Path(__file__).resolve().parents[1] / "references" / "profili.json"
+CATALOG = (Path(__file__).resolve().parents[2] /
+           "plugins/preparazione-corsi/skills/redazione/references/profili.json")
 LAYOUT = {
     "copertina": "APERTURA", "sezione": "APERTURA", "obiettivi": "CONCETTO",
     "concetto": "CONCETTO", "elenco": "CONCETTO", "procedura": "PASSI",

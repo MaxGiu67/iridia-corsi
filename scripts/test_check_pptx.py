@@ -6,8 +6,7 @@ import sys
 import unittest
 from zipfile import ZipFile
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1] /
-                      "plugins/preparazione-corsi/skills/controlli/scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "grafica"))
 from check_pptx import check_pptx, NS
 
 

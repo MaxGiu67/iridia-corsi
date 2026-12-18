@@ -20,7 +20,7 @@ class Pipeline(unittest.TestCase):
                                   capture_output=True, text=True, check=False)
 
     def test_pipeline(self):
-        classifier = PATH.parents[2] / "scalette/scripts/classify_topic.py"
+        classifier = PATH.with_name("classify_topic.py")
         topic = json.loads(subprocess.check_output([sys.executable, "-B", str(classifier),
                                                     "Osservazione educativa"]))["archetype"]
         result = self.invoke(topic=topic)

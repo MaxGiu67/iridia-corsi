@@ -26,7 +26,7 @@ python3 scripts/verifica.py
 
 ## Verifica della grafica delle videolezioni
 
-La versione 0.1.9 aggiunge il profilo facoltativo `editoriale-v1`. I dettagli sono nelle [specifiche del modulo grafico](plugins/preparazione-corsi/riferimenti/specifiche-grafica.md). Per le prove usare Python 3.11 e jsonschema da 4.18.
+Dalla 0.1.10 il profilo `editoriale-v1` usa il confronto diretto con la scaletta e la revisione del file. Le quattro [utilità grafiche facoltative](scripts/grafica/README.md) sono disponibili ai manutentori fuori dal plugin. Per lo ZIP si distribuisce solo il contenuto della cartella del plugin con la licenza del progetto. I dettagli sono nelle [specifiche del modulo grafico](plugins/preparazione-corsi/riferimenti/specifiche-grafica.md). Per le prove usare Python 3.11 e jsonschema da 4.18.
 
 ```sh
 python3 -B -m unittest discover -s scripts -p 'test_*.py'
