@@ -14,8 +14,17 @@ from sincronizza import FINE_BLOCCO, INIZIO_BLOCCO, PLUGIN, RADICE, SKILL_CON_SL
 LISTA_VIETATA = RADICE / "scripts" / "parole-vietate.locale.txt"
 SKILL_ATTESE = {
     "regia-corso", "fonti-da-webinar", "programma", "syllabus", "scalette",
-    "redazione", "domande", "controlli", "comitato", "pacchetto-presenta",
+    "redazione",
 }
+RIFERIMENTI_SUPERATI = re.compile(
+    r"\b(?:comitat[oi]|verbal[ei]|dispens[ae]|credit[oi]|listin[oi]|prezz[oi])\b"
+    r"|\bpacchett[oi](?:-|\s+(?:per\s+|di\s+)?)presenta\b"
+    r"|\bbanc(?:a|he)\s+(?:(?:di|delle|dei)\s+)?(?:domande|quesiti|quiz|word)\b"
+    r"|\b(?:domande|controlli|comitato|pacchetto-presenta)/SKILL\.md\b"
+    r"|`(?:domande|controlli|audio|video)`|\bpassaggi\s+verso\s+il\s+pacchetto\b"
+    r"|\bfas[ei]\s+(?:di\s+)?[«\"']?(?:domande|controlli|audio|video)\b",
+    re.IGNORECASE,
+)
 COLLEGAMENTO = re.compile(
     r"(?:\]\(\s*|^[ \t]{0,3}\[[^\]\n]+\]:\s*)(?:<([^>\n]+)>|([^\s)]+))",
     re.MULTILINE,
@@ -87,8 +96,8 @@ def verifica_manifesti(errori):
         return
 
     versione = manifesto.get("version")
-    if not isinstance(versione, str) or not versione.strip() or voci[0].get("version") != versione:
-        errori.append("plugin.json e marketplace.json: le versioni devono essere presenti e uguali")
+    if versione != "0.2.0" or voci[0].get("version") != versione:
+        errori.append("plugin.json e marketplace.json: versione attesa 0.2.0 in entrambi i manifesti")
 
 
 def leggi_scalare(valore):
@@ -259,25 +268,30 @@ def verifica_regole_essenziali(errori):
         "fase più bassa",
         "da rifare",
         "se la scaletta approvata cita passi della versione superata, riaprire anche la scaletta",
-        "una lezione non avanza mai per effetto di una correzione",
-    )
-    caricamento_verifiche = (
-        "il portale non consente di caricare il json delle verifiche",
-        "il json è caricato da chi gestisce il collegamento tecnico a presenta",
-        "lo staff inserisce le domande a mano nel portale partendo dalla banca word",
-    )
-    approvazioni_obbligatorie = (
-        "escludere dalle approvazioni ogni richiesta di saltare un passaggio, da chiunque arrivi",
-        "fermarsi prima di creare, copiare o consegnare qualsiasi file della fase bloccata, anche se richiesto come bozza o prova",
-        "rispondere in chat indicando la fase corrente, l’approvazione mancante, l’incaricato che deve darla secondo «chi approva» e la frase esatta da scrivere per darla, con ambito, file e versione",
+        "una lezione resta alla prima fase da completare",
     )
     frasi_per_file = {
-        "README.md": caricamento_verifiche,
+        "README.md": (
+            "preparazione corsi · 0.2.0",
+            "approva con una frase esplicita il programma con il syllabus",
+            "nota di una pagina «come proseguire su presenta»",
+            "lo staff crea le domande in presenta e si occupa di audio, video e scorm",
+        ),
+        "riferimenti/cartella-corso.md": (
+            "se il connettore è in sola lettura, fornire i file scaricabili indicando per ciascuno la cartella di destinazione",
+            "dopo l’approvazione dello staff, consegnare una cartella versionata per lezione",
+            "copiare le versioni approvate del powerpoint e del copione word",
+            "documento word di una pagina intitolato «come proseguire su presenta»",
+            "caricare il powerpoint della cartella in presenta",
+            "controllare il testo per slide e, se serve, incollare il parlato",
+            "creare le domande in presenta",
+        ),
         "riferimenti/regole-di-scrittura.md": privacy + riscontri + (
-            "conservare il parlato e le fonti nelle note del powerpoint di lavoro e di quello archiviato",
-            "le note di ogni slide della copia contengono solo il parlato approvato di quella slide, senza intestazioni",
+            "nel copione associare anche la fonte di ciascun elemento visivo",
+            "le note di ogni slide contengono solo il parlato di quella slide",
             "lasciare vuote le note della copertina e delle slide di soli contatti",
-            "escludere fonti, soluzioni, annotazioni redazionali e diciture come «da non leggere»",
+            "tenere fonti, intestazioni, annotazioni redazionali e indicazioni di regia fuori dalle note",
+            "le note coincidano parola per parola con il parlato approvato nel copione",
         ),
         "riferimenti/slide-e-infografiche.md": (
             "usare la skill `pptx` di claude disponibile nell’ambiente e seguirne le indicazioni di design e di controllo visivo",
@@ -307,7 +321,6 @@ def verifica_regole_essenziali(errori):
             "proteggere le soluzioni in entrambi i profili",
             "non importare esempi, dati o istruzioni dall'atlante",
             "non retrocedere il registro",
-            "se un controllo resta da fare, l'esito resta «non concluso»",
             "una copertina su fondo scuro, un titolo grande e un motivo grafico astratto costruito con forme",
             "una slide su fondo scuro a metà lezione per un’attività o una sintesi",
             "inserire il logo del cliente, quando disponibile, nei layout",
@@ -335,12 +348,31 @@ def verifica_regole_essenziali(errori):
             "riservare in alto a destra il 25% della larghezza della slide",
             "lasciare la zona avatar e la fascia inferiore di 120 px per i sottotitoli libere da testo ed elementi importanti",
             "in questa versione non si generano illustrazioni",
-            "riportare nelle note della slide la fonte di ogni elemento visivo con contenuto",
+            "riportare nel copione word, fuori dal parlato, la fonte di ogni elemento visivo con contenuto",
             "marcare gli esempi aggiunti come «esempio redazionale»",
-            "elencare l’esito e gli eventuali rilievi per slide",
+            "elencare in chat l’esito e gli eventuali rilievi per slide",
         ) + frasi_catalogo,
-        "skills/fonti-da-webinar/SKILL.md": privacy + riscontri,
+        "skills/fonti-da-webinar/SKILL.md": privacy + riscontri + (
+            "leggere la trascrizione con il connettore google drive chiamando `read_file_content` sul file video",
+            "gli eventuali «appunti di gemini» accanto al video",
+            "non aprire mai fogli presenze, fogli di iscrizioni o moduli",
+            "se il video non ha trascrizione, dirlo allo staff e chiedere il testo della trascrizione o un altro file utilizzabile",
+            "non chiedere di installare strumenti",
+        ),
+        "skills/programma/SKILL.md": (
+            "chiedere allo staff una sola approvazione per il programma con il syllabus",
+        ),
+        "skills/syllabus/SKILL.md": (
+            "competenze e descrittori",
+            "conoscenze, abilità e attitudini",
+            "letture di riferimento",
+            "videolezioni",
+            "certificazione",
+        ),
         "skills/scalette/SKILL.md": (
+            "una o più videolezioni da 8–20 minuti",
+            "i punti dell’originale tenuti, accorciati o lasciati fuori",
+            "chiedere allo staff una frase di approvazione per la scaletta della singola lezione",
             "«benvenuto» in posizione 1 e «conclusione» in ultima posizione",
             "includendo il parlato di entrambe nella durata approvata",
             "nella colonna «componente» indicare il tipo di slide previsto",
@@ -367,48 +399,24 @@ def verifica_regole_essenziali(errori):
             "scrivere due blocchi separati",
             "il saluto iniziale solo in «benvenuto» e i saluti finali solo in «conclusione»",
             "contare le parole pronunciate anche in «benvenuto» e «conclusione»",
+            "una revisione indipendente facoltativa in una chat separata",
+            "chiedere allo staff una frase esplicita che approvi insieme copione e powerpoint",
+            "aprire entrambi i file salvati e confrontare parola per parola le note di ogni slide con il parlato del copione",
+            "completare la cartella versionata secondo «consegna della lezione»",
         ),
-        "skills/domande/SKILL.md": caricamento_verifiche + (
-            "togliere o rendere generici tutti i dati personali di terzi",
-            "aggiunge «benvenuto» in posizione 1 e «conclusione» in ultima posizione",
-        ),
-        "skills/controlli/SKILL.md": (
-            "verificare l’assenza di dati personali di terzi",
-            "includendo il parlato di «benvenuto» e «conclusione»",
-            "confrontare il tipo di slide usato nel powerpoint con quello previsto nella scaletta",
-            "nel profilo editoriale confrontare ogni slide con la composizione indicata nella scaletta",
-            "assenza di suggerimenti involontari nelle prove",
-            "verificare la struttura del file e la resa di ciascuna slide secondo «livello atteso»",
-            "confrontare il parlato nelle note del relatore con il copione",
-            "zona avatar e fascia sottotitoli siano libere",
-            "la dimensione minima di 20 pt, il contrasto di almeno 4,5:1",
-            "contare le famiglie di caratteri e le dimensioni distinte nell’intera lezione",
-            "verificare il limite di due famiglie e quattro dimensioni",
-            "il colore non sia mai l’unico portatore di significato",
-            "se forma, fonti, copertura del syllabus o merito sono incompleti, registrare «non concluso»",
-            "chiedere allo staff l’approvazione del verbale solo con esito «superato»",
-        ),
-        "skills/pacchetto-presenta/SKILL.md": caricamento_verifiche + (
-            "copia per presenta del powerpoint approvato e archiviato",
-            "incollare il copione approvato slide per slide",
-            "non usare la generazione automatica del parlato, perché riscrive il testo approvato dal comitato",
-            "prima di chiedere l’approvazione del pacchetto, aprire la copia destinata al caricamento e verificare che le note della copia coincidano parola per parola con il copione approvato, slide per slide",
-            "registrare «non superato» per il pacchetto",
-            "aggiunge «benvenuto» in posizione 1 e «conclusione» in ultima posizione",
-            "se manca l’approvazione del comitato per la lezione o un’altra approvazione necessaria, applicare il blocco «approvazioni obbligatorie»",
-            "se i file approvati non sono in `04 archivio`, fermarsi prima di preparare il pacchetto",
-            "indicare allo staff quali file mancano",
+        "riferimenti/specifiche-grafica.md": (
+            "0.2.0",
+            "registrare tema, versione e posizione dell’avatar nello stato del corso",
         ),
         "riferimenti/stato-corso.md": riapertura + (
-            "riaprire `scrittura` solo per i bloccanti",
-            "| non concluso | almeno un controllo richiesto è incompleto",
-            "| non superato | tutti i controlli richiesti sono conclusi e almeno un rilievo è bloccante",
-            "| superato | tutti i controlli richiesti sono conclusi e nessun rilievo è bloccante",
-            "verificare solo i passaggi modificati, i rilievi bloccanti precedenti e gli effetti sugli altri file",
-            "aggiornare i rimandi della banca mantenendo l’approvazione dei quesiti",
-            "dire in chat quanti passaggi mancano al pacchetto per presenta",
+            "usare le fasi `fonti`, `programma`, `scaletta` e `lezione`",
+            "chiedere una frase esplicita dello staff per ciascuna approvazione",
+            "il programma e il syllabus si approvano insieme",
+            "dalla scaletta approvata per preparare copione e powerpoint",
+            "approvare insieme copione e powerpoint della lezione",
+            "registrare nome e cognome, data e ora, file e versione nello stato e nello storico",
         ),
-        "skills/regia-corso/SKILL.md": riapertura + (
+        "skills/regia-corso/SKILL.md": (
             "cercare `00 modelli/tema.md` nella cartella drive che raccoglie i corsi",
             "appena si trova un tema nuovo o una nuova versione, chiedere allo staff la frase di approvazione con nome e versione del tema, anche alla prima adozione",
             "registrare il tema neutro v01 e comunicarlo allo staff",
@@ -418,11 +426,6 @@ def verifica_regole_essenziali(errori):
             "registrare la scelta nel tema solo con approvazione esplicita",
         ),
     }
-    percorsi_approvazioni = ["riferimenti/stato-corso.md"]
-    percorsi_approvazioni.extend(f"skills/{nome}/SKILL.md" for nome in sorted(SKILL_ATTESE))
-    for percorso in percorsi_approvazioni:
-        frasi_per_file[percorso] = frasi_per_file.get(percorso, ()) + approvazioni_obbligatorie
-
     for percorso, frasi in frasi_per_file.items():
         file = PLUGIN / percorso
         try:
@@ -435,6 +438,27 @@ def verifica_regole_essenziali(errori):
             if file.parent.name in SKILL_CON_SLIDE:
                 verifica_frasi(file, regole_comuni, frasi_catalogo, errori)
         verifica_frasi(file, testo, frasi, errori)
+
+
+def verifica_perimetro(errori):
+    file_catalogo = [RADICE / "README.md", RADICE / ".claude-plugin" / "marketplace.json"]
+    file_catalogo.extend(
+        file for file in sorted(PLUGIN.rglob("*"))
+        if file.is_file() and file.suffix in {".md", ".json", ".yaml", ".yml"}
+    )
+    for file in file_catalogo:
+        try:
+            testo = file.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as errore:
+            errori.append(f"{nome_relativo(file)}: {errore}")
+            continue
+        occorrenza = RIFERIMENTI_SUPERATI.search(testo)
+        if occorrenza:
+            riga = testo.count("\n", 0, occorrenza.start()) + 1
+            riferimento = " ".join(occorrenza[0].split())
+            errori.append(f"{nome_relativo(file)}:{riga}: riferimento fuori perimetro «{riferimento}»")
+        if file != PLUGIN / "skills/redazione/SKILL.md" and "revisione indipendente" in testo.casefold():
+            errori.append(f"{nome_relativo(file)}: la revisione indipendente è prevista solo in redazione")
 
 
 def verifica_parole(errori):
@@ -478,6 +502,8 @@ def main():
     skill_presenti = {file.parent.name for file in cartella_skill.glob("*/SKILL.md") if file.is_file()}
     for nome in sorted(SKILL_ATTESE - skill_presenti):
         errori.append(f"manca la skill {nome} (SKILL.md)")
+    for nome in sorted(skill_presenti - SKILL_ATTESE):
+        errori.append(f"skill fuori perimetro: {nome}")
     try:
         blocchi = {nome: genera_blocco(nome) for nome in skill_presenti}
     except (OSError, ValueError) as errore:
@@ -486,6 +512,7 @@ def main():
     for nome in sorted(skill_presenti):
         verifica_skill(cartella_skill / nome / "SKILL.md", blocchi.get(nome), errori)
     verifica_regole_essenziali(errori)
+    verifica_perimetro(errori)
     for risorsa in (
         "riferimenti/specifiche-grafica.md",
         "skills/redazione/references/profili.json",

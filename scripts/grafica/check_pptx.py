@@ -18,7 +18,7 @@ MANUALE = [
     "Aprire e ispezionare ogni pagina a dimensione reale e in miniatura con le riserve video.",
     "Verificare contrasto, testo tagliato, sovrapposizioni, icone, lettura e testi alternativi.",
     "Controllare caratteri ereditati, master, gruppi, grafici, titoli e coerenza con il tema.",
-    "Confrontare con scaletta, copione, fonti e soluzioni riservate. Distinguere il parlato dalle fonti nelle note.",
+    "Confrontare con scaletta e copione. Verificare che le note contengano solo il parlato corrispondente.",
 ]
 
 
@@ -120,9 +120,12 @@ def check_pptx(filename, avatar="rettangolo", altezza=360):
                 issue("errori", "Struttura della slide mancante.", n)
                 continue
             notes = [part for tp, part in relazioni(z, target).values() if tp == "notesSlide"]
-            if not any(testo(sp) for part in notes for sp in xml(z, part).findall(".//p:sp", NS)
-                       if segnaposto(sp) in ("body", "", "obj")):
-                issue("rischi", "Note assenti o vuote. Verificare anche la versione del tema in copertina.", n)
+            ha_note = any(testo(sp) for part in notes for sp in xml(z, part).findall(".//p:sp", NS)
+                          if segnaposto(sp) in ("body", "", "obj"))
+            if n == 1 and ha_note:
+                issue("rischi", "La copertina deve avere le note vuote.", n)
+            elif n > 1 and not ha_note:
+                issue("rischi", "Note assenti o vuote. Verificare nel copione se la slide è senza parlato.", n)
             title = ""
             if page.get("show") in ("0", "false"):
                 issue("rischi", "Slide nascosta. Verificare la numerazione.", n)

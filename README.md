@@ -1,11 +1,12 @@
 # iridia-corsi
 
-Catalogo di plugin per Claude di IRIDIA S.R.L. Contiene `preparazione-corsi`: guida Claude nella preparazione
-di un corso di formazione, dalle fonti (testi o registrazioni di webinar) fino ai materiali per Presenta.
+Catalogo di plugin per Claude di IRIDIA S.R.L.
 
-I modelli grafici dei clienti non stanno in questo repository: si consegnano a parte.
+Con la versione 0.2.0, `preparazione-corsi` guida lo staff dalle fonti su Google Drive al programma con syllabus, alle scalette e alle lezioni con copione Word e PowerPoint. Lo staff approva programma con syllabus, scaletta e lezione. Per ogni lezione approvata Claude consegna i due file con una guida di una pagina per proseguire su Presenta.
 
-La versione 0.1.13 porta a tredici le composizioni di `editoriale-v1` con **Ciclo** e **Flusso con frecce**. Il catalogo indica misure, ruoli dei colori, limiti di parole e la slide corrispondente nel campionario. Le scalette per l’approvazione collegano gli esempi quando il campionario è in `00 Modelli` su Drive.
+Su Presenta lo staff importa il PowerPoint, controlla o modifica il testo delle slide, crea le domande e prepara audio, video e SCORM. Le istruzioni per iniziare sono nel [README del plugin](plugins/preparazione-corsi/README.md).
+
+I modelli grafici dei clienti si consegnano a parte. Il profilo `editoriale-v1` usa le tredici composizioni del catalogo, tra cui **Ciclo** e **Flusso con frecce**. Le scalette collegano gli esempi quando il campionario è in `00 Modelli` su Drive.
 
 ## Installazione
 

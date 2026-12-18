@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "grafica"))
 from check_pptx import check_pptx, NS
 
 
-def specimen(x=100, y=100, pt=20, notes=True, title="Esempio riservato", h=1080):
+def specimen(x=100, y=100, pt=20, notes=False, title="Esempio riservato", h=1080):
     file = io.BytesIO()
     ns = " ".join(f'xmlns:{k}="{v}"' for k,v in NS.items())
     with ZipFile(file,"w") as z:
@@ -61,9 +61,10 @@ class Preconsegna(unittest.TestCase):
             self.assertEqual(check_pptx(specimen(x=x,y=910))["rischi"],[])
 
     def test_note_e_testo_provvisorio(self):
-        warnings = check_pptx(specimen(title="TODO",notes=False))["rischi"]
-        self.assertEqual(len(warnings),2)
-        self.assertTrue(any("Note" in x["messaggio"] for x in warnings))
+        warnings = check_pptx(specimen(title="TODO", notes=True))["rischi"]
+        self.assertEqual(len(warnings), 2)
+        self.assertIn("La copertina deve avere le note vuote.", [x["messaggio"] for x in warnings])
+        self.assertNotIn("Fonti riservate", json.dumps(warnings))
 
     def test_parametri(self):
         with self.assertRaises(ValueError):
