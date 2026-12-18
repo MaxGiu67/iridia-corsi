@@ -1,6 +1,6 @@
-# Preparazione corsi · 0.2.0
+# Preparazione corsi · 0.2.1
 
-Il plugin guida lo staff nella preparazione iniziale di un corso online. Claude parte dai documenti e dalle trascrizioni dei video su Google Drive. Prepara il programma con il syllabus, la scaletta di ogni lezione e, per ogni scaletta approvata, il copione Word dell’avatar e il PowerPoint. Per registrazioni lunghe propone una o più videolezioni da 8–20 minuti e indica i passaggi tenuti, accorciati o lasciati fuori.
+Il plugin guida lo staff nella preparazione iniziale di un corso online. Claude parte dai documenti e dalle trascrizioni dei video su Google Drive. Prepara il programma con il syllabus in un unico file Word, la scaletta di ogni lezione e, per ogni scaletta approvata, il copione Word dell’avatar e il PowerPoint. Per registrazioni lunghe propone una o più videolezioni da 8–20 minuti e indica i passaggi tenuti, accorciati o lasciati fuori.
 
 ## Installazione
 
@@ -15,8 +15,8 @@ L’installazione nell’app Claude è ancora da verificare.
 ### Configurazione nell’app Claude
 
 1. Se il plugin è nel catalogo della tua organizzazione, apri **Personalizza → Plugin** in Claude sul web o nell’app desktop, cerca `preparazione-corsi` e aggiungilo. Se lo staff ti ha fornito lo ZIP del plugin, usa il caricamento dei plugin personalizzati nella stessa sezione. [Guida ai plugin di Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
-2. Attiva il connettore Google Drive e verifica di poter accedere alla cartella di lavoro del corso. Abilita l’esecuzione di codice e la creazione di file per ottenere documenti Word e PowerPoint. [Guida a Google Drive](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) · [Guida alla creazione di file](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)
-3. Tieni a disposizione le fonti e i video su Drive, con gli eventuali «Appunti di Gemini». Se il video è privo di trascrizione, Claude chiede il testo o un altro file utilizzabile. Se il cliente ha un tema, salvalo in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi e indica lì il modello PowerPoint quando disponibile.
+2. Attiva il connettore Google Drive e verifica di poter accedere alla cartella di lavoro del corso. Abilita la creazione e modifica dei file nell’app per leggere e produrre documenti con le skill integrate Word e PowerPoint. [Guida a Google Drive](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) · [Guida alla creazione di file](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude) · [Guida alle skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+3. Tieni a disposizione le fonti e i video su Drive, con gli eventuali «Appunti di Gemini». Se il video è privo di trascrizione, Claude chiede il testo o un altro file utilizzabile e può chiedere di confermare l’uso degli Appunti. Se il cliente ha un tema, salvalo in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi e indica lì il modello PowerPoint quando disponibile.
 
 Per preparare lo ZIP, comprimi il **contenuto** della cartella del plugin. Lo ZIP ha `.claude-plugin/plugin.json` e `skills` alla radice. Ogni `SKILL.md` contiene le regole comuni in coda. [Formato dello ZIP](https://platform.claude.com/docs/en/manage-claude/plugins-api)
 
@@ -24,7 +24,7 @@ Per preparare lo ZIP, comprimi il **contenuto** della cartella del plugin. Lo ZI
 
 Nella chat scrivi «Nuovo corso» e indica il titolo, le fonti, la cartella di Drive e chi approva per lo staff. Per riprendere da un’altra chat, scrivi «Riprendiamo il corso» e indica la cartella. Per scegliere una skill nella chat puoi anche aprire il menu **+** o digitare `/`.
 
-Approva con una frase esplicita il programma con il syllabus, poi la scaletta e infine il copione e il PowerPoint della lezione. Per esempio «Approvo la lezione M01-L02, copione e PowerPoint v02». Claude registra file, versioni e approvazioni in `stato-corso`. Se Drive è in sola lettura, Claude consegna il registro aggiornato da caricare e attende la conferma del salvataggio.
+Usa una sola chat alla volta per corso. Approva con una frase esplicita il programma con il syllabus, poi la scaletta e infine il copione e il PowerPoint della lezione. Per esempio «Approvo la lezione M01-L02, copione e PowerPoint v02». Claude registra file, versioni e approvazioni in `stato-corso`. Se Drive è in sola lettura, Claude consegna il registro aggiornato da caricare e attende la conferma del salvataggio.
 
 ### Grafica delle videolezioni
 

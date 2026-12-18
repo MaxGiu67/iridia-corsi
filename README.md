@@ -2,7 +2,7 @@
 
 Catalogo di plugin per Claude di IRIDIA S.R.L.
 
-Con la versione 0.2.0, `preparazione-corsi` guida lo staff dalle fonti su Google Drive al programma con syllabus, alle scalette e alle lezioni con copione Word e PowerPoint. Lo staff approva programma con syllabus, scaletta e lezione. Per ogni lezione approvata Claude consegna i due file con una guida di una pagina per proseguire su Presenta.
+Con la versione 0.2.1, `preparazione-corsi` guida lo staff dalle fonti su Google Drive al programma con syllabus in un unico Word, alle scalette e alle lezioni con copione Word e PowerPoint. Lo staff approva programma con syllabus, scaletta e lezione. Per ogni lezione approvata Claude consegna i due file con una guida di una pagina per proseguire su Presenta.
 
 Su Presenta lo staff importa il PowerPoint, controlla o modifica il testo delle slide, crea le domande e prepara audio, video e SCORM. Le istruzioni per iniziare sono nel [README del plugin](plugins/preparazione-corsi/README.md).
 
