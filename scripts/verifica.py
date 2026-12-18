@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 from sincronizza import FINE_BLOCCO, INIZIO_BLOCCO, PLUGIN, RADICE, SKILL_CON_SLIDE, genera_blocco
 
 LISTA_VIETATA = RADICE / "scripts" / "parole-vietate.locale.txt"
+VERSIONE = "0.2.1"
 SKILL_ATTESE = {
     "regia-corso", "fonti-da-webinar", "programma", "syllabus", "scalette",
     "redazione",
@@ -96,8 +97,8 @@ def verifica_manifesti(errori):
         return
 
     versione = manifesto.get("version")
-    if versione != "0.2.0" or voci[0].get("version") != versione:
-        errori.append("plugin.json e marketplace.json: versione attesa 0.2.0 in entrambi i manifesti")
+    if versione != VERSIONE or voci[0].get("version") != versione:
+        errori.append(f"plugin.json e marketplace.json: versione attesa {VERSIONE} in entrambi i manifesti")
 
 
 def leggi_scalare(valore):
@@ -272,7 +273,7 @@ def verifica_regole_essenziali(errori):
     )
     frasi_per_file = {
         "README.md": (
-            "preparazione corsi · 0.2.0",
+            f"preparazione corsi · {VERSIONE}",
             "approva con una frase esplicita il programma con il syllabus",
             "nota di una pagina «come proseguire su presenta»",
             "lo staff crea le domande in presenta e si occupa di audio, video e scorm",
@@ -405,7 +406,7 @@ def verifica_regole_essenziali(errori):
             "completare la cartella versionata secondo «consegna della lezione»",
         ),
         "riferimenti/specifiche-grafica.md": (
-            "0.2.0",
+            VERSIONE,
             "registrare tema, versione e posizione dell’avatar nello stato del corso",
         ),
         "riferimenti/stato-corso.md": riapertura + (
