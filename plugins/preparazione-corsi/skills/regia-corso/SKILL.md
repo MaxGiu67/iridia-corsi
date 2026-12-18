@@ -17,7 +17,7 @@ scrivere per darla, con ambito, file e versione.
 
 1. Identificare il corso e la sua cartella su Drive. Per un corso esistente, leggere il registro più recente prima di lavorare. Se mancano accesso o collegamento, chiedere il file corrente e i materiali necessari.
 2. Per un corso nuovo raccogliere titolo, modalità di partenza e approvatori dello staff e del comitato. Predisporre la cartella su Drive (vedi «Cartella del corso su Google Drive», più sotto) e creare il registro iniziale in fase `fonti` seguendo il modello nella sezione «Stato del corso» più sotto. Per la partenza da testi, inventariare i PDF o i documenti Word, proporre codici stabili e annotare le parti lette. Per la partenza da webinar, rilevare quali video corrispondono agli «Appunti di Gemini» e passare alla pulizia con la skill `fonti-da-webinar`.
-3. All’avvio, anche alla ripresa di un corso, cercare `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi. Compilare «Tema slide in uso» alla prima adozione con nome, file o collegamento, versione e posizione dell’avatar secondo «Slide e infografiche» più sotto. Se il tema manca e non ce n’è uno già in uso, registrare il tema Neutro v01 e comunicarlo allo staff. Per sostituire il tema registrato o adottarne una nuova versione, verificare l’approvazione esplicita secondo «Chi approva» prima di aggiornare il tema in uso e registrare l’approvazione nello storico. Verificare anche il profilo grafico indicato nel tema secondo «Livello atteso». Non chiedere al docente di scegliere uno stile.
+3. All’avvio, anche alla ripresa di un corso, cercare `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi. Appena si trova un tema nuovo o una nuova versione, chiedere allo staff la frase di approvazione con nome e versione del tema, anche alla prima adozione. Attendere l’approvazione prima di usare o registrare il tema trovato secondo «Tema del cliente» più sotto. Se il tema manca e non ce n’è uno già in uso, registrare il tema Neutro v01 e comunicarlo allo staff. Verificare anche il profilo grafico indicato nel tema secondo «Livello atteso». Non chiedere al docente di scegliere uno stile.
 4. All’avvio o al primo esame dei materiali, chiedere se programma, syllabus o dispense esistono già e se sono approvati. Per ciascuno registrare in «Materiali esistenti» l’ambito, il collegamento e la versione. Per ogni dispensa esistente chiedere se usarla com’è, correggerla o usarla solo come fonte. Registrare la scelta e sottoporre le eventuali correzioni come nuova versione alla normale approvazione.
    - Chiedere a una persona incaricata per la fase in «Chi approva» di confermare l’approvazione per l’ambito, il file e la versione esatti. Registrare chi approvò in origine e chi conferma ora, ciascuno con la propria data. Aggiornare «Materiali esistenti», «Avanzamento» e «Storico» secondo la sezione «Stato del corso» più sotto. Per una dispensa esistente registrare la conferma per il singolo file e mantenere la lezione alla prima fase non completata. Usare programma, syllabus e dispense approvati secondo l’uso concordato.
 5. Verificare lo stato prima di indicare il prossimo passo.
@@ -41,7 +41,7 @@ Conservare `stato-corso` alla radice della cartella del corso come documento leg
 - **Chi approva** · Persone incaricate dallo staff per le varie fasi e referente del comitato scientifico
 - **Nome del relatore: autorizzato da [nome e cognome], il [data]** · Compilare dopo l’autorizzazione esplicita di una persona dell’elenco «Chi approva» e rileggere prima di ogni lezione successiva. In assenza di un’autorizzazione valida, usare «relatore» nei materiali.
 - **Materiali e impostazioni** · Collegamento al modello PowerPoint, quantità di domande per modulo, soglia di superamento del corso, avatar e voce quando confermati
-- **Tema slide in uso** · Nome, file o collegamento Drive, versione e posizione dell’avatar. Per una modifica registrare nello «Storico» chi ha approvato la nuova versione e quando.
+- **Tema slide in uso** · Nome, file o collegamento Drive, versione e posizione dell’avatar. Per la prima adozione di un tema da `00 Modelli` e per ogni modifica registrare nello «Storico» chi ha approvato la versione e quando.
 
 #### Materiali esistenti
 
@@ -108,7 +108,7 @@ In «Fonti e versioni» registrare le fonti effettivamente usate da ogni lezione
 ### Esiti dei controlli e correzioni
 
 - **Bloccante.** Affermazione fattuale non sostenuta o contraria alla fonte, risposta del test errata, argomento del syllabus assente, dato personale da rimuovere secondo «Regole di scrittura», scostamento superiore al 10% dalla durata approvata o file illeggibile.
-- **Minore.** Rilievo di formulazione, etichetta, rimando impreciso ma rintracciabile, scostamento di durata entro il 10% o scelta didattica, purché il rilievo stesso non rientri fra i bloccanti. Elencare i minori nel verbale e portarli al comitato. Correggerli subito solo su richiesta dello staff, mantenendo la fase corrente.
+- **Minore.** Rilievo di formulazione, etichetta, rimando impreciso ma rintracciabile, scostamento di durata entro il 10% o scelta didattica, purché il rilievo stesso non rientri fra i bloccanti. Elencare i minori nel verbale e portarli al comitato. Nella revisione iniziale, correggere i minori solo su richiesta dello staff, mantenendo la fase corrente.
 
 | Esito del verbale | Quando registrarlo | Come proseguire |
 | --- | --- | --- |
@@ -120,9 +120,13 @@ Per un verbale precedente privo di esito esplicito, ricavare l’esito dai contr
 
 Per i rilievi dei controlli o del comitato, riaprire `scrittura` solo per i bloccanti e negli ambiti interessati. Se un bloccante già accertato impedisce di ultimare i controlli, registrare «non concluso» con i controlli rimasti aperti e correggere il bloccante. Se la correzione richiede di modificare titoli o durate approvati, ottenere prima l’approvazione della nuova versione del programma.
 
+A ogni correzione ricalcolare la durata totale della lezione dal parlato, includendo «Benvenuto», «Conclusione» e il tempo previsto per pause e attività. Indicare il totale stimato e lo scostamento dalla durata approvata nel programma. Se la stima supera l’obiettivo approvato di oltre il 5%, proporre tagli prima di consegnare la nuova versione.
+
 Presentare insieme tutti i file corretti, banca inclusa se aggiornata. Chiedere allo staff una sola frase di approvazione con ambito, file e versioni, prima dei controlli sulle nuove versioni. Questa approvazione congiunta è un’eccezione alla sequenza dispensa–banca riservata alle correzioni. Se cambia la dispensa e il contenuto dei quesiti resta identico, aggiornare i rimandi della banca mantenendo l’approvazione dei quesiti. Includere la banca nella richiesta per la revisione dei rimandi. Annotare nello storico la nuova versione della dispensa e della banca, i rimandi aggiornati e l’approvazione dei quesiti che rimane valida.
 
 Per la revisione successiva partire dall’ultimo verbale e confrontare le versioni. Verificare solo i passaggi modificati, i rilievi bloccanti precedenti e gli effetti sugli altri file. Completare i controlli rimasti aperti e riportare gli esiti già validi per i passaggi invariati. Riaprire un passaggio invariato già controllato solo se emerge un bloccante evidente e motivarlo nel nuovo verbale. Sottoporre al comitato le nuove versioni dopo l’approvazione del verbale aggiornato.
+
+Dopo la prima correzione, annotare i nuovi rilievi minori emersi durante il controllo mirato in un elenco per il comitato nel verbale aggiornato. Proseguire con l’approvazione del verbale quando l’esito è «superato». I nuovi rilievi minori non aprono un nuovo ciclo di correzione.
 
 ### Passaggi verso il pacchetto
 
@@ -134,9 +138,9 @@ Sul Drive del cliente salvare solo i materiali del corso nelle rispettive cartel
 
 Conservare il tema approvato del cliente in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi.
 
-Tenere script, file temporanei, PDF di lavoro e immagini di anteprima nello spazio temporaneo dell’ambiente di Claude, fuori dal Drive del cliente. A fine lavoro cancellarli e confermare in chat, in una riga, che sono stati rimossi.
+Tenere script, file temporanei, PDF di lavoro e immagini di anteprima nello spazio temporaneo dell’ambiente di Claude, fuori dal Drive del cliente. A fine lavoro cancellarli e confermare la rimozione in chat dopo averla verificata.
 
-Se l’ambiente non consente di lavorare fuori dal Drive, dirlo all’utente e chiedergli una sola volta dove lavorare. Non creare file o cartelle di servizio nel Drive del cliente.
+Se l’ambiente blocca un’operazione, per esempio negando l’accesso a un file o impedendo di cancellare un temporaneo, spiegare in una frase semplice che cosa è bloccato e che cosa cambia per il corso. Omettere percorsi di sistema e istruzioni tecniche. Se non è possibile lavorare fuori dal Drive, chiedere una sola volta allo staff dove lavorare. Non creare file o cartelle di servizio nel Drive del cliente.
 
 Mostrare le anteprime in chat o descriverle. Non salvarle sul Drive del cliente.
 
@@ -157,6 +161,8 @@ Mostrare le anteprime in chat o descriverle. Non salvarle sul Drive del cliente.
 | `04 Archivio` | Copie delle versioni approvate dal comitato, con il relativo indice e verbale, e dispense per i corsisti prodotte dopo l’approvazione, collegate alla versione approvata. Conservare anche le versioni già archiviate che diventano superate e indicarne lo stato nell’indice. |
 | `stato-corso` | Registro alla radice con fonti, fasi e approvazioni (vedi «Stato del corso»). Tenere qui anche le revisioni datate se occorre creare un nuovo file. |
 
+Al momento dell’archiviazione verificare dentro ogni file che le diciture di stato corrispondano all’approvazione. Rimuovere le diciture provvisorie come «da approvare» o «bozza», oppure sostituirle con lo stato effettivo e la versione approvata. Limitare l’intervento alle diciture di stato e conservare il contenuto approvato.
+
 Usare nomi che mostrino l’ambito, il tipo di materiale e la versione, per esempio `M01-L02-slide-v02.pptx`, `M01-domande-v01.json` o `F03-L02-fonte-pulita-v02.md`. Assegnare un nuovo nome e una nuova versione ai file corretti, anche se la correzione arriva da una persona. Usare link diretti e nomi dei file nell’indice e nel registro, così è possibile ritrovare la versione esatta.
 
 Usare Word (`.docx`) per programma, syllabus, scalette, dispense, copioni, banca domande e verbali prodotti con il plugin.
@@ -175,7 +181,7 @@ Se il connettore non consente una scrittura o una copia, consegnare allo staff i
 ### Fonti e dati personali
 
 - Ancorare ogni affermazione fattuale alla versione e al passo effettivamente consultato. Esempi di rimando sono `[F01 v02, p. 12]`, `[F02 v01, § 3.2]` e `[F03 v01, L2 00:14:32]`. Nelle fonti da webinar conservare il rimando originale `[L<n> hh:mm:ss]`, con numero di lezione e istante della registrazione.
-- Usare i riferimenti nella dispensa, nelle note delle slide per ogni elemento visivo con contenuto e separatamente per il copione. Il riferimento deve poter essere ricondotto all’affermazione precisa. Distinguere citazioni, parafrasi ed esempi didattici. Se il documento non ha numeri di pagina, usare il titolo della sezione e un paragrafo o un breve estratto riconoscibile.
+- Usare i riferimenti nella dispensa, nelle note delle slide del PowerPoint di lavoro per ogni elemento visivo con contenuto e separatamente per il copione. Il riferimento deve poter essere ricondotto all’affermazione precisa. Distinguere citazioni, parafrasi ed esempi didattici. Se il documento non ha numeri di pagina, usare il titolo della sezione e un paragrafo o un breve estratto riconoscibile.
 - Per i termini tecnici che la fonte non definisce aggiungere una breve «spiegazione redazionale». Segnare gli esempi didattici aggiunti come «esempio redazionale» e indicare come contributi della redazione anche i consigli aggiunti e i raccordi che aggiungono contenuto. Nella dispensa identificare ciascun passaggio nel punto in cui compare. Nel copione elencare ogni passaggio redazionale nelle note del relativo blocco, fuori dal parlato. Riportare tutti i passaggi nel verbale per il comitato con file, versione e posizione. Per le affermazioni fattuali eventualmente presenti in questi passaggi, riportare il relativo riscontro.
 - Usare la dispensa di lavoro con i rimandi per i controlli e il comitato. Dopo l’approvazione del comitato, riprendere lo stesso testo per la dispensa dei corsisti, rimuovendo i codici dei rimandi e aggiungendo la bibliografia finale.
 - Quando manca un riscontro, scrivere «da verificare» e precisare quale fonte o controllo serve. Evitare di inventare valori, norme, autori, riferimenti e passi di una fonte. Rimettere la verifica dei contenuti al comitato scientifico.
@@ -184,6 +190,10 @@ Se il connettore non consente una scrittura o una copia, consegnare allo staff i
 - Togliere o rendere generico ogni dato che identifica una persona diversa dal relatore, compresi nomi di partecipanti, colleghi, alunni o familiari, scuole, enti, luoghi e dettagli che permettono di riconoscerli, email, telefoni, presenze, chat, condizioni di salute e situazioni personali. Negli esempi usare formule come «un’insegnante» o «un bambino di quattro anni». Applicare la regola anche dentro gli interventi del relatore e nelle sue risposte alle domande.
 - Restano i nomi di autori, studiosi e figure pubbliche citati per le loro opere, teorie o posizioni pubbliche, e i riferimenti a norme ed enti istituzionali: non sono dati personali da togliere.
 - Nei webinar mantenere il nome del relatore solo con l’autorizzazione esplicita di una persona dell’elenco «Chi approva», registrata nello stato del corso (vedi «Stato del corso»). Rileggere l’autorizzazione prima di lavorare a ogni lezione successiva. Registrare i nomi delle persone che approvano nel registro e nei verbali di approvazione.
+
+### Note del PowerPoint
+
+Conservare il parlato e le fonti nelle note del PowerPoint di lavoro e di quello archiviato. Nel pacchetto per Presenta usare una copia distinta. Le note di ogni slide della copia contengono solo il parlato approvato di quella slide, senza intestazioni. Lasciare vuote le note della copertina e delle slide di soli contatti. Escludere fonti, soluzioni, annotazioni redazionali e diciture come «da non leggere».
 
 ## Slide e infografiche
 
@@ -292,7 +302,9 @@ Cercare `00 Modelli/tema.md` nella cartella che raccoglie i corsi su Drive. Cons
 
 Se il tema manca e il registro non ne indica uno in uso, adottare il tema **Neutro v01** e comunicarlo allo staff. Usare come primario `#17324D`, accento `#05646A`, testo `#17212B`, fondo chiaro `#F7F9FC`, fondo scuro `#17324D`, errore `#A12633` e corretto `#21643A`. Usare Aptos Display per i titoli e Aptos per il corpo, con Arial come riserva per entrambi. Usare il testo scuro e gli accenti su fondo chiaro e il colore del fondo chiaro per il testo su fondo scuro. Posizionare l’avatar circolare in basso a destra. Il tema neutro è senza logo e si può usare con un modello PowerPoint già concordato, se disponibile.
 
-Alla prima adozione compilare «Tema slide in uso» con nome, file o collegamento, versione e posizione dell’avatar. Per il tema neutro indicare questo riferimento al posto del file Drive. Per sostituire il tema o adottarne una nuova versione, ottenere l’approvazione esplicita di una persona incaricata in «Chi approva» prima di aggiornare il registro. Annotare nello storico chi ha approvato, quando e quale versione. Fino a quel momento usare la versione registrata. Se la presenza del tema su Drive non è verificabile o la versione registrata non è accessibile, chiedere allo staff il file pertinente.
+Appena si trova un tema nuovo o una nuova versione in `00 Modelli`, chiedere allo staff l’approvazione esplicita con nome e versione del tema, anche alla prima adozione. Chiedere a una persona incaricata in «Chi approva» di scrivere «Approvo il tema [nome], versione [versione], per [corso]. Sono [nome e cognome]». Attendere la frase prima di produrre slide con il tema trovato o di registrarlo come tema in uso. Nell’attesa usare il tema già in uso se è accessibile, compreso Neutro v01 se già registrato. Se nessun tema già in uso è disponibile, sospendere la produzione delle slide.
+
+Compilare «Tema slide in uso» con nome, file o collegamento, versione e posizione dell’avatar. Annotare nello storico chi ha approvato, quando e quale versione, anche per la prima adozione di un tema da `00 Modelli`. Per il tema neutro indicare questo riferimento al posto del file Drive. Se la presenza del tema su Drive non è verificabile o la versione registrata non è accessibile, chiedere allo staff il file pertinente.
 
 ### Tipi di slide suggeriti
 
@@ -315,7 +327,7 @@ Per il profilo editoriale la tabella seguente è solo un elenco di tipi generali
 
 1. Per ogni slide, indicare nella colonna «Componente» il tipo di slide previsto in base all’obiettivo didattico. Nel profilo editoriale seguire la tabella del profilo. Per il classico usare come guida i tipi suggeriti. In entrambi i profili prevedere lo stesso tipo per al massimo due slide consecutive, salvo motivazione annotata nella scaletta. Indicare nella stessa colonna quale attività o sintesi a metà lezione avrà il fondo scuro. Se la scaletta è già approvata e manca questa indicazione, usare il fondo scuro per un’attività o una sintesi già prevista a metà lezione. Se occorre intervenire sulla sequenza didattica o sui contenuti approvati, sottoporre allo staff la scaletta aggiornata prima di usarla. Le scene che Presenta aggiunge hanno voci a parte.
 2. Nella chat del cliente, creare il file `.pptx` seguendo la skill `pptx` e «Livello atteso». Partire dal modello del cliente quando presente e adattare le composizioni al tema in uso e alle aree riservate. Applicare i caratteri di riserva del tema quando servono, entro il limite di due famiglie. Costruire testo e schemi come elementi nativi modificabili. Seguire tipi, numeri e sequenza della scaletta e conservare titolo e durata del programma.
-3. Riportare nelle note della slide la fonte di ogni elemento visivo con contenuto. Associare il rimando, con versione e passo, all’etichetta o alla posizione dell’elemento. Marcare gli esempi aggiunti come «esempio redazionale» e citare il riscontro per le eventuali affermazioni fattuali. Riportare nelle note della copertina la versione del tema e la posizione dell’avatar usate per il file.
+3. Riportare nelle note della slide la fonte di ogni elemento visivo con contenuto nel PowerPoint di lavoro. Associare il rimando, con versione e passo, all’etichetta o alla posizione dell’elemento. Marcare gli esempi aggiunti come «esempio redazionale» e citare il riscontro per le eventuali affermazioni fattuali. Riportare nelle note della copertina la versione del tema e la posizione dell’avatar usate per il file di lavoro.
 4. Ispezionare ogni slide seguendo la verifica visiva della skill `pptx` e «Livello atteso». Verificare che il testo sia leggibile senza tagli o sovrapposizioni e che zona avatar e fascia sottotitoli siano libere. Controllare nel file la dimensione minima del testo e i limiti di famiglie e dimensioni nell’intera lezione. Verificare il contrasto di testi, icone e dati rispetto al fondo effettivo e accertare che il colore sia accompagnato da parole, simboli o forme quando comunica un significato. Elencare l’esito e gli eventuali rilievi per slide, indicando file e versione. Se non è possibile vedere le slide, dichiararlo, chiedere allo staff di eseguire la verifica indicando i controlli in sospeso e attenderne l’esito prima della consegna.
 
 <!-- fine regole comuni -->

@@ -227,7 +227,12 @@ def verifica_regole_essenziali(errori):
     )
     frasi_per_file = {
         "README.md": caricamento_verifiche,
-        "riferimenti/regole-di-scrittura.md": privacy + riscontri,
+        "riferimenti/regole-di-scrittura.md": privacy + riscontri + (
+            "conservare il parlato e le fonti nelle note del powerpoint di lavoro e di quello archiviato",
+            "le note di ogni slide della copia contengono solo il parlato approvato di quella slide, senza intestazioni",
+            "lasciare vuote le note della copertina e delle slide di soli contatti",
+            "escludere fonti, soluzioni, annotazioni redazionali e diciture come «da non leggere»",
+        ),
         "riferimenti/slide-e-infografiche.md": (
             "usare la skill `pptx` di claude disponibile nell’ambiente e seguirne le indicazioni di design e di controllo visivo",
             "| titolo di copertina | 72–96 pt |",
@@ -245,6 +250,8 @@ def verifica_regole_essenziali(errori):
             "### profilo editoriale",
             "### regole comuni ai profili",
             "un cambio di profilo è una nuova versione del tema",
+            "appena si trova un tema nuovo o una nuova versione in `00 modelli`, chiedere allo staff l’approvazione esplicita con nome e versione del tema, anche alla prima adozione",
+            "attendere la frase prima di produrre slide con il tema trovato o di registrarlo come tema in uso",
             "se è assente o vale `classico`",
             "se vale `editoriale-v1`",
             "dando precedenza all'attività rispetto alla forma dei dati",
@@ -298,7 +305,7 @@ def verifica_regole_essenziali(errori):
             "indicare nella stessa colonna l’attività o la sintesi a metà lezione da impaginare su fondo scuro secondo «livello atteso»",
         ),
         "skills/redazione/SKILL.md": (
-            "creare il powerpoint nella chat con la skill `pptx` di claude",
+            "creare il powerpoint di lavoro nella chat con la skill `pptx` di claude",
             "seguire i tipi di slide previsti nella scaletta approvata",
             "applicare «livello atteso»",
             "applicare soltanto il profilo grafico in uso",
@@ -330,6 +337,11 @@ def verifica_regole_essenziali(errori):
             "chiedere allo staff l’approvazione del verbale solo con esito «superato»",
         ),
         "skills/pacchetto-presenta/SKILL.md": caricamento_verifiche + (
+            "copia per presenta del powerpoint approvato e archiviato",
+            "incollare il copione approvato slide per slide",
+            "non usare la generazione automatica del parlato, perché riscrive il testo approvato dal comitato",
+            "prima di chiedere l’approvazione del pacchetto, aprire la copia destinata al caricamento e verificare che le note della copia coincidano parola per parola con il copione approvato, slide per slide",
+            "registrare «non superato» per il pacchetto",
             "aggiunge «benvenuto» in posizione 1 e «conclusione» in ultima posizione",
             "se manca l’approvazione del comitato per la lezione o un’altra approvazione necessaria, applicare il blocco «approvazioni obbligatorie»",
             "se i file approvati non sono in `04 archivio`, fermarsi prima di preparare il pacchetto",
@@ -346,6 +358,7 @@ def verifica_regole_essenziali(errori):
         ),
         "skills/regia-corso/SKILL.md": riapertura + (
             "cercare `00 modelli/tema.md` nella cartella drive che raccoglie i corsi",
+            "appena si trova un tema nuovo o una nuova versione, chiedere allo staff la frase di approvazione con nome e versione del tema, anche alla prima adozione",
             "registrare il tema neutro v01 e comunicarlo allo staff",
             "non chiedere al docente di scegliere uno stile",
         ),
