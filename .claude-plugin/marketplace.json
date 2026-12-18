@@ -8,7 +8,7 @@
     {
       "name": "preparazione-corsi",
       "source": "./plugins/preparazione-corsi",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "description": "Dalle fonti su Drive al programma con syllabus, alle scalette e alle lezioni con copione e PowerPoint da usare in Presenta."
     }
   ]
