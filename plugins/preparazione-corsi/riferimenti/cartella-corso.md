@@ -1,8 +1,14 @@
 # Cartella del corso su Google Drive
 
-Conservare nella cartella del corso e nelle sue sottocartelle solo i materiali del corso e il registro `stato-corso`. Usare un’area di lavoro esterna alla cartella del corso per script, file temporanei e altri file di servizio.
+Sul Drive del cliente salvare solo i materiali del corso nelle rispettive cartelle, il registro `stato-corso` e i file di `00 Modelli` quando l’utente li approva. Non creare altri file o cartelle in nessun punto del Drive del cliente, inclusa la radice.
 
-Conservare il tema del cliente in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi.
+Conservare il tema approvato del cliente in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi.
+
+Tenere script, file temporanei, PDF di lavoro e immagini di anteprima nello spazio temporaneo dell’ambiente di Claude, fuori dal Drive del cliente. A fine lavoro cancellarli e confermare in chat, in una riga, che sono stati rimossi.
+
+Se l’ambiente non consente di lavorare fuori dal Drive, dirlo all’utente e chiedergli una sola volta dove lavorare. Non creare file o cartelle di servizio nel Drive del cliente.
+
+Mostrare le anteprime in chat o descriverle. Non salvarle sul Drive del cliente.
 
 ```text
 [Titolo del corso]

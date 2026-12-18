@@ -183,6 +183,9 @@ def verifica_skill(file, blocco, errori):
         or corpo[-len(blocco):] != blocco
     ):
         errori.append(f"{nome_file}: blocco delle regole comuni diverso dalla fonte o fuori coda")
+    frase_drive = "non creare file o cartelle di servizio nel drive del cliente"
+    if frase_drive not in " ".join(" ".join(corpo).casefold().split()):
+        errori.append(f"{nome_file}: manca la frase chiave «{frase_drive}»")
 
     try:
         for collegamento in collegamenti_locali("\n".join([descrizione, *corpo])):

@@ -23,7 +23,7 @@ scrivere per darla, con ambito, file e versione.
 6. Togliere o rendere generici tutti i dati personali di terzi dalla dispensa, dalle slide (anche nelle note) e dal copione, inclusi esempi, interventi e risposte del relatore, secondo le indicazioni della sezione «Regole di scrittura» più sotto. Se una dispensa da usare com’è richiede correzioni, segnalare l’esigenza allo staff e concordare l’intervento prima dell’uso. Raccogliere i punti «da verificare» e la copertura delle fonti. Salvare i materiali con versione in `02 Lavoro` secondo le indicazioni della sezione «Cartella del corso su Google Drive» più sotto. Prima di chiedere l’approvazione, aprire la dispensa e verificarne la leggibilità. Confrontare il PowerPoint con «Livello atteso», rifare le slide che non lo rispettano e verificarle di nuovo. Elencare l’esito per slide come indicato in «Slide e infografiche». Dopo una correzione, ripetere la verifica visiva per i soli file modificati o interessati dagli effetti della modifica. Se non è possibile vedere un file, dichiararlo, chiedere allo staff di controllarlo e attenderne l’esito.
 7. Per la prima redazione si può chiedere in un solo messaggio l’approvazione di dispensa, slide e copione, specificando file e versioni. Preparare le domande dopo l’approvazione della dispensa e chiedere in seguito l’approvazione della banca. Per le correzioni, includere la banca se aggiornata nella richiesta congiunta secondo «Esiti dei controlli e correzioni». Registrare nello stato per ciascuna approvazione nome e cognome, data e ora, file, versione e fonti.
 
-Per il solo profilo `editoriale-v1`, al punto 3 lavora in uno spazio temporaneo privato. Trova le risorse rispetto alla cartella di questa skill. Con Python 3.11 e jsonschema da 4.18, trascrivi prima la scaletta approvata in `scaletta.json` con `version` e `slides` di solo `slide_type` e `title` nell’ordine della fonte. Prepara a parte `deck.json` secondo `scripts/deck.schema.json`, senza stile. Per il piano esegui `python3 scripts/piano_grafico.py deck.json --scaletta scaletta.json --archetipo CODICE` sostituendo CODICE con la materia registrata. Il comando usa `scripts/validate_deck.py` e legge `references/profili.json`. Risolvi gli errori senza modificare la trascrizione per farla coincidere con il contenuto. Esamina gli avvisi. Riporta il piano alla composizione approvata e applica i soli ruoli lasciati liberi dal tema. Verifica colori e caratteri dopo le sostituzioni. Crea il file con `pptx`.
+Per il solo profilo `editoriale-v1`, al punto 3 lavora in uno spazio temporaneo privato fuori dal Drive del cliente. Trova le risorse rispetto alla cartella di questa skill. Con Python 3.11 e jsonschema da 4.18, trascrivi prima la scaletta approvata in `scaletta.json` con `version` e `slides` di solo `slide_type` e `title` nell’ordine della fonte. Prepara a parte `deck.json` secondo `scripts/deck.schema.json`, senza stile. Per il piano esegui `python3 scripts/piano_grafico.py deck.json --scaletta scaletta.json --archetipo CODICE` sostituendo CODICE con la materia registrata. Il comando usa `scripts/validate_deck.py` e legge `references/profili.json`. Risolvi gli errori senza modificare la trascrizione per farla coincidere con il contenuto. Esamina gli avvisi. Riporta il piano alla composizione approvata e applica i soli ruoli lasciati liberi dal tema. Verifica colori e caratteri dopo le sostituzioni. Crea il file con `pptx`.
 Conserva i JSON di lavoro e le eventuali risposte fuori dai materiali per i corsisti. Nessuna installazione automatica. Se gli strumenti mancano, applica le regole comuni, confronta manualmente ogni titolo, tipo, fonte e posizione con la scaletta e segnala quali controlli automatici mancano. Non dichiarare superata una prova non svolta. Se uno dei requisiti resta incerto, l’esito rimane «non concluso».
 
 <!-- inizio regole comuni: generato da scripts/sincronizza.py -->
@@ -129,9 +129,15 @@ Alla prima risposta operativa per l’ambito e quando serve orientare lo staff, 
 
 ## Cartella del corso su Google Drive
 
-Conservare nella cartella del corso e nelle sue sottocartelle solo i materiali del corso e il registro `stato-corso`. Usare un’area di lavoro esterna alla cartella del corso per script, file temporanei e altri file di servizio.
+Sul Drive del cliente salvare solo i materiali del corso nelle rispettive cartelle, il registro `stato-corso` e i file di `00 Modelli` quando l’utente li approva. Non creare altri file o cartelle in nessun punto del Drive del cliente, inclusa la radice.
 
-Conservare il tema del cliente in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi.
+Conservare il tema approvato del cliente in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi.
+
+Tenere script, file temporanei, PDF di lavoro e immagini di anteprima nello spazio temporaneo dell’ambiente di Claude, fuori dal Drive del cliente. A fine lavoro cancellarli e confermare in chat, in una riga, che sono stati rimossi.
+
+Se l’ambiente non consente di lavorare fuori dal Drive, dirlo all’utente e chiedergli una sola volta dove lavorare. Non creare file o cartelle di servizio nel Drive del cliente.
+
+Mostrare le anteprime in chat o descriverle. Non salvarle sul Drive del cliente.
 
 ```text
 [Titolo del corso]

@@ -17,6 +17,10 @@ scrivere per darla, con ambito, file e versione.
 
 Se si riceve una consegna di revisione nella chat nuova, seguire la sezione «Revisione di fonti e merito».
 
+## Chiusura di ogni fase
+
+Prima di chiudere ogni fase, verificare che nel Drive del cliente non restino file o cartelle di servizio, anche alla radice e nella cartella del corso. Se ne restano, registrare per questo controllo l’esito «non superato» ed elencarne i percorsi.
+
 ## Coordinamento
 
 1. Leggere il registro `stato-corso` su Drive (vedi «Stato del corso», più sotto). Identificare le versioni approvate dallo staff delle dispense di lavoro con i rimandi, delle slide, dei copioni e della banca domande. Consultare le approvazioni di `scrittura` e le eventuali approvazioni delle correzioni nello storico. Aprire il programma, il syllabus e le scalette approvati. Con una banca parziale approvata, limitare i controlli alla lezione coperta e lasciare il modulo in `scrittura` fino all’approvazione della banca completa. Dopo una correzione, delimitare i controlli di forma, fonti, copertura e merito secondo «Esiti dei controlli e correzioni» prima di iniziare.
@@ -141,9 +145,15 @@ Alla prima risposta operativa per l’ambito e quando serve orientare lo staff, 
 
 ## Cartella del corso su Google Drive
 
-Conservare nella cartella del corso e nelle sue sottocartelle solo i materiali del corso e il registro `stato-corso`. Usare un’area di lavoro esterna alla cartella del corso per script, file temporanei e altri file di servizio.
+Sul Drive del cliente salvare solo i materiali del corso nelle rispettive cartelle, il registro `stato-corso` e i file di `00 Modelli` quando l’utente li approva. Non creare altri file o cartelle in nessun punto del Drive del cliente, inclusa la radice.
 
-Conservare il tema del cliente in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi.
+Conservare il tema approvato del cliente in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi.
+
+Tenere script, file temporanei, PDF di lavoro e immagini di anteprima nello spazio temporaneo dell’ambiente di Claude, fuori dal Drive del cliente. A fine lavoro cancellarli e confermare in chat, in una riga, che sono stati rimossi.
+
+Se l’ambiente non consente di lavorare fuori dal Drive, dirlo all’utente e chiedergli una sola volta dove lavorare. Non creare file o cartelle di servizio nel Drive del cliente.
+
+Mostrare le anteprime in chat o descriverle. Non salvarle sul Drive del cliente.
 
 ```text
 [Titolo del corso]
