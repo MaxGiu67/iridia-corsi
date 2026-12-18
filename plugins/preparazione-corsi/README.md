@@ -2,7 +2,7 @@
 
 Il plugin accompagna lo staff nella preparazione di un corso online, a partire da PDF e documenti Word oppure da webinar già svolti. In Claude puoi preparare il programma, il syllabus, le dispense, le slide, i copioni per l’avatar e le verifiche. Il file `stato-corso` su Google Drive indica quali versioni sono state approvate e da chi.
 
-La versione 0.1.12 incorpora negli `SKILL.md` le undici composizioni di `editoriale-v1`, con misure, ruoli dei colori e limiti di parole. La scaletta indica la composizione per nome e la verifica finale la confronta con ogni slide del PowerPoint.
+La versione 0.1.13 porta a tredici le composizioni di `editoriale-v1` con **Ciclo** e **Flusso con frecce**. Il catalogo indica misure, ruoli dei colori, limiti di parole e la slide corrispondente nel campionario. Le scalette per l’approvazione collegano gli esempi quando il campionario è in `00 Modelli` su Drive.
 
 ## Installazione
 
@@ -24,7 +24,7 @@ Per chi prepara lo ZIP, comprimi il **contenuto** della cartella del plugin. Lo 
 
 ## Attivazione del profilo editoriale
 
-I temi senza un profilo indicato usano il profilo classico. Per provare l’alternativa in una cartella di prova, aggiungi la riga `| Profilo grafico | editoriale-v1 |` alla tabella di una **nuova versione** del tema. Prima di produrre slide con quel tema, fai approvare allo staff il nome e la versione. Lo staff può chiedere «Prepara la scaletta della lezione. Per ogni passaggio scegli la composizione più chiara per il corsista». Una volta approvata la scaletta usa la normale richiesta di redazione. Il profilo guida il lavoro della skill PowerPoint dell'ambiente. Il docente può concentrarsi sul contenuto.
+Alla prima lezione di un corso con un tema senza profilo, Claude chiede allo staff di scegliere «classico» o «editoriale» e rimanda al campionario. Il classico si applica finché il profilo è assente nel tema in uso. La scelta entra nel tema con l’approvazione esplicita dello staff. Per preparare una versione editoriale del tema, aggiungi la riga `| Profilo grafico | editoriale-v1 |` alla tabella e fai approvare nome e versione prima di usarla. Se lo staff dispone del file `Campionario-editoriale-v02.pptx`, può metterlo in `00 Modelli` per avere i collegamenti alle slide di esempio nelle scalette. Una volta approvata la scaletta, usa la normale richiesta di redazione.
 
 La materia orienta la presentazione del corso. Il compito del corsista determina la composizione di ogni pagina. Claude applica le regole direttamente nella chat, senza avviare programmi grafici supplementari o chiedere nuovi permessi. La redazione parte dalla scaletta approvata. Il controllo si svolge sul PowerPoint e sulle anteprime. Le utilità di manutenzione sono facoltative e restano fuori dal pacchetto del docente. La normale creazione e ispezione dei file richiede comunque le funzionalità documentali dell’ambiente. La descrizione per chi mantiene il plugin è in `riferimenti/specifiche-grafica.md`. Il tema privato rimane su Drive. L’installazione del solo plugin non modifica i corsi già registrati.
 

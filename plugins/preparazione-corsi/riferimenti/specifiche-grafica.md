@@ -1,4 +1,4 @@
-# Specifiche del modulo grafico per videolezioni · 0.1.12
+# Specifiche del modulo grafico per videolezioni · 0.1.13
 
 ## 1. Obiettivo e perimetro
 
@@ -57,7 +57,7 @@ Il campo `type` identifica il ruolo nel formato tecnico facoltativo. Le etichett
 | `corretto` | `text` 140 | Seconda parte del confronto, a destra o sotto. |
 | `riferimento_normativo` | `source` 60, eventuale `text` 160 | Citare il passo verificato che sostiene un obbligo. |
 
-Le undici composizioni seguono l’obiettivo. Il catalogo in [Slide e infografiche](slide-e-infografiche.md) indica nome, struttura misurata, gerarchia e limite di parole per ciascuna. Le skill incorporano il catalogo per usarlo direttamente in chat. I diciotto valori di `slide_type` specificano i dati da rappresentare. I tre layout PowerPoint comuni forniscono la base per copertina, contenuto chiaro e contenuto scuro. Non inserire i codici di lavorazione nella pagina visibile.
+Le tredici composizioni seguono l’obiettivo. Per ciascuna, il catalogo indica nome, struttura misurata, gerarchia, limite di parole e numero di slide nel campionario. Le skill incorporano il catalogo per usarlo direttamente in chat. I diciotto valori di `slide_type` del formato facoltativo specificano i dati da rappresentare. I tre layout PowerPoint comuni forniscono la base per copertina, contenuto chiaro e contenuto scuro. Non inserire i codici di lavorazione nella pagina visibile. [Slide e infografiche](slide-e-infografiche.md)
 
 | Composizione | Criterio di scelta |
 | --- | --- |
@@ -65,7 +65,9 @@ Le undici composizioni seguono l’obiettivo. Il catalogo in [Slide e infografic
 | CONCETTO | Tesi, definizione o obiettivo e spiegazione vicina. |
 | CASO | Episodio breve con una traccia di lettura. |
 | CONFRONTO | Due versioni dello stesso aspetto, senza giudizio quando sono entrambe plausibili. |
-| PASSI | Da due a quattro passaggi in ordine documentato. |
+| PASSI | Procedura operativa da due a quattro passaggi in ordine documentato. |
+| CICLO | Da tre a cinque fasi ricorrenti collegate fino al ritorno alla prima. |
+| FLUSSO | Da tre a cinque passaggi orizzontali per un percorso o una sequenza di decisione. |
 | RELAZIONI | Collegamenti etichettati con direzione solo se sostenuta dalla fonte. |
 | DATI | Valore, grafico o tabella con intestazioni e unità appropriate. |
 | SCALA | Categorie in ordine. Un’eventuale selezione richiede un esempio risolto. |
