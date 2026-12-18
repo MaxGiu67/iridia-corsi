@@ -2,7 +2,7 @@
 
 Il plugin accompagna lo staff nella preparazione di un corso online, a partire da PDF e documenti Word oppure da webinar già svolti. In Claude puoi preparare il programma, il syllabus, le dispense, le slide, i copioni per l’avatar e le verifiche. Il file `stato-corso` su Google Drive indica quali versioni sono state approvate e da chi.
 
-La versione 0.1.11 prepara una copia del PowerPoint per Presenta con il solo parlato approvato nelle note. Richiede l’approvazione esplicita dello staff per i nuovi temi e le nuove versioni, ricalcola la durata a ogni correzione e porta al comitato i nuovi rilievi minori emersi dopo la prima correzione. Aggiorna le diciture di stato nei file archiviati e semplifica i messaggi sui blocchi dell’ambiente.
+La versione 0.1.12 incorpora negli `SKILL.md` le undici composizioni di `editoriale-v1`, con misure, ruoli dei colori e limiti di parole. La scaletta indica la composizione per nome e la verifica finale la confronta con ogni slide del PowerPoint.
 
 ## Installazione
 
