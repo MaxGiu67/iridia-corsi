@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 from sincronizza import FINE_BLOCCO, INIZIO_BLOCCO, PLUGIN, RADICE, SKILL_CON_SLIDE, genera_blocco
 
 LISTA_VIETATA = RADICE / "scripts" / "parole-vietate.locale.txt"
-VERSIONE = "0.2.1"
+VERSIONE = "0.3.0"
 SKILL_ATTESE = {
     "regia-corso", "fonti-da-webinar", "programma", "syllabus", "scalette",
     "redazione",
@@ -276,7 +276,8 @@ def verifica_regole_essenziali(errori):
             f"preparazione corsi · {VERSIONE}",
             "approva con una frase esplicita il programma con il syllabus",
             "nota di una pagina «come proseguire su presenta»",
-            "lo staff crea le domande in presenta e si occupa di audio, video e scorm",
+            "crea le domande in presenta e si occupa di audio, video e scorm",
+            "aggiungi connettore personalizzato",
         ),
         "riferimenti/cartella-corso.md": (
             "se il connettore è in sola lettura, fornire i file scaricabili indicando per ciascuno la cartella di destinazione",
@@ -286,6 +287,11 @@ def verifica_regole_essenziali(errori):
             "caricare il powerpoint della cartella in presenta",
             "controllare il testo per slide e, se serve, incollare il parlato",
             "creare le domande in presenta",
+            "guida al percorso manuale",
+            "`elenca_formati`, `elenca_avatar`, `elenca_voci`, `prepara_progetto` e `stato_progetto`",
+            'usare `parlato: ""` per la copertina',
+            "solo con `importato`, confermare l’importazione",
+            "ricollega presenta dalle impostazioni dei connettori",
         ),
         "riferimenti/regole-di-scrittura.md": privacy + riscontri + (
             "nel copione associare anche la fonte di ciascun elemento visivo",
@@ -404,6 +410,8 @@ def verifica_regole_essenziali(errori):
             "chiedere allo staff una frase esplicita che approvi insieme copione e powerpoint",
             "aprire entrambi i file salvati e confrontare parola per parola le note di ogni slide con il parlato del copione",
             "completare la cartella versionata secondo «consegna della lezione»",
+            "solo dopo l’approvazione e la consegna del copione e del powerpoint, chiedere «vuoi creare il progetto in presenta?»",
+            "attendere un sì esplicito dello staff",
         ),
         "riferimenti/specifiche-grafica.md": (
             VERSIONE,
