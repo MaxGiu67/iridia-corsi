@@ -7,7 +7,8 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins" / "preparazione-corsi"
-FASI = ("regia-corso", "scalette", "redazione", "controlli")
+FASI_GRAFICHE = ("regia-corso", "scalette", "redazione")
+SKILL = {"regia-corso", "fonti-da-webinar", "programma", "syllabus", "scalette", "redazione"}
 
 
 class ProceduraGrafica(unittest.TestCase):
@@ -29,7 +30,7 @@ class ProceduraGrafica(unittest.TestCase):
         manifest = json.loads(self.files[".claude-plugin/plugin.json"])
         self.assertEqual(manifest["name"], "preparazione-corsi")
         self.assertFalse({"hooks", "mcpServers"} & manifest.keys())
-        self.assertEqual(sum(f.endswith("/SKILL.md") for f in self.files), 10)
+        self.assertEqual({Path(f).parent.name for f in self.files if f.endswith("/SKILL.md")}, SKILL)
         for file in self.files:
             self.assertNotIn(Path(file).name, {"classify_topic.py", "validate_deck.py",
                                               "piano_grafico.py", "check_pptx.py", "deck.schema.json"})
@@ -43,7 +44,7 @@ class ProceduraGrafica(unittest.TestCase):
                         r"(?i)(classify_topic|validate_deck|piano_grafico|check_pptx)\.py|python3\s+\S*scripts/|jsonschema")
 
     def test_nessun_tentativo_preventivo(self):
-        for fase in FASI:
+        for fase in FASI_GRAFICHE:
             with self.subTest(fase=fase):
                 text = self.skill(fase)
                 self.assertIn("Non cercarli, non provarli e non chiedere permessi", text)
@@ -55,10 +56,7 @@ class ProceduraGrafica(unittest.TestCase):
         self.assertIn("Non occorre trascrivere la lezione in JSON", self.skill("redazione"))
         self.assertIn("Crea il file con `pptx`", self.skill("redazione"))
         self.assertIn("ogni anteprima", self.skill("redazione"))
-        self.assertIn("riscontro visivo", self.skill("controlli"))
-        self.assertIn("un requisito obbligatorio resta da verificare", self.skill("controlli"))
-        self.assertIn("L’assenza dei programmi facoltativi non è un rilievo", self.skill("controlli"))
-        self.assertIn("verificare che il JSON sia valido", self.skill("controlli"))
+        self.assertIn("confrontare parola per parola le note di ogni slide", self.skill("redazione"))
 
 
 if __name__ == "__main__":

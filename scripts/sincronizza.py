@@ -11,7 +11,7 @@ PLUGIN = RADICE / "plugins" / "preparazione-corsi"
 INIZIO_BLOCCO = "<!-- inizio regole comuni: generato da scripts/sincronizza.py -->"
 FINE_BLOCCO = "<!-- fine regole comuni -->"
 RIFERIMENTI = ("stato-corso.md", "cartella-corso.md", "regole-di-scrittura.md")
-SKILL_CON_SLIDE = {"regia-corso", "scalette", "redazione", "controlli"}
+SKILL_CON_SLIDE = {"regia-corso", "scalette", "redazione"}
 TITOLO = re.compile(r"^(#{1,5})(?=[ \t])", re.MULTILINE)
 
 

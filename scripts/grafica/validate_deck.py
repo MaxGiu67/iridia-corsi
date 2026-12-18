@@ -145,7 +145,7 @@ def validate(deck, outline=None):
         if run_length > 2:
             warnings.append(f"{p} [V15] verificare la motivazione in scaletta per il tipo ripetuto")
         if not s.get("sources") and kind not in {"copertina", "sezione", "chiusura"}:
-            warnings.append(f"{p} [S05] verificare i rimandi puntuali alle fonti nelle note")
+            warnings.append(f"{p} [S05] verificare i rimandi puntuali alle fonti nel copione")
 
         alerts = sum(b["type"] == "attenzione" for b in blocks)
         if alerts:

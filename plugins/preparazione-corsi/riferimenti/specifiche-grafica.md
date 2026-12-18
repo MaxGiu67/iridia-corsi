@@ -1,17 +1,16 @@
-# Specifiche del modulo grafico per videolezioni · 0.1.13
+# Specifiche del modulo grafico per videolezioni · 0.2.0
 
 ## 1. Obiettivo e perimetro
 
 Lo staff indica materia, destinatari, obiettivi e fonti. Il modulo seleziona il trattamento della materia e propone per ogni passaggio una composizione coerente con il compito del corsista. Il docente può chiedere «Spiega come scegliere una categoria, poi proponi una situazione nuova» senza impostare colori, dimensioni o geometrie. La sequenza effettiva segue la scaletta approvata. La skill `pptx` disponibile in Claude costruisce il PowerPoint nativo. Il plugin applica le tabelle e le regole direttamente in chat. La classificazione, il piano grafico e la revisione delle slide si svolgono anche in assenza dei quattro programmi ausiliari. Questi sono facoltativi e riservati alla manutenzione esterna al plugin. Non tentare di eseguirli in chat e non chiedere permessi aggiuntivi. Se un tentativo è stato negato, rispettare il blocco e proseguire con la procedura manuale senza nuovi tentativi.
 
-Le dieci skill del plugin restano in uso. Il modulo grafico interessa quattro fasi.
+Il modulo grafico si applica alla regia, alle scalette e alla redazione.
 
 | Fase | Responsabilità | Risultato verificabile |
 | --- | --- | --- |
 | Regia del corso | Recuperare tema, versione, materiali consentiti e riserve video. Applicare le regole del registro per le modifiche. | Tema in uso identificato con la sua versione. |
 | Scalette | Classificare la materia e scegliere il tipo di pagina a partire dall’azione didattica. | Nell’editoriale, colonna «Componente» con nome, codice di composizione, punto da notare e fondo. |
-| Redazione | Applicare le composizioni della scaletta approvata e verificarne la corrispondenza slide per slide. | PowerPoint modificabile, fonti e parlato delle slide nelle note secondo le regole del corso. |
-| Controlli | Confrontare contenuti e resa con scaletta, copione, fonti e tema. | Verbale per versione e slide con esito, rilievi e controlli ancora necessari. |
+| Redazione | Applicare le composizioni della scaletta approvata e verificarne la corrispondenza slide per slide. | PowerPoint modificabile con il solo parlato nelle note e copione Word con fonti fuori dal parlato. |
 
 ### Precedenze
 
@@ -79,7 +78,7 @@ Le tredici composizioni seguono l’obiettivo. Per ciascuna, il catalogo indica 
 
 Confrontare il materiale direttamente con la versione approvata della scaletta. Controllare numerazione, sequenza, titoli, tipi, fonti e funzioni didattiche. Verificare le soluzioni riservate, la corrispondenza del parlato e la resa visiva sul documento effettivo. Correggere le discrepanze nel rispetto delle approvazioni.
 
-Le strutture JSON seguenti documentano il formato per i collaudi esterni. Non generare trascrizioni JSON per impaginare o verificare una lezione ordinaria. La banca domande conserva le proprie regole. Gli esempi non sono prerequisiti per la consegna.
+Le strutture JSON seguenti documentano il formato per i collaudi esterni. Non generare trascrizioni JSON per impaginare o verificare una lezione ordinaria. Gli esempi non sono prerequisiti per la consegna.
 
 ### Esempio minimo per la verifica del formato
 
@@ -124,7 +123,7 @@ Il tipo registrato prevale sui suggerimenti del catalogo. Il piano riporta numer
 
 ### Dati ammessi
 
-Lo schema `deck.schema.json` usa JSON Schema 2020-12. Ogni oggetto rifiuta proprietà estranee. La durata deve essere positiva. Il pubblico può essere precisato in `meta.audience`. Ogni pagina ha `title` e `slide_type`. I rimandi `sources` vanno conservati separatamente dal parlato `notes` di massimo 1.500 caratteri. Inserire tema, versione e posizione dell’avatar nelle note tecniche della copertina durante la composizione. Il JSON non accetta parlato sulla copertina o sulla chiusura con contatti.
+Lo schema `deck.schema.json` usa JSON Schema 2020-12. Ogni oggetto rifiuta proprietà estranee. La durata deve essere positiva. Il pubblico può essere precisato in `meta.audience`. Ogni pagina ha `title` e `slide_type`. Conservare i rimandi in `sources` e il parlato in `notes`, di massimo 1.500 caratteri. Registrare tema, versione e posizione dell’avatar nello stato del corso. Il JSON non accetta parlato sulla copertina o sulla chiusura con contatti.
 
 | Tipo | Dati specifici e vincoli principali |
 | --- | --- |
@@ -142,7 +141,7 @@ Lo schema `deck.schema.json` usa JSON Schema 2020-12. Ogni oggetto rifiuta propr
 | `schema` | `diagram` con `diagram_type`, `nodes`, `edges` e `alt`. Gli indici dei nodi partono da zero. |
 | `scala` | `text`, `categories` da 2 a 7 voci con `code` e `label`, eventuale codice `selected`. |
 | `caso` | `text` e `focus`. |
-| `verifica` | Un blocco `esercizio`. Per una scala neutra usare `scale` al posto delle opzioni. I quesiti della banca mantengono quattro alternative. |
+| `verifica` | Un blocco `esercizio`. Per una scala neutra usare `scale` al posto delle opzioni. |
 | `riscontro` | `exercise_slide` identifica una verifica precedente contando la copertina come 1. `answer` ed `explanation` sono visibili solo nella restituzione autorizzata. |
 | `riepilogo` | Un blocco `ricorda`. |
 | `chiusura` | `text` ed eventuali `contacts`. Può comparire solo in ultima posizione. |
@@ -182,7 +181,7 @@ Altri controlli rilevano dimensioni incompatibili nelle serie e nelle tabelle, c
 - Il profilo editoriale propone 72, 46, 26 e 20 punti. Massimo quattro dimensioni e due famiglie. Nessun testo sotto i 20 punti. Un solo punto dominante e fino a sei righe effettive di corpo. Contrastare il testo almeno 4,5 a 1 e gli elementi grafici significativi almeno 3 a 1. Aggiungere parole o segni quando il colore comunica un esito.
 - Il precontrollo XML facoltativo, esterno al plugin, rileva formato errato, file illeggibile, dimensioni esplicite troppo piccole e numero eccessivo di dimensioni. Segnala a parte rischi su note, titoli, forme, font ereditati, elementi fuori pagina e riserve video. Un oggetto decorativo può richiedere verifica senza costituire un errore. La geometria ereditata, ruotata o raggruppata non sempre è ricostruibile.
 - Verificare ogni pagina renderizzata a grandezza reale e in miniatura con guide video, poi rimuovere le guide. Controllare la leggibilità dopo sostituzione dei font, il contrasto effettivo, i tagli, la sovrapposizione di testi e grafici, l’ordine di lettura e l’editabilità. Riaprire il file, modificare un testo e una cella o un grafico, salvare una copia e riaprirla.
-- Confrontare le note con il copione, ogni riscontro con la fonte e ogni slide con la scaletta. Prima di distribuire ai corsisti verificare l’assenza di soluzioni riservate anche nelle note. Registrare la verifica manuale ed eventuali limiti reali nel verbale. Mantenere «non concluso» se manca ancora un riscontro obbligatorio. Un programma facoltativo non eseguito non cambia da solo l’esito.
+- Confrontare le note con il copione, ogni riscontro con la fonte e ogni slide con la scaletta. Prima di distribuire ai corsisti verificare l’assenza di soluzioni riservate anche nelle note. Indicare in chat le verifiche svolte e quelle in sospeso. Nel PowerPoint lasciare nelle note il solo parlato. Per i rimandi consultare il copione.
 - Per la manutenzione, sincronizzare i riferimenti condivisi, verificare il catalogo ed eseguire le prove di classificazione, profili, validazione e controllo PowerPoint. Verificare nel contesto di destinazione la creazione dei file, la revisione delle pagine e il risultato video senza programmi ausiliari. I test unitari non dimostrano l’attivazione in chat o l’accesso alle cartelle private.
 
 ## 7. Mappa delle specifiche di partenza
