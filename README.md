@@ -7,7 +7,7 @@ I modelli grafici dei clienti non stanno in questo repository: si consegnano a p
 
 ## Installazione
 
-In Claude Code esegui il comando seguente.
+Il comando seguente in Claude Code recupera la versione del catalogo remoto. Per provare le modifiche locali dalla radice del progetto usa `claude --plugin-dir ./plugins/preparazione-corsi` in una nuova sessione.
 
 ```text
 /plugin install preparazione-corsi --marketplace MaxGiu67/iridia-corsi
@@ -22,4 +22,14 @@ Modifica i documenti comuni in [riferimenti](plugins/preparazione-corsi/riferime
 ```sh
 python3 scripts/sincronizza.py
 python3 scripts/verifica.py
+```
+
+## Verifica della grafica delle videolezioni
+
+La versione 0.1.9 aggiunge il profilo facoltativo `editoriale-v1`. I dettagli sono nelle [specifiche del modulo grafico](plugins/preparazione-corsi/riferimenti/specifiche-grafica.md). Per le prove usare Python 3.11 e jsonschema da 4.18.
+
+```sh
+python3 -B -m unittest discover -s scripts -p 'test_*.py'
+claude plugin validate ./plugins/preparazione-corsi --strict
+claude plugin validate . --strict
 ```

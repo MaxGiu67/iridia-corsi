@@ -1,0 +1,538 @@
+{
+  "version": "1.0.0",
+  "fallback": "generale",
+  "policy": {
+    "scope": "editoriale-v1",
+    "precedence": "Rispettare anzitutto il modello e il tema registrati, incluse le riserve video. Usare il profilo per organizzare i dati, senza sostituire la palette o i caratteri approvati. I valori qui raccolti sono riferimenti per i soli ruoli lasciati liberi dal tema.",
+    "selection": "Leggere solo il profilo selezionato. Gli obiettivi e la scaletta approvata prevalgono sulle composizioni suggerite. Non cambiare la materia da una slide alla successiva.",
+    "contrast": "Risolvere i nomi dei colori di ogni componente nella sezione color del profilo scelto. Ricalcolare il contrasto sulle coppie effettive dopo ogni adattamento al tema. Se una coppia non supera la verifica, provare testo e fondo approvati ad alto contrasto. Se nessuna coppia è idonea, segnalare la verifica non conclusa.",
+    "min_text_contrast": 4.5,
+    "min_graphic_contrast": 3,
+    "dark": "Per copertina e attività o sintesi centrali usare on_dark su dark, anche per le etichette. Nelle altre pagine usare ink su bg oppure su surface. Usare line solo per separatori non essenziali.",
+    "chart": "Usare le serie di chart su fondo bg o surface. Aggiungere etichette esplicite esterne e distinguere le serie anche con tratti o simboli. Non scrivere sulle barre con colori non verificati.",
+    "graphics": "Per ogni componente usare l’etichetta esplicita nella lingua del corso. Icone soltanto se pertinenti e già disponibili fra le risorse autorizzate. I nomi e i pesi sono riferimenti facoltativi. Se mancano, conservare l’etichetta oppure usare schemi nativi. Nessuna risorsa esterna necessaria.",
+    "generated_illustrations": false,
+    "download_assets": false,
+    "max_components": 3,
+    "max_font_families": 2,
+    "assessment": "In una prova ignorare colori e segni di esito. Usare lo stesso trattamento per tutte le opzioni. Riservare le etichette di correzione al riscontro già previsto.",
+    "positions": "Nel confronto risolto posizionare lo scorretto a sinistra o sopra e il corretto a destra o sotto. Accompagnare sempre l’esito con parole."
+  },
+  "type_scale": {"cover_title": 72, "section_title": 72, "title": 46, "body": 26, "label": 20, "caption": 20, "big_number": 72},
+  "roles": {
+    "definizione": {"label": {"it": "Definizione", "en": "Definition"}, "icon": "book-open", "purpose": "Spiegare un termine al primo uso."},
+    "attenzione": {
+      "label": {"it": "Attenzione", "en": "Warning"},
+      "icon": "warning",
+      "purpose": "Solo per rischi ed errori gravi. Una al massimo per pagina."
+    },
+    "esempio": {
+      "label": {"it": "Esempio", "en": "Example"},
+      "icon": "lightbulb",
+      "purpose": "Rendere concreto il concetto distinguendo un esempio aggiunto dalla fonte."
+    },
+    "ricorda": {"label": {"it": "Ricorda", "en": "Remember"}, "icon": "push-pin", "purpose": "Riprendere solo elementi già spiegati."},
+    "esercizio": {
+      "label": {"it": "Mettiti alla prova", "en": "Try it"},
+      "icon": "pencil-simple-line",
+      "purpose": "Dare una consegna osservabile e tenere le soluzioni riservate fuori dalla pagina."
+    },
+    "corretto": {
+      "label": {"it": "Corretto", "en": "Correct"},
+      "icon": "check-circle",
+      "purpose": "Confronto risolto, solo in coppia con scorretto."
+    },
+    "scorretto": {"label": {"it": "Scorretto", "en": "Wrong"}, "icon": "x-circle", "purpose": "Confronto risolto, solo in coppia con corretto."},
+    "riferimento_normativo": {
+      "label": {"it": "Riferimento normativo", "en": "Legal reference"},
+      "icon": "scales",
+      "purpose": "Collegare la regola alla fonte verificata e al passaggio pertinente."
+    }
+  },
+  "profiles": {
+    "didattica": {
+      "scope": "Osservazione, progettazione didattica e formazione scolastica.",
+      "usage": "Titolo breve e un caso leggibile in grande. Affiancare azione osservabile e criterio, con richiami testuali vicini al punto da leggere.",
+      "limits": "Su una scala mantenere le categorie in ordine e senza distanze numeriche implicite. Per le prove lasciare tutte le opzioni equivalenti, senza evidenziare alcuna risposta.",
+      "preferred": ["CASO", "CONFRONTO", "SCALA", "PROVA", "RISCONTRO"],
+      "color": {
+        "bg": "#F7FAFA",
+        "surface": "#FFFFFF",
+        "ink": "#153342",
+        "ink_muted": "#455F6A",
+        "line": "#C7DADD",
+        "primary": "#075F70",
+        "on_primary": "#FFFFFF",
+        "accent": "#A4E2D3",
+        "on_accent": "#153342",
+        "danger": "#9C332E",
+        "warning": "#985900",
+        "mandatory": "#195683",
+        "safe": "#226541",
+        "dark": "#083E4A",
+        "on_dark": "#FFFFFF",
+        "on_mandatory": "#FFFFFF",
+        "on_danger": "#FFFFFF",
+        "on_safe": "#FFFFFF",
+        "on_warning": "#FFFFFF"
+      },
+      "font": {"heading": "Calibri", "body": "Calibri", "mono": null, "fallback": "Calibri"},
+      "shape": {"corner_radius_in": 0, "line_weight_pt": 1.5, "shadow": false},
+      "line_spacing": 1.15,
+      "icon_weight": "regular",
+      "chart": ["primary", "ink_muted", "ink", "safe"],
+      "components": {
+        "definizione": {"fill": "surface", "text": "ink", "label_color": "mandatory", "treatment": "Avvicinare termine ed esempio."},
+        "attenzione": {
+          "fill": "warning",
+          "text": "on_warning",
+          "label_color": "on_warning",
+          "treatment": "Solo il richiamo critico su fondo pieno."
+        },
+        "esempio": {"fill": "surface", "text": "ink", "label_color": "ink", "treatment": "Tenere il caso distinto dal commento."},
+        "ricorda": {"fill": "primary", "text": "on_primary", "label_color": "on_primary", "treatment": "Una tesi seguita da richiami brevi."},
+        "esercizio": {"fill": "accent", "text": "on_accent", "label_color": "on_accent", "treatment": "Consegna e spazio per una risposta."},
+        "corretto": {"fill": "surface", "text": "ink", "label_color": "safe", "treatment": "Esito con parola esplicita e motivazione."},
+        "scorretto": {
+          "fill": "surface",
+          "text": "ink",
+          "label_color": "danger",
+          "treatment": "Evidenziare il punto da correggere e spiegarne il motivo."
+        },
+        "riferimento_normativo": {
+          "fill": "bg",
+          "text": "ink_muted",
+          "label_color": "ink_muted",
+          "treatment": "Fonte, versione e passaggio nel corpo utile, sopra le riserve video."
+        }
+      }
+    },
+    "sicurezza": {
+      "scope": "Sicurezza sul lavoro, prevenzione e procedure di emergenza.",
+      "usage": "Struttura netta con tratti decisi. Separare le condizioni di rischio dalle azioni documentate. Riservare il giallo agli avvertimenti.",
+      "limits": "Usare descrizioni testuali. Nessun simbolo generico deve sostituire un segnale ufficiale. Non invertire il senso dei colori e non attribuire conformità normativa alle tavole.",
+      "preferred": ["CONFRONTO", "PASSI", "PROVA"],
+      "color": {
+        "bg": "#F5F6F7",
+        "surface": "#FFFFFF",
+        "ink": "#1F2933",
+        "ink_muted": "#52606D",
+        "line": "#CBD2D9",
+        "primary": "#1F2933",
+        "accent": "#F2C230",
+        "on_primary": "#FFFFFF",
+        "on_accent": "#1F2933",
+        "danger": "#C8102E",
+        "warning": "#F2C230",
+        "mandatory": "#005EB8",
+        "safe": "#00793A",
+        "dark": "#1F2933",
+        "on_dark": "#FFFFFF",
+        "on_mandatory": "#FFFFFF",
+        "on_danger": "#FFFFFF",
+        "on_safe": "#FFFFFF",
+        "on_warning": "#1F2933"
+      },
+      "font": {"heading": "Arial Black", "body": "Arial", "mono": null, "fallback": "Arial"},
+      "shape": {"corner_radius_in": 0, "line_weight_pt": 2.5, "shadow": false},
+      "line_spacing": 1.15,
+      "icon_weight": "fill",
+      "chart": ["primary", "ink_muted"],
+      "components": {
+        "definizione": {
+          "fill": "surface",
+          "text": "ink",
+          "label_color": "mandatory",
+          "treatment": "Termine breve sulla stessa verticale della spiegazione."
+        },
+        "attenzione": {
+          "fill": "warning",
+          "text": "on_warning",
+          "label_color": "on_warning",
+          "treatment": "Solo il richiamo critico su fondo pieno."
+        },
+        "esempio": {"fill": "surface", "text": "ink", "label_color": "ink", "treatment": "Tenere il caso distinto dal commento."},
+        "ricorda": {"fill": "primary", "text": "on_primary", "label_color": "on_primary", "treatment": "Una tesi seguita da richiami brevi."},
+        "esercizio": {"fill": "surface", "text": "ink", "label_color": "primary", "treatment": "Domanda in primo piano e alternative equivalenti."},
+        "corretto": {"fill": "surface", "text": "ink", "label_color": "safe", "treatment": "Esito con parola esplicita e motivazione."},
+        "scorretto": {
+          "fill": "surface",
+          "text": "ink",
+          "label_color": "danger",
+          "treatment": "Evidenziare il punto da correggere e spiegarne il motivo."
+        },
+        "riferimento_normativo": {
+          "fill": "bg",
+          "text": "ink_muted",
+          "label_color": "ink_muted",
+          "treatment": "Fonte, versione e passaggio nel corpo utile, sopra le riserve video."
+        }
+      }
+    },
+    "normativa": {
+      "scope": "Regole, adempimenti e protezione dei dati.",
+      "usage": "Gerarchia editoriale con un margine per i richiami. Tenere vicini soggetto, condizione, conseguenza e fonte. Distinguere citazione, spiegazione ed esempio.",
+      "limits": "Accompagnare ogni obbligo con un riferimento verificato. Mantenere visibili le eccezioni pertinenti. Usare l’ambra per una sola evidenza.",
+      "preferred": ["RELAZIONI", "CASO", "CONFRONTO"],
+      "color": {
+        "bg": "#FAF9F6",
+        "surface": "#FFFFFF",
+        "surface_tint": "#F3EBDD",
+        "ink": "#1B2A41",
+        "ink_muted": "#5B6472",
+        "line": "#D9D6CF",
+        "primary": "#1B2A41",
+        "accent": "#8A5A12",
+        "on_primary": "#FFFFFF",
+        "on_accent": "#FFFFFF",
+        "danger": "#9B2C2C",
+        "warning": "#8A5A12",
+        "mandatory": "#1B2A41",
+        "safe": "#2F6F4E",
+        "dark": "#1B2A41",
+        "on_dark": "#FFFFFF",
+        "on_mandatory": "#FFFFFF",
+        "on_danger": "#FFFFFF",
+        "on_safe": "#FFFFFF",
+        "on_warning": "#FFFFFF"
+      },
+      "font": {"heading": "Georgia", "body": "Calibri", "mono": null, "fallback": "Calibri"},
+      "shape": {"corner_radius_in": 0, "line_weight_pt": 1.0, "shadow": false},
+      "line_spacing": 1.2,
+      "icon_weight": "light",
+      "chart": ["primary", "accent", "ink_muted", "safe"],
+      "components": {
+        "definizione": {
+          "fill": "surface",
+          "text": "ink",
+          "label_color": "mandatory",
+          "treatment": "Termine in grassetto e definizione separata dal riferimento."
+        },
+        "attenzione": {
+          "fill": "warning",
+          "text": "on_warning",
+          "label_color": "on_warning",
+          "treatment": "Solo il richiamo critico su fondo pieno."
+        },
+        "esempio": {"fill": "surface", "text": "ink", "label_color": "ink", "treatment": "Tenere il caso distinto dal commento."},
+        "ricorda": {"fill": "primary", "text": "on_primary", "label_color": "on_primary", "treatment": "Una tesi seguita da richiami brevi."},
+        "esercizio": {"fill": "surface", "text": "ink", "label_color": "primary", "treatment": "Domanda in primo piano e alternative equivalenti."},
+        "corretto": {"fill": "surface", "text": "ink", "label_color": "safe", "treatment": "Esito con parola esplicita e motivazione."},
+        "scorretto": {
+          "fill": "surface",
+          "text": "ink",
+          "label_color": "danger",
+          "treatment": "Evidenziare il punto da correggere e spiegarne il motivo."
+        },
+        "riferimento_normativo": {"fill": "surface_tint", "text": "ink", "label_color": "accent", "treatment": "Fonte e articolo accanto alla condizione."}
+      }
+    },
+    "tecnico": {
+      "scope": "Software, dati e competenze digitali.",
+      "usage": "Allineare il comando e il risultato visibile. Per il codice usare il monospazio solo se rientra nelle due famiglie ammesse. Copertina e attività possono usare il fondo scuro.",
+      "limits": "Usare la variante chiara nel corpo. Mostrare comandi e nomi dei menu come testo modificabile. Rispettare le versioni documentate degli strumenti.",
+      "preferred": ["PASSI", "DATI", "RELAZIONI"],
+      "color": {
+        "bg": "#F8FAFC",
+        "surface": "#FFFFFF",
+        "ink": "#111827",
+        "ink_muted": "#4B5563",
+        "line": "#E5E7EB",
+        "primary": "#0E7490",
+        "on_primary": "#FFFFFF",
+        "accent": "#047857",
+        "on_accent": "#FFFFFF",
+        "danger": "#AD3037",
+        "warning": "#895000",
+        "mandatory": "#2059A5",
+        "safe": "#047857",
+        "highlight_dark": "#22D3EE",
+        "dark": "#111827",
+        "on_dark": "#FFFFFF",
+        "on_mandatory": "#FFFFFF",
+        "on_danger": "#FFFFFF",
+        "on_safe": "#FFFFFF",
+        "on_warning": "#FFFFFF"
+      },
+      "font": {"heading": "Calibri", "body": "Calibri", "mono": "Consolas", "fallback": "Calibri"},
+      "shape": {"corner_radius_in": 0, "line_weight_pt": 1.5, "shadow": false},
+      "line_spacing": 1.15,
+      "icon_weight": "regular",
+      "chart": ["primary", "ink_muted", "ink", "safe"],
+      "components": {
+        "definizione": {
+          "fill": "surface",
+          "text": "ink",
+          "label_color": "mandatory",
+          "treatment": "Comando in carattere a spaziatura fissa se il tema lo consente."
+        },
+        "attenzione": {
+          "fill": "warning",
+          "text": "on_warning",
+          "label_color": "on_warning",
+          "treatment": "Solo il richiamo critico su fondo pieno."
+        },
+        "esempio": {"fill": "surface", "text": "ink", "label_color": "ink", "treatment": "Tenere il caso distinto dal commento."},
+        "ricorda": {"fill": "primary", "text": "on_primary", "label_color": "on_primary", "treatment": "Una tesi seguita da richiami brevi."},
+        "esercizio": {"fill": "surface", "text": "ink", "label_color": "primary", "treatment": "Domanda in primo piano e alternative equivalenti."},
+        "corretto": {"fill": "surface", "text": "ink", "label_color": "safe", "treatment": "Esito con parola esplicita e motivazione."},
+        "scorretto": {
+          "fill": "surface",
+          "text": "ink",
+          "label_color": "danger",
+          "treatment": "Evidenziare il punto da correggere e spiegarne il motivo."
+        },
+        "riferimento_normativo": {
+          "fill": "bg",
+          "text": "ink_muted",
+          "label_color": "ink_muted",
+          "treatment": "Fonte, versione e passaggio nel corpo utile, sopra le riserve video."
+        }
+      }
+    },
+    "soft-skills": {
+      "scope": "Ascolto, relazioni, comunicazione e lavoro di gruppo.",
+      "usage": "Alternare casi brevi e confronto di due formulazioni. Evidenziare le parole che cambiano il tono e lasciare spazio per la riflessione.",
+      "limits": "Distinguere due opzioni senza etichettarle come giusta e sbagliata se la fonte non giustifica il giudizio.",
+      "preferred": ["CASO", "CONFRONTO", "PROVA"],
+      "color": {
+        "bg": "#FBF7F2",
+        "surface": "#FFFFFF",
+        "surface_sand": "#F3E9DC",
+        "ink": "#3B2F2A",
+        "ink_muted": "#6B5B53",
+        "line": "#E6DCD0",
+        "primary": "#A9502F",
+        "accent": "#A9C2B0",
+        "on_primary": "#FFFFFF",
+        "on_accent": "#3B2F2A",
+        "danger": "#A63D2F",
+        "warning": "#E3B76A",
+        "mandatory": "#3F6E8C",
+        "safe": "#4F7A5E",
+        "dark": "#573021",
+        "on_dark": "#FFFFFF",
+        "on_mandatory": "#FFFFFF",
+        "on_danger": "#FFFFFF",
+        "on_safe": "#FFFFFF",
+        "on_warning": "#3B2F2A"
+      },
+      "font": {"heading": "Georgia", "body": "Calibri", "mono": null, "fallback": "Calibri"},
+      "shape": {"corner_radius_in": 0, "line_weight_pt": 1.5, "shadow": false},
+      "line_spacing": 1.25,
+      "icon_weight": "duotone",
+      "chart": ["primary", "ink_muted", "ink", "safe"],
+      "components": {
+        "definizione": {"fill": "surface", "text": "ink", "label_color": "mandatory", "treatment": "Due righe e ampio spazio prima della domanda."},
+        "attenzione": {
+          "fill": "warning",
+          "text": "on_warning",
+          "label_color": "on_warning",
+          "treatment": "Solo il richiamo critico su fondo pieno."
+        },
+        "esempio": {"fill": "surface_sand", "text": "ink", "label_color": "ink", "treatment": "Battuta con autore generico."},
+        "ricorda": {"fill": "primary", "text": "on_primary", "label_color": "on_primary", "treatment": "Una tesi seguita da richiami brevi."},
+        "esercizio": {"fill": "accent", "text": "on_accent", "label_color": "on_accent", "treatment": "Consegna e spazio per una risposta."},
+        "corretto": {"fill": "surface", "text": "ink", "label_color": "safe", "treatment": "Esito con parola esplicita e motivazione."},
+        "scorretto": {
+          "fill": "surface",
+          "text": "ink",
+          "label_color": "danger",
+          "treatment": "Evidenziare il punto da correggere e spiegarne il motivo."
+        },
+        "riferimento_normativo": {
+          "fill": "bg",
+          "text": "ink_muted",
+          "label_color": "ink_muted",
+          "treatment": "Fonte, versione e passaggio nel corpo utile, sopra le riserve video."
+        }
+      }
+    },
+    "sanita": {
+      "scope": "Igiene, salute e assistenza.",
+      "usage": "Spazio bianco, passaggi numerati, una condizione di verifica accanto a ogni azione. Distinguere il testo della procedura dal suo commento.",
+      "limits": "Rosso solo per l’allarme o l’errore esplicito. Mantenere fonte e versione dei protocolli. Non esporre dati personali o usare esempi identificabili.",
+      "preferred": ["PASSI", "CASO", "RISCONTRO"],
+      "color": {
+        "bg": "#FFFFFF",
+        "surface": "#EAF4F4",
+        "ink": "#1E2A32",
+        "ink_muted": "#4F5D66",
+        "line": "#D3E3E3",
+        "primary": "#0F7B7D",
+        "accent": "#2F6690",
+        "on_primary": "#FFFFFF",
+        "on_accent": "#FFFFFF",
+        "danger": "#C0392B",
+        "warning": "#F5B041",
+        "mandatory": "#2F6690",
+        "safe": "#197341",
+        "dark": "#13434A",
+        "on_dark": "#FFFFFF",
+        "on_mandatory": "#FFFFFF",
+        "on_danger": "#FFFFFF",
+        "on_safe": "#FFFFFF",
+        "on_warning": "#1E2A32"
+      },
+      "font": {"heading": "Calibri", "body": "Calibri", "mono": null, "fallback": "Calibri"},
+      "shape": {"corner_radius_in": 0, "line_weight_pt": 1.5, "shadow": false},
+      "line_spacing": 1.2,
+      "icon_weight": "regular",
+      "chart": ["primary", "ink_muted", "ink"],
+      "components": {
+        "definizione": {
+          "fill": "surface",
+          "text": "ink",
+          "label_color": "mandatory",
+          "treatment": "Rendere leggibile il termine accanto alla condizione."
+        },
+        "attenzione": {
+          "fill": "warning",
+          "text": "on_warning",
+          "label_color": "on_warning",
+          "treatment": "Solo il richiamo critico su fondo pieno."
+        },
+        "esempio": {"fill": "surface", "text": "ink", "label_color": "ink", "treatment": "Tenere il caso distinto dal commento."},
+        "ricorda": {"fill": "primary", "text": "on_primary", "label_color": "on_primary", "treatment": "Una tesi seguita da richiami brevi."},
+        "esercizio": {"fill": "surface", "text": "ink", "label_color": "primary", "treatment": "Domanda in primo piano e alternative equivalenti."},
+        "corretto": {"fill": "surface", "text": "ink", "label_color": "safe", "treatment": "Esito con parola esplicita e motivazione."},
+        "scorretto": {
+          "fill": "surface",
+          "text": "ink",
+          "label_color": "danger",
+          "treatment": "Evidenziare il punto da correggere e spiegarne il motivo."
+        },
+        "riferimento_normativo": {
+          "fill": "bg",
+          "text": "ink_muted",
+          "label_color": "ink_muted",
+          "treatment": "Fonte, versione e passaggio nel corpo utile, sopra le riserve video."
+        }
+      }
+    },
+    "produzione": {
+      "scope": "Processi, qualità e istruzioni operative.",
+      "usage": "Struttura rettilinea e numerazione costante. Leggere il flusso da sinistra a destra oppure dall’alto in basso. Affiancare alla fase il risultato atteso.",
+      "limits": "Una sola enfasi arancio. Frecce solo per una direzione attestata. Distinguere misure, limiti ed esempi di non conformità.",
+      "preferred": ["PASSI", "DATI", "RELAZIONI"],
+      "color": {
+        "bg": "#F4F5F6",
+        "surface": "#FFFFFF",
+        "ink": "#1C252C",
+        "ink_muted": "#56626C",
+        "line": "#C9CFD4",
+        "primary": "#2E4A62",
+        "accent": "#E07A1F",
+        "on_primary": "#FFFFFF",
+        "on_accent": "#1C252C",
+        "danger": "#B03A2E",
+        "warning": "#E07A1F",
+        "mandatory": "#2E4A62",
+        "safe": "#2E7D4F",
+        "dark": "#2E4A62",
+        "on_dark": "#FFFFFF",
+        "on_mandatory": "#FFFFFF",
+        "on_danger": "#FFFFFF",
+        "on_safe": "#FFFFFF",
+        "on_warning": "#1C252C"
+      },
+      "font": {"heading": "Arial Black", "body": "Calibri", "mono": null, "fallback": "Arial"},
+      "shape": {"corner_radius_in": 0, "line_weight_pt": 2.0, "shadow": false},
+      "line_spacing": 1.15,
+      "icon_weight": "bold",
+      "chart": ["primary", "ink_muted", "ink", "safe"],
+      "components": {
+        "definizione": {
+          "fill": "surface",
+          "text": "ink",
+          "label_color": "mandatory",
+          "treatment": "Allineare alla fase cui il termine si riferisce."
+        },
+        "attenzione": {
+          "fill": "warning",
+          "text": "on_warning",
+          "label_color": "on_warning",
+          "treatment": "Solo il richiamo critico su fondo pieno."
+        },
+        "esempio": {"fill": "surface", "text": "ink", "label_color": "ink", "treatment": "Tenere il caso distinto dal commento."},
+        "ricorda": {"fill": "primary", "text": "on_primary", "label_color": "on_primary", "treatment": "Una tesi seguita da richiami brevi."},
+        "esercizio": {"fill": "surface", "text": "ink", "label_color": "primary", "treatment": "Domanda in primo piano e alternative equivalenti."},
+        "corretto": {"fill": "surface", "text": "ink", "label_color": "safe", "treatment": "Esito con parola esplicita e motivazione."},
+        "scorretto": {
+          "fill": "surface",
+          "text": "ink",
+          "label_color": "danger",
+          "treatment": "Evidenziare il punto da correggere e spiegarne il motivo."
+        },
+        "riferimento_normativo": {
+          "fill": "bg",
+          "text": "ink_muted",
+          "label_color": "ink_muted",
+          "treatment": "Fonte, versione e passaggio nel corpo utile, sopra le riserve video."
+        }
+      }
+    },
+    "generale": {
+      "scope": "Altri corsi o segnali insufficienti per riconoscere una materia.",
+      "usage": "Titolo esplicito, spiegazione vicina e un esempio pertinente. Un solo richiamo caldo. Separare i gruppi con spazio.",
+      "limits": "Usare una sequenza solo in presenza di un ordine reale. Conservare il tema per tutta la lezione.",
+      "preferred": ["CONCETTO", "CASO", "SINTESI"],
+      "color": {
+        "bg": "#FFFFFF",
+        "surface": "#F3F5F8",
+        "ink": "#222831",
+        "ink_muted": "#5A6270",
+        "line": "#D8DDE3",
+        "primary": "#2F5DA8",
+        "accent": "#F2A541",
+        "on_primary": "#FFFFFF",
+        "on_accent": "#222831",
+        "danger": "#B42318",
+        "warning": "#F2A541",
+        "mandatory": "#2F5DA8",
+        "safe": "#2E7D4F",
+        "dark": "#2F5DA8",
+        "on_dark": "#FFFFFF",
+        "on_mandatory": "#FFFFFF",
+        "on_danger": "#FFFFFF",
+        "on_safe": "#FFFFFF",
+        "on_warning": "#222831"
+      },
+      "font": {"heading": "Calibri", "body": "Calibri", "mono": null, "fallback": "Calibri"},
+      "shape": {"corner_radius_in": 0, "line_weight_pt": 1.5, "shadow": false},
+      "line_spacing": 1.15,
+      "icon_weight": "regular",
+      "chart": ["primary", "ink_muted", "ink", "safe"],
+      "components": {
+        "definizione": {
+          "fill": "surface",
+          "text": "ink",
+          "label_color": "mandatory",
+          "treatment": "Allineare il termine al corpo della spiegazione."
+        },
+        "attenzione": {
+          "fill": "warning",
+          "text": "on_warning",
+          "label_color": "on_warning",
+          "treatment": "Solo il richiamo critico su fondo pieno."
+        },
+        "esempio": {"fill": "surface", "text": "ink", "label_color": "ink", "treatment": "Tenere il caso distinto dal commento."},
+        "ricorda": {"fill": "primary", "text": "on_primary", "label_color": "on_primary", "treatment": "Una tesi seguita da richiami brevi."},
+        "esercizio": {"fill": "surface", "text": "ink", "label_color": "primary", "treatment": "Domanda in primo piano e alternative equivalenti."},
+        "corretto": {"fill": "surface", "text": "ink", "label_color": "safe", "treatment": "Esito con parola esplicita e motivazione."},
+        "scorretto": {
+          "fill": "surface",
+          "text": "ink",
+          "label_color": "danger",
+          "treatment": "Evidenziare il punto da correggere e spiegarne il motivo."
+        },
+        "riferimento_normativo": {
+          "fill": "bg",
+          "text": "ink_muted",
+          "label_color": "ink_muted",
+          "treatment": "Fonte, versione e passaggio nel corpo utile, sopra le riserve video."
+        }
+      }
+    }
+  }
+}

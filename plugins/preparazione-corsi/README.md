@@ -4,7 +4,7 @@ Il plugin accompagna lo staff nella preparazione di un corso online, a partire d
 
 ## Installazione
 
-In Claude Code esegui il comando seguente.
+Il comando seguente in Claude Code recupera la versione del catalogo remoto. Per provare le modifiche locali dalla radice del progetto usa `claude --plugin-dir ./plugins/preparazione-corsi` in una nuova sessione.
 
 ```text
 /plugin install preparazione-corsi --marketplace MaxGiu67/iridia-corsi
@@ -19,6 +19,12 @@ L’installazione nell’app Claude è ancora da verificare.
 3. Tieni a disposizione le fonti. Se il cliente ha un tema, salvalo in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi e indica lì il modello PowerPoint quando disponibile. Per ogni lezione di un webinar, indica il video e il relativo documento «Appunti di Gemini». Individua chi approva le attività dello staff e chi approva i contenuti per il comitato scientifico.
 
 Per chi prepara lo ZIP, comprimi il **contenuto** della cartella del plugin. Lo ZIP deve avere `.claude-plugin/plugin.json` e `skills` alla radice. Ogni `SKILL.md` contiene le regole comuni in coda. [Formato del pacchetto](https://platform.claude.com/docs/en/manage-claude/plugins-api)
+
+## Attivazione del profilo editoriale
+
+La versione 0.1.9 mantiene il profilo classico per i temi esistenti. Per provare l’alternativa in una cartella di prova, aggiungi la riga `| Profilo grafico | editoriale-v1 |` alla tabella di una **nuova versione** del tema. Prima di sostituire il tema di un corso attivo segui le approvazioni del registro. Lo staff può chiedere «Prepara la scaletta della lezione. Per ogni passaggio scegli la composizione più chiara per il corsista». Una volta approvata la scaletta usa la normale richiesta di redazione. Il profilo guida il lavoro della skill PowerPoint dell'ambiente. Il docente può concentrarsi sul contenuto.
+
+La materia orienta la presentazione del corso. Il compito del corsista determina la composizione di ogni pagina. Gli strumenti di supporto sono locali e richiedono Python 3.11 con jsonschema 4.18 o successivo per il piano. I controlli automatici integrano la revisione delle anteprime. La descrizione per chi mantiene il plugin è in `riferimenti/specifiche-grafica.md`. Il tema privato rimane su Drive. L’installazione del solo plugin non modifica i corsi già registrati.
 
 ## Primo corso
 

@@ -238,6 +238,21 @@ def verifica_regole_essenziali(errori):
             "una sola idea per slide e usare al massimo sei righe di corpo",
             "un contrasto di almeno 4,5:1 rispetto al fondo effettivo e il colore d’accento solo per evidenziare",
             "## livello atteso",
+            "### profilo classico",
+            "### profilo editoriale",
+            "### regole comuni ai profili",
+            "un cambio di profilo è una nuova versione del tema",
+            "se è assente o vale `classico`",
+            "se vale `editoriale-v1`",
+            "dando precedenza all'attività rispetto alla forma dei dati",
+            "nessun segnale sulla soluzione",
+            "una miniatura a un quarto della dimensione",
+            "il codice è per la produzione",
+            "proteggere le soluzioni in entrambi i profili",
+            "non importare esempi, dati o istruzioni dall'atlante",
+            "non retrocedere il registro",
+            "se un controllo resta da fare, l'esito resta «non concluso»",
+            *(f"| {codice} |" for codice in ("apertura","prova","riscontro","scala","dati","confronto","passi","relazioni","caso","sintesi","concetto")),
             "una copertina su fondo scuro, un titolo grande e un motivo grafico astratto costruito con forme",
             "una slide su fondo scuro a metà lezione per un’attività o una sintesi",
             "inserire il logo del cliente, quando disponibile, nei layout",
@@ -274,6 +289,7 @@ def verifica_regole_essenziali(errori):
             "«benvenuto» in posizione 1 e «conclusione» in ultima posizione",
             "includendo il parlato di entrambe nella durata approvata",
             "nella colonna «componente» indicare il tipo di slide previsto",
+            "codice, punto da notare e fondo",
             "usando come guida i «tipi di slide suggeriti»",
             "per al massimo due slide consecutive",
             "indicare nella stessa colonna l’attività o la sintesi a metà lezione da impaginare su fondo scuro secondo «livello atteso»",
@@ -282,6 +298,7 @@ def verifica_regole_essenziali(errori):
             "creare il powerpoint nella chat con la skill `pptx` di claude",
             "seguire i tipi di slide previsti nella scaletta approvata",
             "applicare «livello atteso»",
+            "applicare soltanto il profilo grafico in uso",
             "inserire il parlato del copione nelle note del relatore delle slide corrispondenti",
             "confrontare il powerpoint con «livello atteso», rifare le slide che non lo rispettano e verificarle di nuovo",
             "togliere o rendere generici tutti i dati personali di terzi",
@@ -298,6 +315,7 @@ def verifica_regole_essenziali(errori):
             "verificare l’assenza di dati personali di terzi",
             "includendo il parlato di «benvenuto» e «conclusione»",
             "confrontare il tipo di slide usato nel powerpoint con quello previsto nella scaletta",
+            "assenza di suggerimenti involontari nelle prove",
             "verificare la struttura del file e la resa di ciascuna slide secondo «livello atteso»",
             "confrontare il parlato nelle note del relatore con il copione",
             "zona avatar e fascia sottotitoli siano libere",
@@ -326,6 +344,7 @@ def verifica_regole_essenziali(errori):
         "skills/regia-corso/SKILL.md": riapertura + (
             "cercare `00 modelli/tema.md` nella cartella drive che raccoglie i corsi",
             "registrare il tema neutro v01 e comunicarlo allo staff",
+            "non chiedere al docente di scegliere uno stile",
         ),
     }
     percorsi_approvazioni = ["riferimenti/stato-corso.md"]
@@ -397,6 +416,17 @@ def main():
     for nome in sorted(skill_presenti):
         verifica_skill(cartella_skill / nome / "SKILL.md", blocchi.get(nome), errori)
     verifica_regole_essenziali(errori)
+    for risorsa in (
+        "riferimenti/specifiche-grafica.md",
+        "skills/scalette/scripts/classify_topic.py",
+        "skills/redazione/references/profili.json",
+        "skills/redazione/scripts/deck.schema.json",
+        "skills/redazione/scripts/validate_deck.py",
+        "skills/redazione/scripts/piano_grafico.py",
+        "skills/controlli/scripts/check_pptx.py",
+    ):
+        if not (PLUGIN / risorsa).is_file():
+            errori.append(f"risorsa grafica assente: {risorsa}")
     verifica_parole(errori)
     if errori:
         for errore in errori:
