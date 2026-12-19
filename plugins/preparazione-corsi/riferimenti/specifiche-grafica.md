@@ -1,4 +1,4 @@
-# Specifiche del modulo grafico per videolezioni · 0.3.0
+# Specifiche del modulo grafico per videolezioni · 0.4.0
 
 ## 1. Obiettivo e perimetro
 
@@ -15,7 +15,7 @@ Il modulo grafico si applica alla regia, alle scalette e alla redazione.
 ### Precedenze
 
 1. Approvazioni, fonti e riservatezza restano vincolanti. Mai aggiungere un esercizio, rivelare una risposta, cambiare un titolo o dividere una pagina approvata di propria iniziativa.
-2. Il modello registrato e le aree video prevalgono sulle proposte visive. Un’incompatibilità non risolta richiede una decisione dello staff. Non sostituire tacitamente il tema.
+2. Il modello registrato e le aree video prevalgono sulle proposte visive. Per i caratteri del PowerPoint applicare [Caratteri per Presenta](slide-e-infografiche.md#caratteri-per-presenta). Un’incompatibilità non risolta richiede una decisione dello staff. Non sostituire tacitamente il tema.
 3. Il campo «Profilo grafico» del tema distingue `classico` ed `editoriale-v1`. I temi precedenti senza campo mantengono il comportamento classico. Per adottare il profilo editoriale si registra una nuova versione del tema secondo la procedura di approvazione. La modalità classica conserva le proprie regole. Gli archetipi sotto descritti guidano la modalità editoriale.
 4. L’archetipo della materia è stabile per il corso. La composizione dipende dal compito sulla singola pagina. Una richiesta di scegliere la categoria prevale sulla semplice esposizione della scala.
 5. Il tema, il logo e l’eventuale atlante visivo rimangono nella cartella privata dei modelli. L’atlante fornisce esempi di gerarchia e disposizione. Non trasferire i suoi testi o dati nel corso. Se manca un atlante facoltativo, segnalarlo e applicare le regole disponibili. Un modello richiesto ma inaccessibile va invece recuperato.
@@ -56,7 +56,7 @@ Il campo `type` identifica il ruolo nel formato tecnico facoltativo. Le etichett
 | `corretto` | `text` 140 | Seconda parte del confronto, a destra o sotto. |
 | `riferimento_normativo` | `source` 60, eventuale `text` 160 | Citare il passo verificato che sostiene un obbligo. |
 
-Le tredici composizioni seguono l’obiettivo. Per ciascuna, il catalogo indica nome, struttura misurata, gerarchia, limite di parole e numero di slide nel campionario. Le skill incorporano il catalogo per usarlo direttamente in chat. I diciotto valori di `slide_type` del formato facoltativo specificano i dati da rappresentare. I tre layout PowerPoint comuni forniscono la base per copertina, contenuto chiaro e contenuto scuro. Non inserire i codici di lavorazione nella pagina visibile. [Slide e infografiche](slide-e-infografiche.md)
+Le tredici composizioni seguono l’obiettivo. Per ciascuna, il catalogo indica nome, struttura misurata, gerarchia, limite di parole e numero di slide nel campionario. Le skill incorporano il catalogo per usarlo direttamente in chat. Nel ricalco usare le composizioni come esempi di impaginazione e conservare testo e struttura secondo le [regole del ricalco](ricalco-del-webinar.md). I tre layout PowerPoint comuni forniscono la base per copertina, contenuto chiaro e contenuto scuro. Non inserire i codici di lavorazione nella pagina visibile. [Slide e infografiche](slide-e-infografiche.md)
 
 | Composizione | Criterio di scelta |
 | --- | --- |
@@ -123,7 +123,7 @@ Il tipo registrato prevale sui suggerimenti del catalogo. Il piano riporta numer
 
 ### Dati ammessi
 
-Lo schema `deck.schema.json` usa JSON Schema 2020-12. Ogni oggetto rifiuta proprietà estranee. La durata deve essere positiva. Il pubblico può essere precisato in `meta.audience`. Ogni pagina ha `title` e `slide_type`. Conservare i rimandi in `sources` e il parlato in `notes`, di massimo 1.500 caratteri. Registrare tema, versione e posizione dell’avatar nello stato del corso. Il JSON non accetta parlato sulla copertina o sulla chiusura con contatti.
+Lo schema `deck.schema.json` usa JSON Schema 2020-12. Ogni oggetto rifiuta proprietà estranee. La durata deve essere positiva. Il pubblico può essere precisato in `meta.audience`. Ogni pagina ha `title` e `slide_type`. Conservare i rimandi in `sources` e il parlato in `notes`, di massimo 1.500 caratteri. Registrare tema, versione e posizione dell’avatar nello stato del corso. Il JSON non accetta parlato sulla copertina o sulla chiusura con contatti. Nel ricalco usare il percorso diretto in PowerPoint quando il formato facoltativo non può rappresentare tutti i contenuti originali.
 
 | Tipo | Dati specifici e vincoli principali |
 | --- | --- |
@@ -156,7 +156,7 @@ I codici descrivono il validatore esterno. Un blocco del formato tecnico riguard
 | V02 | Blocco delle chiavi estranee, incluse coordinate, font e colori, anche nei blocchi annidati. |
 | V03 | Blocco per limiti di testo, stringhe prive di contenuto o tipi errati. Il numero di caratteri non garantisce la resa a video. |
 | V04 | Massimo tre componenti. Il contratto restringe i blocchi di concetto a due, con eventuale riferimento separato. |
-| V05 | Elenchi e procedure ammettono al massimo quattro voci. Una sequenza più lunga va riesaminata in scaletta. |
+| V05 | Il formato facoltativo ammette al massimo quattro voci per elenchi e procedure. Senza ricalco, riesaminare in scaletta una sequenza più lunga. Nel ricalco mantenere ogni voce direttamente nel PowerPoint. |
 | V06 | Un concetto richiede contenuto ma può essere solo tipografico. Nessun obbligo di aggiungere immagini decorative. |
 | V07 | Testo alternativo obbligatorio per i supporti visivi previsti. La pertinenza va letta in revisione. |
 | V08 | Coppia corretta e scorretta obbligatoria nel confronto risolto. Il confronto neutro usa un tipo separato. |
@@ -178,10 +178,10 @@ Altri controlli rilevano dimensioni incompatibili nelle serie e nelle tabelle, c
 ## 6. Resa, verifica e rilascio
 
 - Usare il formato 16:9 di 13,333 × 7,5 pollici. A 1920 × 1080 lasciare liberi gli ultimi 120 px per i sottotitoli. L’avatar rettangolare occupa i 480 px a destra in alto fino all’altezza registrata, normalmente 360 px. Il cerchio ha diametro 250 px, distanza laterale 30 px e distanza dal fondo 50 px. Applicare entrambe le riserve quando si sovrappongono.
-- Il profilo editoriale propone 72, 46, 26 e 20 punti. Massimo quattro dimensioni e due famiglie. Nessun testo sotto i 20 punti. Un solo punto dominante e fino a sei righe effettive di corpo. Contrastare il testo almeno 4,5 a 1 e gli elementi grafici significativi almeno 3 a 1. Aggiungere parole o segni quando il colore comunica un esito.
-- Il precontrollo XML facoltativo, esterno al plugin, rileva formato errato, file illeggibile, dimensioni esplicite troppo piccole e numero eccessivo di dimensioni. Segnala a parte rischi su note, titoli, forme, font ereditati, elementi fuori pagina e riserve video. Un oggetto decorativo può richiedere verifica senza costituire un errore. La geometria ereditata, ruotata o raggruppata non sempre è ricostruibile.
-- Verificare ogni pagina renderizzata a grandezza reale e in miniatura con guide video, poi rimuovere le guide. Controllare la leggibilità dopo sostituzione dei font, il contrasto effettivo, i tagli, la sovrapposizione di testi e grafici, l’ordine di lettura e l’editabilità. Riaprire il file, modificare un testo e una cella o un grafico, salvare una copia e riaprirla.
-- Confrontare le note con il copione, ogni riscontro con la fonte e ogni slide con la scaletta. Prima di distribuire ai corsisti verificare l’assenza di soluzioni riservate anche nelle note. Indicare in chat le verifiche svolte e quelle in sospeso. Nel PowerPoint lasciare nelle note il solo parlato. Per i rimandi consultare il copione.
+- Il profilo editoriale propone 72, 46, 26 e 20 punti. Massimo quattro dimensioni e due famiglie. Tenere tutti i testi ad almeno 20 pt. Senza ricalco, prevedere un solo punto dominante e fino a sei righe effettive di corpo. Contrastare il testo almeno 4,5 a 1 e gli elementi grafici significativi almeno 3 a 1. Aggiungere parole o segni quando il colore comunica un esito.
+- Il precontrollo XML facoltativo, esterno al plugin, rileva formato errato, file illeggibile, dimensioni esplicite troppo piccole e numero eccessivo di dimensioni. Elenca le famiglie dichiarate nel file, comprese quelle del tema e degli stili, e segnala come errori quelle fuori elenco. Segnala a parte rischi su note, titoli, forme, elementi fuori pagina e riserve video. Un oggetto decorativo può richiedere verifica senza costituire un errore. La geometria ereditata, ruotata o raggruppata non sempre è ricostruibile.
+- Correggere i caratteri fuori elenco nel PowerPoint prima dell’approvazione. Dopo la correzione, ricontrollare il file salvato e verificare ogni pagina renderizzata a grandezza reale e in miniatura con guide video, poi rimuovere le guide. Controllare leggibilità, contrasto, tagli, sovrapposizioni, ordine di lettura ed editabilità. Verificare che in ellissi, cerchi e altre forme non rettangolari resti un margine visibile intorno al testo, con frecce e punte fuori dal testo. Se il testo non entra, usare un rettangolo arrotondato più capiente. Riaprire il file, modificare un testo e una cella o un grafico, salvare una copia e riaprirla.
+- Confrontare le note con il copione, ogni riscontro con la fonte e ogni slide con la scaletta. Nel ricalco confrontare anche i contenuti con ogni slide originale secondo «Controlli prima dell’approvazione». Prima di distribuire ai corsisti verificare l’assenza di soluzioni riservate anche nelle note. Indicare in chat le verifiche svolte e quelle in sospeso. Nel PowerPoint lasciare nelle note il solo parlato. Per i rimandi consultare il copione.
 - Per la manutenzione, sincronizzare i riferimenti condivisi, verificare il catalogo ed eseguire le prove di classificazione, profili, validazione e controllo PowerPoint. Verificare nel contesto di destinazione la creazione dei file, la revisione delle pagine e il risultato video senza programmi ausiliari. I test unitari non dimostrano l’attivazione in chat o l’accesso alle cartelle private.
 
 ## 7. Mappa delle specifiche di partenza
@@ -193,7 +193,7 @@ L’indice generale, le nove sezioni tecniche e le sette schede di materia confl
 | 01 · Architettura | Quattro fasi del plugin esistente. Nessun secondo plugin, servizio esterno o generatore parallelo. |
 | 02 · Didattica | Un obiettivo per pagina, etichette vicine, segnalazione essenziale e riserve video. La leggibilità della videolezione prevale sulle dimensioni più piccole proposte per l’aula. |
 | 03 · Catalogo | Sette archetipi di partenza, più didattica. Regole esplicite e gestione dei titoli brevi. |
-| 04 · Valori grafici | Un catalogo comune per colori, caratteri, ruoli e composizioni preferite. Il tema approvato prevale. Nessuna personalizzazione grafica nel JSON dei contenuti. |
+| 04 · Valori grafici | Un catalogo comune per colori, caratteri, ruoli e composizioni preferite. Il tema approvato prevale entro i vincoli di Presenta. Nessuna personalizzazione grafica nel JSON dei contenuti. |
 | 05 · Componenti | Otto ruoli e relative etichette in due lingue. Le cadenze didattiche rimangono subordinate alla scaletta. |
 | 06 · Icone e immagini | Solo risorse autorizzate disponibili e schemi nativi. Nessuna chiamata a generatori, download obbligatorio o fotografia caricata dal JSON. |
 | 07 · Istruzioni operative | Classificazione, progettazione e controllo integrati nelle fasi ordinarie. Nessun comando grafico aggiuntivo richiesto al docente. |

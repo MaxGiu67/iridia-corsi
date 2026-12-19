@@ -33,7 +33,6 @@ All’apertura o alla ripresa, controllare se le righe sono state aggiornate da 
 - **Partenza** · `testi` oppure `webinar`
 - **Revisione del registro** · Numero progressivo, data e ora con fuso orario
 - **Chi approva** · Persone incaricate dallo staff
-- **Nome del relatore** · Nome autorizzato, persona dello staff che lo ha autorizzato e data. In assenza di un’autorizzazione esplicita registrata, usare «relatore».
 - **Tema slide in uso** · Nome, file o link Drive, versione e posizione dell’avatar. Tenere qui anche il modello PowerPoint concordato e, per il profilo editoriale, la materia.
 
 #### Fonti
@@ -42,7 +41,7 @@ All’apertura o alla ripresa, controllare se le righe sono state aggiornate da 
 | --- | --- | --- | --- | --- |
 | F01 | [titolo, v01] | [file o link] | [intervalli esatti] | [integrale o parziale, lacune] |
 
-Assegnare un codice stabile a ogni fonte. Per una versione corretta conservare il codice e aggiungere la nuova versione alla tabella. Per un webinar annotare anche il codice della registrazione `L<n>`, il suo collegamento e la versione.
+Assegnare un codice stabile a ogni fonte. Per una versione corretta conservare il codice e aggiungere la nuova versione alla tabella. Per un webinar annotare anche il codice della registrazione `L<n>`, il suo collegamento e la versione. Per ogni lezione da webinar, registrare il modo scelto (`ricalco` o `da trascrizione`) e, per il ricalco, la versione delle slide originali e il collegamento al loro elenco. Se le slide mancano, annotare la richiesta in attesa oppure la conferma dello staff che non le ha. In caso di divisione, registrare per ogni blocco le slide originali che comprende.
 
 #### Avanzamento
 
@@ -85,7 +84,7 @@ Lavorare solo nello spazio di lavoro della sessione di Claude. Tenere lì le cop
 
 | Posizione | Contenuto |
 | --- | --- |
-| `01 Fonti` | Documenti di riferimento e testi puliti versionati. Mantenere video, trascrizioni e appunti originali nelle posizioni di partenza con gli accessi già stabiliti. |
+| `01 Fonti` | Documenti di riferimento, testi puliti ed elenchi versionati delle slide del relatore. Mantenere slide, video, trascrizioni e appunti originali nelle posizioni di partenza con gli accessi già stabiliti. |
 | `02 Lavoro` | Documento unico di programma e syllabus, scalette, copioni e PowerPoint in preparazione o in attesa di approvazione. Raggruppare per modulo e lezione se utile. |
 | `04 Archivio` | Cartelle versionate delle lezioni approvate. Conservare le versioni precedenti con il relativo stato nel registro. |
 | `stato-corso` | Registro alla radice con fonti, fasi, approvazioni e collegamenti. Tenere qui anche le revisioni datate se occorre creare un nuovo file. |
@@ -119,7 +118,7 @@ Condividere con lo staff il link alla cartella e registrarlo in `stato-corso`. S
 Avviare questo passo di `redazione` dopo l’approvazione e la consegna della lezione e solo con un sì esplicito dello staff alla creazione del progetto. Se lo staff preferisce proseguire a mano, rimandare a «Come proseguire su Presenta».
 
 1. Verificare la disponibilità degli strumenti Presenta `elenca_formati`, `elenca_avatar`, `elenca_voci`, `prepara_progetto` e `stato_progetto`. Se mancano, dire «In Claude, vai in Impostazioni → Connettori → Aggiungi connettore personalizzato e usa l’indirizzo fornito da IRIDIA». Rimandare alla nota di consegna per il percorso manuale.
-2. Chiamare `elenca_formati` ed `elenca_avatar`. Mostrare allo staff i formati, gli avatar e le opzioni in `durate_minuti`. Proporre la stima del copione in minuti se coincide con una durata disponibile. Altrimenti indicare le opzioni più vicine, mantenendo la stima nel copione. Per cercare altri avatar usare `ricerca` o passare `prossimo_offset` come `offset` per ottenere la pagina seguente.
+2. Chiamare `elenca_formati` ed `elenca_avatar`. Mostrare allo staff i formati, gli avatar e le opzioni in `durate_minuti`. Proporre la stima del copione in minuti se coincide con una durata disponibile. Altrimenti indicare le opzioni più vicine, mantenendo la stima nel copione. Nel ricalco, rispettare la durata e l’unità della presentazione approvata anche se il valore indicato nel connettore è diverso. Per cercare altri avatar usare `ricerca` o passare `prossimo_offset` come `offset` per ottenere la pagina seguente.
 3. Dopo la scelta dell’avatar, chiamare `elenca_voci` con `avatar_id` per un avatar di galleria o `photo_avatar_look_id` per un look da foto, passando `heygen_api_version` come restituito da `elenca_avatar`. Mostrare le voci compatibili e usare solo formato, durata, avatar e voce confermati dallo staff, anche quando il catalogo offre una sola opzione.
 4. Chiamare `prepara_progetto` con i dati seguenti. Usare solo contenuti della lezione privi di dati personali. Se occorre correggere titolo, copione o PowerPoint prima di inviarli, ottenere l’approvazione della nuova versione e consegnarla prima di riprendere.
    - Impostare `nome` al titolo della videolezione e passare `formato`, `durata_obiettivo_minuti`, gli stessi riferimenti all’avatar usati per `elenca_voci` e `voce_id` della voce scelta. Includere `profilo_narrazione` solo se lo staff ne ha scelto uno.
@@ -137,7 +136,7 @@ Per un errore 401 o un’autorizzazione scaduta o revocata, dire «Ricollega Pre
 ### Lingua e lunghezze
 
 - Scrivere in italiano chiaro e professionale, con termini adatti ai destinatari. Spiegare i termini tecnici al primo uso e scegliere esempi coerenti con il contesto del corso.
-- Prevedere indicativamente una slide con parlato ogni 60–90 secondi. Contare solo le slide con parlato, escludendo la copertina e l’eventuale slide finale di contatti. Contare il parlato delle scene «Benvenuto» e «Conclusione» nella durata della videolezione.
+- Senza ricalco, prevedere indicativamente una slide con parlato ogni 60–90 secondi. Contare solo le slide con parlato, escludendo la copertina e l’eventuale slide finale di contatti. Contare il parlato delle scene «Benvenuto» e «Conclusione» nella durata della videolezione.
 - Nei copioni per l’avatar usare frasi brevi e circa 130–140 parole per minuto parlato. Sciogliere le sigle prima di usarle e trasformare gli elenchi in frasi che suonino naturali a voce. Contare solo il testo pronunciato, tenendo conto del tempo riservato a pause e attività. Posizionare titoli tecnici, riferimenti e indicazioni di regia fuori dal testo letto.
 
 ### Fonti e dati personali
@@ -147,11 +146,11 @@ Per un errore 401 o un’autorizzazione scaduta o revocata, dire «Ricollega Pre
 - Nella scaletta e nel copione riportare i riferimenti fuori dal parlato, accanto ai blocchi pertinenti. Nel copione associare anche la fonte di ciascun elemento visivo con contenuto al suo nome o alla sua posizione sulla slide. Distinguere citazioni, parafrasi ed esempi didattici. Se il documento è privo di numeri di pagina, usare sezione e paragrafo o un breve estratto riconoscibile.
 - Indicare nel copione, fuori dal parlato, gli apporti della redazione, come «spiegazione redazionale» ed «esempio redazionale». Per le eventuali affermazioni fattuali riportare il relativo riscontro.
 - Quando manca un riscontro, scrivere «da verificare» e precisare quale fonte serve. Evitare di inventare valori, norme, autori, riferimenti e passi di una fonte.
-- Per ogni affermazione del webinar priva di riscontro, indicare il passaggio, l’istante e il tipo di riscontro che servirebbe (norma, testo di un autore, dato statistico). Nominare una norma o un’opera solo se il relatore la cita nella trascrizione, con il riferimento al blocco originale. Non aggiungere riferimenti dalla propria conoscenza.
+- Per ogni affermazione del webinar priva di riscontro, indicare il passaggio, l’istante se disponibile e il tipo di riscontro che servirebbe. Nel ricalco conservare anche norme e opere che compaiono solo sulla slide, citandola come fonte. Senza ricalco, nominare una norma o un’opera solo se il relatore la cita nella trascrizione, con il riferimento al blocco originale. Non aggiungere riferimenti dalla propria conoscenza.
 - Lavorare per capitolo o intervallo nei documenti lunghi. Dichiarare gli intervalli effettivamente letti e quelli mancanti. Se il connettore Drive restituisce una lettura parziale di un PDF, chiedere di ricevere a parte l’intervallo mancante prima di usarlo come fonte.
 - Togliere o rendere generico ogni dato che identifica una persona diversa dal relatore, compresi nomi di partecipanti, colleghi, alunni o familiari, scuole, enti, luoghi e dettagli che permettono di riconoscerli, email, telefoni, presenze, chat, condizioni di salute e situazioni personali. Negli esempi usare formule come «un’insegnante» o «un bambino di quattro anni». Applicare la regola anche dentro gli interventi del relatore e nelle sue risposte alle domande.
-- Conservare i nomi di autori, studiosi e figure pubbliche citati per le loro opere, teorie o posizioni pubbliche, e i riferimenti a norme ed enti istituzionali. È ammesso correggere l’ortografia del nome di un autore citato e trascritto male. Segnare la correzione «da confermare» nei materiali che la riportano, fuori dal parlato, e mantenere il rimando alla fonte. Non aggiungere riferimenti o contenuti assenti dalle fonti.
-- Nei webinar mantenere il nome del relatore solo con l’autorizzazione esplicita di una persona dell’elenco «Chi approva». Registrarla nello stato del corso e rileggerla prima di lavorare a ogni registrazione.
+- Conservare i nomi di autori, studiosi e figure pubbliche citati per le loro opere, teorie o posizioni pubbliche, e i riferimenti a norme ed enti istituzionali. Per la bibliografia delle slide ricalcate conservare la dicitura originale quando entra il testo integrale della slide e indicare eventuali dubbi solo nel messaggio allo staff. Nella lavorazione dalla sola trascrizione è ammesso correggere l’ortografia del nome di un autore trascritto male. Segnare la correzione «da confermare» nei materiali che la riportano, fuori dal parlato, e mantenere il rimando alla fonte. Non aggiungere riferimenti o contenuti assenti dalle fonti.
+- Omettere nomi di clienti e relatori dai materiali didattici, anche quando appaiono su copertine o nei titoli. Nei webinar usare «relatore» per attribuire gli interventi.
 
 ### Note del PowerPoint
 

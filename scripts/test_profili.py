@@ -8,7 +8,7 @@ REDAZIONE = Path(__file__).resolve().parents[1] / "plugins/preparazione-corsi/sk
 PROFILI = {"sicurezza", "normativa", "tecnico", "soft-skills", "sanita", "produzione", "generale", "didattica"}
 RUOLI = {"definizione", "attenzione", "esempio", "ricorda", "esercizio", "corretto", "scorretto", "riferimento_normativo"}
 PAGINE = {"APERTURA", "CONCETTO", "CONFRONTO", "SCALA", "PROVA", "RISCONTRO", "CASO", "PASSI", "DATI", "RELAZIONI", "SINTESI"}
-FONT = {"Calibri", "Calibri Light", "Arial", "Arial Black", "Cambria", "Georgia", "Consolas"}
+FONT = {"Calibri", "Cambria", "Arial", "Times New Roman", "Courier New"}
 
 
 def chiavi_distinte(coppie):

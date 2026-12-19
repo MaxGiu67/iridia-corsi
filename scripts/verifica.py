@@ -12,13 +12,14 @@ from urllib.parse import urlsplit
 from sincronizza import FINE_BLOCCO, INIZIO_BLOCCO, PLUGIN, RADICE, SKILL_CON_SLIDE, genera_blocco
 
 LISTA_VIETATA = RADICE / "scripts" / "parole-vietate.locale.txt"
-VERSIONE = "0.3.0"
+VERSIONE = "0.4.0"
 SKILL_ATTESE = {
     "regia-corso", "fonti-da-webinar", "programma", "syllabus", "scalette",
     "redazione",
 }
 RIFERIMENTI_SUPERATI = re.compile(
     r"\b(?:comitat[oi]|verbal[ei]|dispens[ae]|credit[oi]|listin[oi]|prezz[oi])\b"
+    r"|\u20ac"
     r"|\bpacchett[oi](?:-|\s+(?:per\s+|di\s+)?)presenta\b"
     r"|\bbanc(?:a|he)\s+(?:(?:di|delle|dei)\s+)?(?:domande|quesiti|quiz|word)\b"
     r"|\b(?:domande|controlli|comitato|pacchetto-presenta)/SKILL\.md\b"
@@ -233,7 +234,7 @@ def verifica_regole_essenziali(errori):
     ) + (
         "catalogo delle tredici composizioni editoriali",
         "le misure sono ricavate dal powerpoint del campionario",
-        "i limiti di parole si applicano a tutto il testo visibile",
+        "solo senza ricalco, applica i limiti di parole a tutto il testo visibile",
         "osservare → documentare → interpretare → progettare",
         "da 3 a 5 fasi disposte in cerchio o in anello con forme native",
         "compresa la freccia dall’ultima fase alla prima",
@@ -245,10 +246,9 @@ def verifica_regole_essenziali(errori):
         "verifica anche gli ingombri delle frecce e delle punte",
         "controlla di nuovo riquadri, testo e frecce",
         "scrivi il nome della composizione per ogni slide nella colonna «componente»",
-        "sviluppa una sola idea per slide",
-        "non usare la stessa composizione più di due volte di fila",
+        "senza ricalco, sviluppa una sola idea per slide, usa la stessa composizione fino a due volte di fila",
         "gerarchia di etichetta piccola maiuscola e frase grande",
-        "escludi schede con ombra, icone nei cerchi ed elenchi puntati",
+        "escludi schede con ombra e icone nei cerchi. senza ricalco, escludi gli elenchi puntati",
         "nel controllo finale verifica che ogni slide corrisponda alla composizione indicata",
     )
     privacy = (
@@ -261,7 +261,7 @@ def verifica_regole_essenziali(errori):
         "autori, studiosi",
     )
     riscontri = (
-        "indicare il passaggio, l’istante e il tipo di riscontro",
+        "indicare il passaggio, l’istante se disponibile e il tipo di riscontro",
         "solo se il relatore la cita nella trascrizione, con il riferimento al blocco originale",
         "non aggiungere riferimenti dalla propria conoscenza",
     )
@@ -274,6 +274,11 @@ def verifica_regole_essenziali(errori):
     frasi_per_file = {
         "README.md": (
             f"preparazione corsi · {VERSIONE}",
+            "usa il ricalco per impostazione predefinita",
+            "la presentazione copre l’intero incontro didattico, anche oltre i 20 minuti",
+            "il testo didattico resta sulla slide con le parole originali",
+            "divide una singola slide solo su richiesta esplicita dello staff",
+            "il numero di slide nuove corrisponda al numero di originali inclusi",
             "approva con una frase esplicita il programma con il syllabus",
             "nota di una pagina «come proseguire su presenta»",
             "crea le domande in presenta e si occupa di audio, video e scorm",
@@ -294,11 +299,61 @@ def verifica_regole_essenziali(errori):
             "ricollega presenta dalle impostazioni dei connettori",
         ),
         "riferimenti/regole-di-scrittura.md": privacy + riscontri + (
+            "senza ricalco, prevedere indicativamente una slide con parlato ogni 60–90 secondi",
             "nel copione associare anche la fonte di ciascun elemento visivo",
             "le note di ogni slide contengono solo il parlato di quella slide",
             "lasciare vuote le note della copertina e delle slide di soli contatti",
             "tenere fonti, intestazioni, annotazioni redazionali e indicazioni di regia fuori dalle note",
             "le note coincidano parola per parola con il parlato approvato nel copione",
+        ),
+        "riferimenti/ricalco-del-webinar.md": (
+            "inventariare le slide distinte nell’ordine del file, con numero originale, titolo e tutte le voci didattiche da verificare",
+            "escludere le slide amministrative o di accesso a piattaforme, quelle con dati di partecipanti e i doppioni",
+            "credenziali e password non vanno mai riportate in alcun file",
+            "ricalcare l’intero incontro in un’unica presentazione, anche oltre i 20 minuti",
+            "dividere la presentazione solo su richiesta dello staff, in blocchi di slide consecutive",
+            "abbreviare solo sulla slide interessata, mantenendo le prime due priorità",
+            "1. prevedere una slide per ogni slide originale inclusa, nello stesso ordine e con lo stesso titolo",
+            "mai dividere o unire slide di propria iniziativa",
+            "2. mantenere sulla slide tutte le voci didattiche dell’originale, almeno in forma breve",
+            "conservare numerazione e ordine degli elenchi",
+            "compilare la colonna «slide del relatore» con il numero originale",
+            "3. conservare sulla slide il testo didattico originale con le sue parole, correggendo solo i refusi",
+            "anche a definizioni, citazioni, elenchi numerati, norme, riferimenti e frasi didattiche di chiusura",
+            "tenere tutti i testi ad almeno 20 pt",
+            "provare il testo integrale a 20 pt nelle zone libere da avatar e sottotitoli",
+            "usando colonne, tabella o riquadri secondo il contenuto e verificando gli a capo e gli ingombri",
+            "condensare solo se il testo continua a non entrare",
+            "abbreviare il minimo necessario, anche per definizioni, norme e citazioni lunghe",
+            "togliere le virgolette se si riformula una citazione",
+            "usare `[…]` per indicare omissioni",
+            "riportare il testo completo nel parlato della stessa slide se il relatore la spiega o se la voce è essenziale",
+            "indicare in scaletta quali passaggi vanno nel parlato della stessa slide e perché",
+            "se il testo integrale entra nel powerpoint, ripristinarlo anche quando la scaletta ne prevedeva la condensazione",
+            "ricostruire moduli, format e tabelle da compilare con le stesse righe, colonne e intestazioni",
+            "affiancare i blocchi in un’unica slide, accorciare le etichette dei campi e ridurre gli spazi da compilare, mantenendoli tutti",
+            "riprodurre gli schemi con le stesse parti, relazioni ed etichette",
+            "ricostruire schemi e tabelle con forme ed elementi nativi modificabili",
+            "segnalare allo staff le immagini e le copertine di libri",
+            "dividere una singola slide solo su richiesta esplicita dello staff",
+            "nella scaletta prevedere una slide per originale incluso",
+            "si può accennare alla possibilità di dividerle in una sola riga",
+            "senza tempi usare il numero del blocco o un altro punto riconoscibile della trascrizione",
+            "escludere dal parlato domande dei corsisti, pause del webinar, logistica, dati personali e casi reali",
+            "spiegare solo ciò che è scritto sulla slide originale",
+            "filo logico, anche senza ricalco",
+            "proporre allo staff qualsiasi spostamento rispetto all’ordine originale",
+            "verificare che «slide del relatore incluse = slide nuove» e che ciascuna originale inclusa corrisponda a una sola slide nuova",
+            "dal conteggio delle slide nuove escludere solo l’eventuale copertina di servizio",
+            "correggere ogni scostamento prima di chiedere l’approvazione",
+            "per ogni voce didattica dell’originale registrare se è presente sulla slide, se è passata nel parlato o se è assente",
+            "verificare che ogni spostamento nel parlato sia motivato in scaletta dalla prova di ingombro a 20 pt",
+            "ripristinare sulla slide ogni voce assente, anche se citata nel parlato",
+            "correggere ogni scambio di fonte o di parlato prima di chiedere l’approvazione",
+            "riportare sopra la tabella il confronto numerico",
+            "| slide del relatore | slide nuova | parlato allineato | contenuti originali | note |",
+            "riprodurre i riferimenti bibliografici incerti come sono scritti nella slide",
+            "scrivere «da confermare» solo nel messaggio allo staff",
         ),
         "riferimenti/slide-e-infografiche.md": (
             "usare la skill `pptx` di claude disponibile nell’ambiente e seguirne le indicazioni di design e di controllo visivo",
@@ -309,8 +364,18 @@ def verifica_regole_essenziali(errori):
             "| corpo | 24–28 pt |",
             "tenere tutti i testi ad almeno 20 pt",
             "al massimo due famiglie di caratteri e quattro dimensioni per lezione",
+            "usare solo calibri, cambria, arial, times new roman e courier new",
+            "se la riserva manca o è fuori elenco, usare calibri",
+            "il carattere principale del tema per i titoli e il carattere secondario per il corpo",
+            "applicare il grassetto con l’attributo grassetto della famiglia scelta",
+            "elencare le famiglie di caratteri nel powerpoint salvato",
+            "correggere nel file tutte le famiglie fuori elenco",
+            "in una sola riga, solo al primo utilizzo della riserva nel corso",
+            "se il testo a 20 pt o più non entra con il margine, usare un rettangolo arrotondato più capiente",
+            "che nessuna freccia lo copra",
             "a 1920×1080 prevedere margini di 100–120 px",
             "una sola idea per slide e usare al massimo sei righe di corpo",
+            "i limiti di righe, parole, blocchi e voci e la regola di una sola idea del catalogo e dei profili si applicano solo senza ricalco",
             "un contrasto di almeno 4,5:1 rispetto al fondo effettivo e il colore d’accento solo per evidenziare",
             "## livello atteso",
             "### profilo classico",
@@ -359,14 +424,21 @@ def verifica_regole_essenziali(errori):
             "marcare gli esempi aggiunti come «esempio redazionale»",
             "elencare in chat l’esito e gli eventuali rilievi per slide",
         ) + frasi_catalogo,
-        "skills/fonti-da-webinar/SKILL.md": privacy + riscontri + (
+        "skills/fonti-da-webinar/SKILL.md": privacy + (
+            "all’inizio della lezione cercare nella sua cartella su drive il file originale delle slide del relatore in formato `.pptx`, presentazioni google o `.pdf`",
+            "adottare il ricalco come modo predefinito e dirlo in una frase allo staff",
+            "se le slide mancano, chiederle una sola volta",
+            "se lo staff conferma che non le ha",
             "leggere la trascrizione con il connettore google drive chiamando `read_file_content` sul file video",
+            "il connettore legge solo la trascrizione del video",
+            "non inventare le slide del relatore né dire di averle viste nel video",
             "gli eventuali «appunti di gemini» accanto al video",
             "non aprire mai fogli presenze, fogli di iscrizioni o moduli",
             "se il video non ha trascrizione, dirlo allo staff e chiedere il testo della trascrizione o un altro file utilizzabile",
             "non chiedere di installare strumenti",
         ),
         "skills/programma/SKILL.md": (
+            "per il ricalco applicare «durata del ricalco». solo per una registrazione lunga lavorata senza slide del relatore",
             "chiedere allo staff una sola approvazione per il programma con il syllabus",
         ),
         "skills/syllabus/SKILL.md": (
@@ -377,7 +449,10 @@ def verifica_regole_essenziali(errori):
             "certificazione",
         ),
         "skills/scalette/SKILL.md": (
-            "una o più videolezioni da 8–20 minuti",
+            "per una registrazione lunga lavorata senza slide del relatore, proporre una o più videolezioni da 8–20 minuti",
+            "nel ricalco prevedere una slide nuova per ogni originale incluso",
+            "per le condensazioni documentare la prova di ingombro a 20 pt e indicare cosa passa nel parlato e perché",
+            "prima di chiedere l’approvazione, applicare «controlli prima dell’approvazione» e correggere la scaletta",
             "i punti dell’originale tenuti, accorciati o lasciati fuori",
             "chiedere allo staff una frase di approvazione per la scaletta della singola lezione",
             "«benvenuto» in posizione 1 e «conclusione» in ultima posizione",
@@ -398,17 +473,21 @@ def verifica_regole_essenziali(errori):
             "seguire i tipi di slide previsti nella scaletta approvata",
             "applicare «livello atteso»",
             "applicare soltanto il profilo grafico in uso",
+            "nel ricalco verificare la capienza del testo originale prima di condensare",
+            "mantenere una slide nuova per ogni originale incluso, anche quando il testo integrale richiede condensazione",
             "costruisci e controlla ogni slide con la voce del «catalogo delle tredici composizioni editoriali» indicata nella scaletta",
             "inserire il parlato del copione nelle note del relatore delle slide corrispondenti",
             "confrontare il powerpoint con «livello atteso», rifare le slide che non lo rispettano e verificarle di nuovo",
             "togliere o rendere generici tutti i dati personali di terzi",
-            "la slide 1 (copertina) è senza parlato",
+            "la copertina è senza parlato",
             "scrivere due blocchi separati",
             "il saluto iniziale solo in «benvenuto» e i saluti finali solo in «conclusione»",
             "contare le parole pronunciate anche in «benvenuto» e «conclusione»",
             "una revisione indipendente facoltativa in una chat separata",
             "chiedere allo staff una frase esplicita che approvi insieme copione e powerpoint",
             "aprire entrambi i file salvati e confrontare parola per parola le note di ogni slide con il parlato del copione",
+            "applicare «controlli prima dell’approvazione» al powerpoint e al copione e correggere i problemi",
+            "il breve esito del filo logico e la tabella dei controlli, poi chiedere allo staff",
             "completare la cartella versionata secondo «consegna della lezione»",
             "solo dopo l’approvazione e la consegna del copione e del powerpoint, chiedere «vuoi creare il progetto in presenta?»",
             "attendere un sì esplicito dello staff",
@@ -416,6 +495,11 @@ def verifica_regole_essenziali(errori):
         "riferimenti/specifiche-grafica.md": (
             VERSIONE,
             "registrare tema, versione e posizione dell’avatar nello stato del corso",
+            "nel ricalco usare il percorso diretto in powerpoint quando il formato facoltativo non può rappresentare tutti i contenuti originali",
+        ),
+        "skills/redazione/references/profili.json": (
+            "nel ricalco adattare le composizioni al testo e alla struttura delle slide originali",
+            "i limiti di righe, parole, blocchi e voci valgono solo senza ricalco",
         ),
         "riferimenti/stato-corso.md": riapertura + (
             "usare le fasi `fonti`, `programma`, `scaletta` e `lezione`",

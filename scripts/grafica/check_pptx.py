@@ -7,6 +7,7 @@ import posixpath
 import re
 import sys
 import xml.etree.ElementTree as ET
+from collections import defaultdict
 from zipfile import BadZipFile, ZipFile
 
 NS = {
@@ -14,10 +15,16 @@ NS = {
     "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
     "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
 }
+CARATTERI_PRESENTA = {
+    nome.casefold(): nome
+    for nome in ("Calibri", "Cambria", "Arial", "Times New Roman", "Courier New")
+}
+RIFERIMENTI_TEMA = {"+mj-lt", "+mj-ea", "+mj-cs", "+mn-lt", "+mn-ea", "+mn-cs"}
 MANUALE = [
     "Aprire e ispezionare ogni pagina a dimensione reale e in miniatura con le riserve video.",
     "Verificare contrasto, testo tagliato, sovrapposizioni, icone, lettura e testi alternativi.",
-    "Controllare caratteri ereditati, master, gruppi, grafici, titoli e coerenza con il tema.",
+    "Verificare il margine del testo nelle forme non rettangolari e che nessuna freccia lo copra.",
+    "Controllare la resa dei caratteri ereditati, dei titoli e degli stili del tema.",
     "Confrontare con scaletta e copione. Verificare che le note contengano solo il parlato corrispondente.",
 ]
 
@@ -31,6 +38,22 @@ def xml(z, path):
         el.tag = el.tag.replace("http://purl.oclc.org/ooxml/presentationml/main", NS["p"])
         el.tag = el.tag.replace("http://purl.oclc.org/ooxml/drawingml/main", NS["a"])
     return root
+
+
+def inventario_caratteri(z):
+    nomi = {}
+    parti = defaultdict(set)
+    for percorso in sorted(z.namelist()):
+        if not percorso.startswith("ppt/") or not percorso.endswith(".xml"):
+            continue
+        for elemento in xml(z, percorso).iter():
+            nome = elemento.get("typeface", "").strip()
+            if not nome or nome in RIFERIMENTI_TEMA:
+                continue
+            chiave = nome.casefold()
+            nomi.setdefault(chiave, CARATTERI_PRESENTA.get(chiave, nome))
+            parti[chiave].add(percorso)
+    return nomi, parti
 
 
 def relazioni(z, part):
@@ -158,8 +181,8 @@ def check_pptx(filename, avatar="rettangolo", altezza=360):
                         if value < 20:
                             small.add(value)
                     latin = run.find("a:rPr/a:latin", NS)
-                    font = latin.get("typeface", "") if latin is not None else ""
-                    if font and not font.startswith("+"):
+                    font = latin.get("typeface", "").strip() if latin is not None else ""
+                    if font and font not in RIFERIMENTI_TEMA:
                         fonts.add(font.casefold())
                 if small:
                     issue("errori", f"Testo esplicito da {min(small):g} pt, minimo 20 pt.", n, obj)
@@ -188,7 +211,12 @@ def check_pptx(filename, avatar="rettangolo", altezza=360):
         if len(sizes) > 4:
             issue("errori", "Più di quattro dimensioni esplicite.")
         if len(fonts) > 2:
-            issue("rischi", "Oltre due nomi di font. Distinguere le varianti dalle famiglie.")
+            issue("rischi", "Oltre due famiglie esplicite nelle slide.")
+        nomi, parti = inventario_caratteri(z)
+        report["caratteri_dichiarati"] = [nomi[chiave] for chiave in sorted(nomi)]
+        for chiave in sorted(nomi.keys() - CARATTERI_PRESENTA.keys()):
+            percorsi = ", ".join(sorted(parti[chiave]))
+            issue("errori", f"Carattere fuori elenco Presenta «{nomi[chiave]}» in {percorsi}.")
     report["esito"] = "errori bloccanti" if report["errori"] else "revisione visiva necessaria"
     return report
 

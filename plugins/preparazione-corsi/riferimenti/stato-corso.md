@@ -14,7 +14,6 @@ All’apertura o alla ripresa, controllare se le righe sono state aggiornate da 
 - **Partenza** · `testi` oppure `webinar`
 - **Revisione del registro** · Numero progressivo, data e ora con fuso orario
 - **Chi approva** · Persone incaricate dallo staff
-- **Nome del relatore** · Nome autorizzato, persona dello staff che lo ha autorizzato e data. In assenza di un’autorizzazione esplicita registrata, usare «relatore».
 - **Tema slide in uso** · Nome, file o link Drive, versione e posizione dell’avatar. Tenere qui anche il modello PowerPoint concordato e, per il profilo editoriale, la materia.
 
 ### Fonti
@@ -23,7 +22,7 @@ All’apertura o alla ripresa, controllare se le righe sono state aggiornate da 
 | --- | --- | --- | --- | --- |
 | F01 | [titolo, v01] | [file o link] | [intervalli esatti] | [integrale o parziale, lacune] |
 
-Assegnare un codice stabile a ogni fonte. Per una versione corretta conservare il codice e aggiungere la nuova versione alla tabella. Per un webinar annotare anche il codice della registrazione `L<n>`, il suo collegamento e la versione.
+Assegnare un codice stabile a ogni fonte. Per una versione corretta conservare il codice e aggiungere la nuova versione alla tabella. Per un webinar annotare anche il codice della registrazione `L<n>`, il suo collegamento e la versione. Per ogni lezione da webinar, registrare il modo scelto (`ricalco` o `da trascrizione`) e, per il ricalco, la versione delle slide originali e il collegamento al loro elenco. Se le slide mancano, annotare la richiesta in attesa oppure la conferma dello staff che non le ha. In caso di divisione, registrare per ogni blocco le slide originali che comprende.
 
 ### Avanzamento
 
