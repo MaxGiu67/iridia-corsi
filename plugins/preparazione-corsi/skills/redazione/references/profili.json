@@ -5,6 +5,7 @@
     "scope": "editoriale-v1",
     "precedence": "Rispettare anzitutto il modello e il tema registrati, incluse le riserve video. Usare il profilo per organizzare i dati, senza sostituire la palette o i caratteri approvati. I valori qui raccolti sono riferimenti per i soli ruoli lasciati liberi dal tema.",
     "selection": "Leggere solo il profilo selezionato. Gli obiettivi e la scaletta approvata prevalgono sulle composizioni suggerite. Non cambiare la materia da una slide alla successiva.",
+    "ricalco": "Nel ricalco adattare le composizioni al testo e alla struttura delle slide originali. I limiti di righe, parole, blocchi e voci valgono solo senza ricalco. Per la prova di ingombro a 20 pt e l’eventuale condensazione seguire «Scaletta di ricalco».",
     "contrast": "Risolvere i nomi dei colori di ogni componente nella sezione color del profilo scelto. Ricalcolare il contrasto sulle coppie effettive dopo ogni adattamento al tema. Se una coppia non supera la verifica, provare testo e fondo approvati ad alto contrasto. Se nessuna coppia è idonea, segnalare la verifica non conclusa.",
     "min_text_contrast": 4.5,
     "min_graphic_contrast": 3,
@@ -323,7 +324,7 @@
       "icon_weight": "duotone",
       "chart": ["primary", "ink_muted", "ink", "safe"],
       "components": {
-        "definizione": {"fill": "surface", "text": "ink", "label_color": "mandatory", "treatment": "Due righe e ampio spazio prima della domanda."},
+        "definizione": {"fill": "surface", "text": "ink", "label_color": "mandatory", "treatment": "Lasciare spazio tra la definizione e la domanda. Senza ricalco, impaginare di norma su due righe."},
         "attenzione": {
           "fill": "warning",
           "text": "on_warning",

@@ -31,7 +31,11 @@ Usa una sola chat alla volta per corso. Approva con una frase esplicita il progr
 
 Claude cerca le slide del relatore all’inizio della lezione e comunica quando userà il ricalco. Se mancano, le chiede una volta. Se confermi di non averle, prosegue dalla trascrizione e dagli eventuali «Appunti di Gemini» e per una lunga registrazione può proporre lezioni da 8–20 minuti.
 
-Nel ricalco, Claude elenca le slide originali e i motivi delle esclusioni, prepara una slide per ogni originale incluso e collega il parlato al passo della trascrizione pertinente. La presentazione copre l’intero incontro didattico, anche oltre i 20 minuti. Puoi chiedere di dividerla in blocchi di slide consecutive. Prima di chiedere l’approvazione Claude corregge gli eventuali problemi di sequenza e di allineamento e mostra una tabella con numeri originali e nuovi, esito e note. Nelle note della tabella trovi anche le spiegazioni tratte dal solo testo della slide e i riferimenti bibliografici da confermare. [Regole del ricalco](riferimenti/ricalco-del-webinar.md)
+Nel ricalco, Claude elenca le slide originali e i motivi delle esclusioni, prepara una slide per ogni originale incluso e collega il parlato al passo della trascrizione pertinente. La presentazione copre l’intero incontro didattico, anche oltre i 20 minuti. Puoi chiedere di dividerla in blocchi di slide consecutive.
+
+Il testo didattico resta sulla slide con le parole originali. Claude lo condensa solo se a 20 pt manca spazio anche dopo aver provato colonne, tabella o riquadri. In quel caso mantiene tutte le voci degli elenchi e annota nella scaletta cosa passa nel parlato e perché. Ricostruisce la struttura dei moduli e delle tabelle da compilare e mantiene parti, relazioni ed etichette degli schemi.
+
+Prima di chiedere l’approvazione, Claude controlla il filo logico, l’allineamento del parlato e la presenza dei contenuti originali. Ripristina le voci assenti e mostra per ogni slide cosa è presente e cosa è passato nel parlato. Nelle note della tabella indica anche le spiegazioni tratte dal solo testo della slide e i riferimenti bibliografici da confermare. [Regole del ricalco](riferimenti/ricalco-del-webinar.md)
 
 ### Grafica delle videolezioni
 
