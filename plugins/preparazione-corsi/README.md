@@ -41,6 +41,8 @@ Prima di chiedere l’approvazione, Claude controlla il filo logico, l’allinea
 
 Alla prima lezione di un corso con un tema senza profilo, Claude chiede allo staff di scegliere «classico» o «editoriale» e rimanda al campionario. Il classico si applica finché il profilo è assente nel tema in uso. Per adottare il profilo editoriale, aggiungi la riga `| Profilo grafico | editoriale-v1 |` al tema e fai approvare nome e versione prima di usarla. Se lo staff dispone del file `Campionario-editoriale-v02.pptx`, può metterlo in `00 Modelli` per avere i collegamenti alle slide di esempio nelle scalette.
 
+Per la conversione in Presenta, Claude usa Calibri, Cambria, Arial, Times New Roman o Courier New. Se il tema indica una famiglia diversa, applica la riserva ammessa o usa Calibri. Prima dell’approvazione controlla i caratteri nel PowerPoint salvato e comunica l’uso della riserva in una riga la prima volta nel corso. [Caratteri per Presenta](riferimenti/slide-e-infografiche.md#caratteri-per-presenta)
+
 ## Consegna della lezione
 
 Claude consegna una cartella versionata con PowerPoint, copione Word e una nota di una pagina «Come proseguire su Presenta». Le note di ogni slide contengono solo il parlato approvato di quella slide.
