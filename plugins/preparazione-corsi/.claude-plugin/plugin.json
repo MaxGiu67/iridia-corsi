@@ -1,7 +1,7 @@
 {
   "name": "preparazione-corsi",
-  "version": "0.3.0",
-  "description": "Dalle fonti su Drive al programma con syllabus, alle scalette e alle lezioni con copione e PowerPoint da usare in Presenta.",
+  "version": "0.4.0",
+  "description": "Dalle fonti su Drive al programma con syllabus e alle lezioni con copione e PowerPoint, con ricalco delle slide del relatore per i webinar.",
   "author": {
     "name": "IRIDIA S.R.L."
   },

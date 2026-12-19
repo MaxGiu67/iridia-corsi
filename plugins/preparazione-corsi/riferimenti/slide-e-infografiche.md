@@ -20,11 +20,13 @@ Per creare il PowerPoint, usare la skill `pptx` di Claude disponibile nell’amb
 
 - Tenere tutti i testi ad almeno 20 pt, comprese didascalie ed etichette. Usare al massimo due famiglie di caratteri e quattro dimensioni per lezione. Riutilizzare la stessa dimensione per più ruoli quando gli intervalli lo consentono. Usare un’interlinea da 1,1 a 1,5.
 - A 1920×1080 prevedere margini di 100–120 px, 60–80 px sotto il titolo, 40–60 px tra sezioni e 20–30 px di spazio interno agli elementi. Adattare le spaziature alla composizione rispettando le aree riservate.
-- Sviluppare una sola idea per slide e usare al massimo sei righe di corpo, contando gli a capo effettivi. Accorciare il testo o distribuirlo su più slide nella scaletta mantenendo la durata approvata. Se la scaletta è già approvata, sottoporre la nuova versione allo staff prima di usarla.
+- Senza ricalco, sviluppare una sola idea per slide e usare al massimo sei righe di corpo, contando gli a capo effettivi. Accorciare il testo o distribuirlo su più slide nella scaletta mantenendo la durata approvata. Se la scaletta è già approvata, sottoporre la nuova versione allo staff prima di usarla.
 - Usare un contrasto di almeno 4,5:1 rispetto al fondo effettivo e il colore d’accento solo per evidenziare. Accompagnare il colore con una parola, un simbolo o una forma quando comunica un significato.
 - Variare il tipo di slide secondo l’obiettivo didattico. Evitare immagini scaricate. In questa versione non si generano illustrazioni. Per rappresentare relazioni o dati, costruire schemi con forme native basati sulle fonti.
 
 ## Livello atteso
+
+Nel ricalco rispettare «Scaletta di ricalco» anche quando il catalogo o il profilo grafico suggeriscono di aggiungere o dividere slide, inserire attività o sintesi, cambiare titolo o limitare le ripetizioni del tipo grafico. Applicare gli standard di leggibilità e adattare la composizione al contenuto originale, mantenendo gli elenchi didattici anche nel profilo editoriale. Per copertina e bibliografia valgono le indicazioni della scaletta di ricalco.
 
 ### Applicare il profilo del tema
 

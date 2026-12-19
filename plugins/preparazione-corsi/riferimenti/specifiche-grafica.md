@@ -1,4 +1,4 @@
-# Specifiche del modulo grafico per videolezioni · 0.3.0
+# Specifiche del modulo grafico per videolezioni · 0.4.0
 
 ## 1. Obiettivo e perimetro
 

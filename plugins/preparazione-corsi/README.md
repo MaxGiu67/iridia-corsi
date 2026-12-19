@@ -1,6 +1,6 @@
-# Preparazione corsi · 0.3.0
+# Preparazione corsi · 0.4.0
 
-Il plugin guida lo staff nella preparazione iniziale di un corso online. Claude parte dai documenti e dalle trascrizioni dei video su Google Drive. Prepara il programma con il syllabus in un unico file Word, la scaletta di ogni lezione e, per ogni scaletta approvata, il copione Word dell’avatar e il PowerPoint. Per registrazioni lunghe propone una o più videolezioni da 8–20 minuti e indica i passaggi tenuti, accorciati o lasciati fuori.
+Il plugin guida lo staff dalle fonti su Google Drive al programma con il syllabus in un unico Word, alla scaletta e alla lezione con copione Word dell’avatar e PowerPoint. Per i webinar con le slide del relatore disponibili, Claude usa il ricalco per impostazione predefinita.
 
 ## Installazione
 
@@ -16,7 +16,7 @@ L’installazione nell’app Claude è ancora da verificare.
 
 1. Se il plugin è nel catalogo della tua organizzazione, apri **Personalizza → Plugin** in Claude sul web o nell’app desktop, cerca `preparazione-corsi` e aggiungilo. Se lo staff ti ha fornito lo ZIP del plugin, usa il caricamento dei plugin personalizzati nella stessa sezione. [Guida ai plugin di Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
 2. Attiva il connettore Google Drive e verifica di poter accedere alla cartella di lavoro del corso. Abilita la creazione e modifica dei file nell’app per leggere e produrre documenti con le skill integrate Word e PowerPoint. [Guida a Google Drive](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) · [Guida alla creazione di file](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude) · [Guida alle skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
-3. Tieni a disposizione le fonti e i video su Drive, con gli eventuali «Appunti di Gemini». Se il video è privo di trascrizione, Claude chiede il testo o un altro file utilizzabile e può chiedere di confermare l’uso degli Appunti. Se il cliente ha un tema, salvalo in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi e indica lì il modello PowerPoint quando disponibile.
+3. Tieni a disposizione le fonti e i video su Drive, con gli eventuali «Appunti di Gemini». Metti le slide proiettate nel webinar nella cartella Drive della lezione come `.pptx`, Presentazioni Google o `.pdf`. Se il video è privo di trascrizione, Claude chiede il testo o un altro file utilizzabile e può chiedere di confermare l’uso degli Appunti. Se il cliente ha un tema, salvalo in `00 Modelli/tema.md` nella cartella Drive che raccoglie i corsi e indica lì il modello PowerPoint quando disponibile.
 4. Per creare il progetto dalla chat, aggiungi Presenta in **Impostazioni → Connettori → Aggiungi connettore personalizzato** con l’indirizzo fornito da IRIDIA.
 
 Per preparare lo ZIP, comprimi il **contenuto** della cartella del plugin. Lo ZIP ha `.claude-plugin/plugin.json` e `skills` alla radice. Ogni `SKILL.md` contiene le regole comuni in coda. [Formato dello ZIP](https://platform.claude.com/docs/en/manage-claude/plugins-api)
@@ -26,6 +26,12 @@ Per preparare lo ZIP, comprimi il **contenuto** della cartella del plugin. Lo ZI
 Nella chat scrivi «Nuovo corso» e indica il titolo, le fonti, la cartella di Drive e chi approva per lo staff. Per riprendere da un’altra chat, scrivi «Riprendiamo il corso» e indica la cartella. Per scegliere una skill nella chat puoi anche aprire il menu **+** o digitare `/`.
 
 Usa una sola chat alla volta per corso. Approva con una frase esplicita il programma con il syllabus, poi la scaletta e infine il copione e il PowerPoint della lezione. Per esempio «Approvo la lezione M01-L02, copione e PowerPoint v02». Claude registra file, versioni e approvazioni in `stato-corso`. Se Drive è in sola lettura, Claude consegna il registro aggiornato da caricare e attende la conferma del salvataggio.
+
+### Ricalco di un webinar
+
+Claude cerca le slide del relatore all’inizio della lezione e comunica quando userà il ricalco. Se mancano, le chiede una volta. Se confermi di non averle, prosegue dalla trascrizione e dagli eventuali «Appunti di Gemini» e per una lunga registrazione può proporre lezioni da 8–20 minuti.
+
+Nel ricalco, Claude elenca le slide originali e i motivi delle esclusioni, prepara una slide per ogni originale incluso e collega il parlato al passo della trascrizione pertinente. La presentazione copre l’intero incontro didattico, anche oltre i 20 minuti. Puoi chiedere di dividerla in blocchi di slide consecutive. Prima di chiedere l’approvazione Claude corregge gli eventuali problemi di sequenza e di allineamento e mostra una tabella con numeri originali e nuovi, esito e note. Nelle note della tabella trovi anche le spiegazioni tratte dal solo testo della slide e i riferimenti bibliografici da confermare. [Regole del ricalco](riferimenti/ricalco-del-webinar.md)
 
 ### Grafica delle videolezioni
 

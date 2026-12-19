@@ -12,13 +12,14 @@ from urllib.parse import urlsplit
 from sincronizza import FINE_BLOCCO, INIZIO_BLOCCO, PLUGIN, RADICE, SKILL_CON_SLIDE, genera_blocco
 
 LISTA_VIETATA = RADICE / "scripts" / "parole-vietate.locale.txt"
-VERSIONE = "0.3.0"
+VERSIONE = "0.4.0"
 SKILL_ATTESE = {
     "regia-corso", "fonti-da-webinar", "programma", "syllabus", "scalette",
     "redazione",
 }
 RIFERIMENTI_SUPERATI = re.compile(
     r"\b(?:comitat[oi]|verbal[ei]|dispens[ae]|credit[oi]|listin[oi]|prezz[oi])\b"
+    r"|\u20ac"
     r"|\bpacchett[oi](?:-|\s+(?:per\s+|di\s+)?)presenta\b"
     r"|\bbanc(?:a|he)\s+(?:(?:di|delle|dei)\s+)?(?:domande|quesiti|quiz|word)\b"
     r"|\b(?:domande|controlli|comitato|pacchetto-presenta)/SKILL\.md\b"
@@ -261,7 +262,7 @@ def verifica_regole_essenziali(errori):
         "autori, studiosi",
     )
     riscontri = (
-        "indicare il passaggio, l’istante e il tipo di riscontro",
+        "indicare il passaggio, l’istante se disponibile e il tipo di riscontro",
         "solo se il relatore la cita nella trascrizione, con il riferimento al blocco originale",
         "non aggiungere riferimenti dalla propria conoscenza",
     )
@@ -274,6 +275,8 @@ def verifica_regole_essenziali(errori):
     frasi_per_file = {
         "README.md": (
             f"preparazione corsi · {VERSIONE}",
+            "usa il ricalco per impostazione predefinita",
+            "la presentazione copre l’intero incontro didattico, anche oltre i 20 minuti",
             "approva con una frase esplicita il programma con il syllabus",
             "nota di una pagina «come proseguire su presenta»",
             "crea le domande in presenta e si occupa di audio, video e scorm",
@@ -294,11 +297,33 @@ def verifica_regole_essenziali(errori):
             "ricollega presenta dalle impostazioni dei connettori",
         ),
         "riferimenti/regole-di-scrittura.md": privacy + riscontri + (
+            "senza ricalco, prevedere indicativamente una slide con parlato ogni 60–90 secondi",
             "nel copione associare anche la fonte di ciascun elemento visivo",
             "le note di ogni slide contengono solo il parlato di quella slide",
             "lasciare vuote le note della copertina e delle slide di soli contatti",
             "tenere fonti, intestazioni, annotazioni redazionali e indicazioni di regia fuori dalle note",
             "le note coincidano parola per parola con il parlato approvato nel copione",
+        ),
+        "riferimenti/ricalco-del-webinar.md": (
+            "inventariare le slide distinte nell’ordine del file, con numero originale, titolo e contenuti essenziali",
+            "escludere le slide amministrative o di accesso a piattaforme, quelle con dati di partecipanti e i doppioni",
+            "credenziali e password non vanno mai riportate in alcun file",
+            "ricalcare l’intero incontro in un’unica presentazione, anche oltre i 20 minuti",
+            "dividere solo su richiesta dello staff, in blocchi di slide consecutive",
+            "una slide per ogni slide originale inclusa, nello stesso ordine, con lo stesso titolo",
+            "compilare la colonna «slide del relatore» con il numero originale",
+            "tenere tutti i testi ad almeno 20 pt",
+            "ricostruire schemi e tabelle con forme ed elementi nativi modificabili",
+            "segnalare allo staff le immagini e le copertine di libri",
+            "senza tempi usare il numero del blocco o un altro punto riconoscibile della trascrizione",
+            "escludere dal parlato domande dei corsisti, pause del webinar, logistica, dati personali e casi reali",
+            "spiegare solo ciò che è scritto sulla slide",
+            "filo logico, anche senza ricalco",
+            "proporre allo staff qualsiasi spostamento rispetto all’ordine originale",
+            "correggere ogni scambio di fonte o di parlato e verificare di nuovo",
+            "| slide del relatore | slide nuova | parlato allineato | note |",
+            "riprodurre i riferimenti bibliografici incerti come sono scritti nella slide",
+            "scrivere «da confermare» solo nel messaggio allo staff",
         ),
         "riferimenti/slide-e-infografiche.md": (
             "usare la skill `pptx` di claude disponibile nell’ambiente e seguirne le indicazioni di design e di controllo visivo",
@@ -359,14 +384,21 @@ def verifica_regole_essenziali(errori):
             "marcare gli esempi aggiunti come «esempio redazionale»",
             "elencare in chat l’esito e gli eventuali rilievi per slide",
         ) + frasi_catalogo,
-        "skills/fonti-da-webinar/SKILL.md": privacy + riscontri + (
+        "skills/fonti-da-webinar/SKILL.md": privacy + (
+            "all’inizio della lezione cercare nella sua cartella su drive il file originale delle slide del relatore in formato `.pptx`, presentazioni google o `.pdf`",
+            "adottare il ricalco come modo predefinito e dirlo in una frase allo staff",
+            "se le slide mancano, chiederle una sola volta",
+            "se lo staff conferma che non le ha",
             "leggere la trascrizione con il connettore google drive chiamando `read_file_content` sul file video",
+            "il connettore legge solo la trascrizione del video",
+            "non inventare le slide del relatore né dire di averle viste nel video",
             "gli eventuali «appunti di gemini» accanto al video",
             "non aprire mai fogli presenze, fogli di iscrizioni o moduli",
             "se il video non ha trascrizione, dirlo allo staff e chiedere il testo della trascrizione o un altro file utilizzabile",
             "non chiedere di installare strumenti",
         ),
         "skills/programma/SKILL.md": (
+            "per il ricalco applicare «durata del ricalco». solo per una registrazione lunga lavorata senza slide del relatore",
             "chiedere allo staff una sola approvazione per il programma con il syllabus",
         ),
         "skills/syllabus/SKILL.md": (
@@ -377,7 +409,9 @@ def verifica_regole_essenziali(errori):
             "certificazione",
         ),
         "skills/scalette/SKILL.md": (
-            "una o più videolezioni da 8–20 minuti",
+            "per una registrazione lunga lavorata senza slide del relatore, proporre una o più videolezioni da 8–20 minuti",
+            "nel ricalco il numero delle slide didattiche deriva dall’elenco delle originali incluse",
+            "prima di chiedere l’approvazione, applicare «controlli prima dell’approvazione» e correggere la scaletta",
             "i punti dell’originale tenuti, accorciati o lasciati fuori",
             "chiedere allo staff una frase di approvazione per la scaletta della singola lezione",
             "«benvenuto» in posizione 1 e «conclusione» in ultima posizione",
@@ -402,13 +436,15 @@ def verifica_regole_essenziali(errori):
             "inserire il parlato del copione nelle note del relatore delle slide corrispondenti",
             "confrontare il powerpoint con «livello atteso», rifare le slide che non lo rispettano e verificarle di nuovo",
             "togliere o rendere generici tutti i dati personali di terzi",
-            "la slide 1 (copertina) è senza parlato",
+            "la copertina è senza parlato",
             "scrivere due blocchi separati",
             "il saluto iniziale solo in «benvenuto» e i saluti finali solo in «conclusione»",
             "contare le parole pronunciate anche in «benvenuto» e «conclusione»",
             "una revisione indipendente facoltativa in una chat separata",
             "chiedere allo staff una frase esplicita che approvi insieme copione e powerpoint",
             "aprire entrambi i file salvati e confrontare parola per parola le note di ogni slide con il parlato del copione",
+            "applicare «controlli prima dell’approvazione» al powerpoint e al copione e correggere i problemi",
+            "il breve esito del filo logico e la tabella dei controlli, poi chiedere allo staff",
             "completare la cartella versionata secondo «consegna della lezione»",
             "solo dopo l’approvazione e la consegna del copione e del powerpoint, chiedere «vuoi creare il progetto in presenta?»",
             "attendere un sì esplicito dello staff",

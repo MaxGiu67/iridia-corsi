@@ -5,8 +5,8 @@ description: Prepara il programma del corso con il syllabus quando lo staff chie
 
 # Programma del corso
 
-1. Leggere `stato-corso` e partire dalle versioni delle fonti inventariate in Drive. Per i webinar usare i testi puliti con i riferimenti alle registrazioni. Conservare i codici esistenti e assegnare alle nuove fonti i successivi codici disponibili `F01`, `F02` e così via, con la loro versione. Riutilizzare il programma e il syllabus già approvati salvo richiesta di revisione.
-2. Proporre moduli con codici stabili, come `M01`. Per ogni videolezione indicare codice, titolo, obiettivo, durata in minuti, fonti, versioni e sezioni pertinenti. Partendo da una lunga registrazione, proporre una o più lezioni da 8–20 minuti e indicare l’argomento di ciascuna. Distinguere il totale delle videolezioni dall’eventuale tempo concordato per letture o esame.
+1. Leggere `stato-corso` e partire dalle versioni delle fonti inventariate in Drive. Per un webinar senza modo registrato passare da `fonti-da-webinar` prima di definire la durata o la suddivisione. Usare il testo pulito con i riferimenti alla registrazione e, nel ricalco, l’elenco delle slide originali. Conservare i codici esistenti e assegnare alle nuove fonti i successivi codici disponibili `F01`, `F02` e così via, con la loro versione. Riutilizzare il programma e il syllabus già approvati salvo richiesta di revisione.
+2. Proporre moduli con codici stabili, come `M01`. Per ogni videolezione indicare codice, titolo, obiettivo, durata in minuti, fonti, versioni e sezioni pertinenti. Per il ricalco applicare «Durata del ricalco». Solo per una registrazione lunga lavorata senza slide del relatore proporre una o più lezioni da 8–20 minuti e indicare l’argomento di ciascuna. Distinguere il totale delle videolezioni dall’eventuale tempo concordato per letture o esame.
 3. Segnalare sovrapposizioni, incongruenze e argomenti scoperti, indicando la fonte e il passaggio. Segnare «da verificare» per i punti incerti e dichiarare le lacune di lettura secondo «Regole di scrittura».
 4. Preparare il syllabus secondo la skill `syllabus`, con gli stessi moduli, obiettivi e durate. Salvare programma e syllabus in un unico file Word `<codice>-programma-e-syllabus-v0n.docx` in `02 Lavoro`. Chiedere allo staff una sola approvazione per il programma con il syllabus e registrarla secondo «Approvazioni e versioni».
 5. Usare titoli, obiettivi e durate approvati per fare le scalette. Se cambiano, preparare una nuova versione del programma con il syllabus aggiornato, indicare le lezioni interessate e chiedere l’approvazione prima di usare la nuova proposta.
@@ -29,7 +29,6 @@ All’apertura o alla ripresa, controllare se le righe sono state aggiornate da 
 - **Partenza** · `testi` oppure `webinar`
 - **Revisione del registro** · Numero progressivo, data e ora con fuso orario
 - **Chi approva** · Persone incaricate dallo staff
-- **Nome del relatore** · Nome autorizzato, persona dello staff che lo ha autorizzato e data. In assenza di un’autorizzazione esplicita registrata, usare «relatore».
 - **Tema slide in uso** · Nome, file o link Drive, versione e posizione dell’avatar. Tenere qui anche il modello PowerPoint concordato e, per il profilo editoriale, la materia.
 
 #### Fonti
@@ -38,7 +37,7 @@ All’apertura o alla ripresa, controllare se le righe sono state aggiornate da 
 | --- | --- | --- | --- | --- |
 | F01 | [titolo, v01] | [file o link] | [intervalli esatti] | [integrale o parziale, lacune] |
 
-Assegnare un codice stabile a ogni fonte. Per una versione corretta conservare il codice e aggiungere la nuova versione alla tabella. Per un webinar annotare anche il codice della registrazione `L<n>`, il suo collegamento e la versione.
+Assegnare un codice stabile a ogni fonte. Per una versione corretta conservare il codice e aggiungere la nuova versione alla tabella. Per un webinar annotare anche il codice della registrazione `L<n>`, il suo collegamento e la versione. Per ogni lezione da webinar, registrare il modo scelto (`ricalco` o `da trascrizione`) e, per il ricalco, la versione delle slide originali e il collegamento al loro elenco. Se le slide mancano, annotare la richiesta in attesa oppure la conferma dello staff che non le ha. In caso di divisione, registrare per ogni blocco le slide originali che comprende.
 
 #### Avanzamento
 
@@ -81,7 +80,7 @@ Lavorare solo nello spazio di lavoro della sessione di Claude. Tenere lì le cop
 
 | Posizione | Contenuto |
 | --- | --- |
-| `01 Fonti` | Documenti di riferimento e testi puliti versionati. Mantenere video, trascrizioni e appunti originali nelle posizioni di partenza con gli accessi già stabiliti. |
+| `01 Fonti` | Documenti di riferimento, testi puliti ed elenchi versionati delle slide del relatore. Mantenere slide, video, trascrizioni e appunti originali nelle posizioni di partenza con gli accessi già stabiliti. |
 | `02 Lavoro` | Documento unico di programma e syllabus, scalette, copioni e PowerPoint in preparazione o in attesa di approvazione. Raggruppare per modulo e lezione se utile. |
 | `04 Archivio` | Cartelle versionate delle lezioni approvate. Conservare le versioni precedenti con il relativo stato nel registro. |
 | `stato-corso` | Registro alla radice con fonti, fasi, approvazioni e collegamenti. Tenere qui anche le revisioni datate se occorre creare un nuovo file. |
@@ -115,7 +114,7 @@ Condividere con lo staff il link alla cartella e registrarlo in `stato-corso`. S
 Avviare questo passo di `redazione` dopo l’approvazione e la consegna della lezione e solo con un sì esplicito dello staff alla creazione del progetto. Se lo staff preferisce proseguire a mano, rimandare a «Come proseguire su Presenta».
 
 1. Verificare la disponibilità degli strumenti Presenta `elenca_formati`, `elenca_avatar`, `elenca_voci`, `prepara_progetto` e `stato_progetto`. Se mancano, dire «In Claude, vai in Impostazioni → Connettori → Aggiungi connettore personalizzato e usa l’indirizzo fornito da IRIDIA». Rimandare alla nota di consegna per il percorso manuale.
-2. Chiamare `elenca_formati` ed `elenca_avatar`. Mostrare allo staff i formati, gli avatar e le opzioni in `durate_minuti`. Proporre la stima del copione in minuti se coincide con una durata disponibile. Altrimenti indicare le opzioni più vicine, mantenendo la stima nel copione. Per cercare altri avatar usare `ricerca` o passare `prossimo_offset` come `offset` per ottenere la pagina seguente.
+2. Chiamare `elenca_formati` ed `elenca_avatar`. Mostrare allo staff i formati, gli avatar e le opzioni in `durate_minuti`. Proporre la stima del copione in minuti se coincide con una durata disponibile. Altrimenti indicare le opzioni più vicine, mantenendo la stima nel copione. Nel ricalco, rispettare la durata e l’unità della presentazione approvata anche se il valore indicato nel connettore è diverso. Per cercare altri avatar usare `ricerca` o passare `prossimo_offset` come `offset` per ottenere la pagina seguente.
 3. Dopo la scelta dell’avatar, chiamare `elenca_voci` con `avatar_id` per un avatar di galleria o `photo_avatar_look_id` per un look da foto, passando `heygen_api_version` come restituito da `elenca_avatar`. Mostrare le voci compatibili e usare solo formato, durata, avatar e voce confermati dallo staff, anche quando il catalogo offre una sola opzione.
 4. Chiamare `prepara_progetto` con i dati seguenti. Usare solo contenuti della lezione privi di dati personali. Se occorre correggere titolo, copione o PowerPoint prima di inviarli, ottenere l’approvazione della nuova versione e consegnarla prima di riprendere.
    - Impostare `nome` al titolo della videolezione e passare `formato`, `durata_obiettivo_minuti`, gli stessi riferimenti all’avatar usati per `elenca_voci` e `voce_id` della voce scelta. Includere `profilo_narrazione` solo se lo staff ne ha scelto uno.
@@ -133,7 +132,7 @@ Per un errore 401 o un’autorizzazione scaduta o revocata, dire «Ricollega Pre
 ### Lingua e lunghezze
 
 - Scrivere in italiano chiaro e professionale, con termini adatti ai destinatari. Spiegare i termini tecnici al primo uso e scegliere esempi coerenti con il contesto del corso.
-- Prevedere indicativamente una slide con parlato ogni 60–90 secondi. Contare solo le slide con parlato, escludendo la copertina e l’eventuale slide finale di contatti. Contare il parlato delle scene «Benvenuto» e «Conclusione» nella durata della videolezione.
+- Senza ricalco, prevedere indicativamente una slide con parlato ogni 60–90 secondi. Contare solo le slide con parlato, escludendo la copertina e l’eventuale slide finale di contatti. Contare il parlato delle scene «Benvenuto» e «Conclusione» nella durata della videolezione.
 - Nei copioni per l’avatar usare frasi brevi e circa 130–140 parole per minuto parlato. Sciogliere le sigle prima di usarle e trasformare gli elenchi in frasi che suonino naturali a voce. Contare solo il testo pronunciato, tenendo conto del tempo riservato a pause e attività. Posizionare titoli tecnici, riferimenti e indicazioni di regia fuori dal testo letto.
 
 ### Fonti e dati personali
@@ -143,16 +142,51 @@ Per un errore 401 o un’autorizzazione scaduta o revocata, dire «Ricollega Pre
 - Nella scaletta e nel copione riportare i riferimenti fuori dal parlato, accanto ai blocchi pertinenti. Nel copione associare anche la fonte di ciascun elemento visivo con contenuto al suo nome o alla sua posizione sulla slide. Distinguere citazioni, parafrasi ed esempi didattici. Se il documento è privo di numeri di pagina, usare sezione e paragrafo o un breve estratto riconoscibile.
 - Indicare nel copione, fuori dal parlato, gli apporti della redazione, come «spiegazione redazionale» ed «esempio redazionale». Per le eventuali affermazioni fattuali riportare il relativo riscontro.
 - Quando manca un riscontro, scrivere «da verificare» e precisare quale fonte serve. Evitare di inventare valori, norme, autori, riferimenti e passi di una fonte.
-- Per ogni affermazione del webinar priva di riscontro, indicare il passaggio, l’istante e il tipo di riscontro che servirebbe (norma, testo di un autore, dato statistico). Nominare una norma o un’opera solo se il relatore la cita nella trascrizione, con il riferimento al blocco originale. Non aggiungere riferimenti dalla propria conoscenza.
+- Per ogni affermazione del webinar priva di riscontro, indicare il passaggio, l’istante se disponibile e il tipo di riscontro che servirebbe. Nel ricalco conservare anche norme e opere che compaiono solo sulla slide, citandola come fonte. Senza ricalco, nominare una norma o un’opera solo se il relatore la cita nella trascrizione, con il riferimento al blocco originale. Non aggiungere riferimenti dalla propria conoscenza.
 - Lavorare per capitolo o intervallo nei documenti lunghi. Dichiarare gli intervalli effettivamente letti e quelli mancanti. Se il connettore Drive restituisce una lettura parziale di un PDF, chiedere di ricevere a parte l’intervallo mancante prima di usarlo come fonte.
 - Togliere o rendere generico ogni dato che identifica una persona diversa dal relatore, compresi nomi di partecipanti, colleghi, alunni o familiari, scuole, enti, luoghi e dettagli che permettono di riconoscerli, email, telefoni, presenze, chat, condizioni di salute e situazioni personali. Negli esempi usare formule come «un’insegnante» o «un bambino di quattro anni». Applicare la regola anche dentro gli interventi del relatore e nelle sue risposte alle domande.
-- Conservare i nomi di autori, studiosi e figure pubbliche citati per le loro opere, teorie o posizioni pubbliche, e i riferimenti a norme ed enti istituzionali. È ammesso correggere l’ortografia del nome di un autore citato e trascritto male. Segnare la correzione «da confermare» nei materiali che la riportano, fuori dal parlato, e mantenere il rimando alla fonte. Non aggiungere riferimenti o contenuti assenti dalle fonti.
-- Nei webinar mantenere il nome del relatore solo con l’autorizzazione esplicita di una persona dell’elenco «Chi approva». Registrarla nello stato del corso e rileggerla prima di lavorare a ogni registrazione.
+- Conservare i nomi di autori, studiosi e figure pubbliche citati per le loro opere, teorie o posizioni pubbliche, e i riferimenti a norme ed enti istituzionali. Per la bibliografia delle slide ricalcate conservare la dicitura originale e indicare eventuali dubbi solo nel messaggio allo staff. Nella lavorazione dalla sola trascrizione è ammesso correggere l’ortografia del nome di un autore trascritto male. Segnare la correzione «da confermare» nei materiali che la riportano, fuori dal parlato, e mantenere il rimando alla fonte. Non aggiungere riferimenti o contenuti assenti dalle fonti.
+- Omettere nomi di clienti e relatori dai materiali didattici, anche quando appaiono su copertine o nei titoli. Nei webinar usare «relatore» per attribuire gli interventi.
 
 ### Note del PowerPoint
 
 Le note di ogni slide contengono solo il parlato di quella slide. Lasciare vuote le note della copertina e delle slide di soli contatti. Tenere fonti, intestazioni, annotazioni redazionali e indicazioni di regia fuori dalle note. Conservare i blocchi di «Benvenuto» e «Conclusione» nel copione. Prima della consegna, verificare che le note coincidano parola per parola con il parlato approvato nel copione.
 
 Tenere fuori dalle note anche le pause delle slide di Prova e qualsiasi segnaposto che le rappresenti. Riportare nella nota di consegna «Come proseguire su Presenta» il numero di ciascuna slide con pausa e la durata in secondi.
+
+## Ricalco delle slide del relatore
+
+### Elenco delle slide originali
+
+- Inventariare le slide distinte nell’ordine del file, con numero originale, titolo e contenuti essenziali. Per un PDF usare la posizione della pagina nel file. Conservare file, versione e numeri originali anche dove la numerazione presenta salti.
+- Escludere le slide amministrative o di accesso a piattaforme, quelle con dati di partecipanti e i doppioni. Per i doppioni tenere la prima occorrenza didattica ammessa e indicarne il numero nella motivazione. Elencare le esclusioni nella stessa sequenza, riportando solo numero originale e motivo quando titolo o contenuto possono rivelare dati riservati. Credenziali e password non vanno mai riportate in alcun file, nemmeno negli estratti di lavoro.
+- Salvare l’elenco versionato in `01 Fonti` e richiamarlo in `stato-corso` e nella scaletta. Se nell’esame del file mancano slide o pagine, chiedere le parti mancanti prima di dichiarare la copertura completa.
+
+### Durata del ricalco
+
+Ricalcare l’intero incontro in un’unica presentazione, anche oltre i 20 minuti. Stimare il tempo dal parlato effettivo. Una durata inferiore a quella del webinar è prevista perché si conserva il contenuto didattico. Dividere solo su richiesta dello staff, in blocchi di slide consecutive, mantenendo il numero complessivo e l’ordine delle slide ricalcate e i loro numeri originali. Se cambiano titoli, obiettivi, suddivisione o durate approvate, aggiornare il programma con il syllabus e farlo approvare prima di proseguire.
+
+### Scaletta di ricalco
+
+- Prevedere una slide per ogni slide originale inclusa, nello stesso ordine, con lo stesso titolo e gli stessi contenuti didattici, comprese definizioni, elenchi, schemi, tabelle, norme e riferimenti bibliografici. Compilare la colonna «Slide del relatore» con il numero originale e tenere distinto il numero nel PowerPoint. Applicare le esclusioni e le regole sui dati personali anche ai titoli.
+- Applicare lo stile del tema e tenere tutti i testi ad almeno 20 pt. Se una slide è densa, mostrare i punti essenziali e portare il resto nel parlato della stessa slide. Per eventuali dettagli spostati che compaiono solo sulla slide, citare nel copione anche la slide esatta come fonte di quei dettagli. Ricostruire schemi e tabelle con forme ed elementi nativi modificabili. Segnalare allo staff le immagini e le copertine di libri presenti negli originali, indicando il numero della slide, e lasciarle fuori dal PowerPoint.
+- Usare la copertina originale se è di sola apertura, applicando il controllo del filo logico se è fuori posizione. Se manca una copertina di apertura, anteporre una copertina di servizio della lezione e indicare «—» nella colonna «Slide del relatore». Contarla a parte dalle slide ricalcate. In una divisione per blocchi lasciare la copertina in apertura del primo blocco e proseguire con le slide consecutive nei blocchi successivi. Le scene di Presenta restano voci separate.
+- Riprodurre i riferimenti bibliografici incerti come sono scritti nella slide. Scrivere «da confermare» solo nel messaggio allo staff, con il numero della slide originale e il riferimento interessato.
+
+### Parlato del ricalco
+
+- Per ogni slide didattica usare ciò che il relatore dice su quella slide. Individuare il passo per contenuto e ordine della spiegazione. Senza tempi usare il numero del blocco o un altro punto riconoscibile della trascrizione, numerando i blocchi della fonte pulita nell’ordine originale se serve. Annotare nel copione, fuori dal parlato, versione della fonte, posizione del passo e numero originale della slide.
+- Escludere dal parlato domande dei corsisti, pause del webinar, logistica, dati personali e casi reali. Conservare le spiegazioni didattiche del relatore nelle risposte quando pertinenti alla slide e separabili da dati o vicende personali. Stimare la durata sul testo rimanente.
+- Se dal tratto consultato risulta che il relatore non dice nulla di didattico su una slide, spiegare solo ciò che è scritto sulla slide. Citare la slide come fonte nel copione e segnalare l’origine del parlato allo staff nella tabella in chat. Una lacuna nella trascrizione richiede di recuperare o chiarire il passo prima di confermare l’allineamento.
+
+### Controlli prima dell’approvazione
+
+1. **Filo logico, anche senza ricalco.** Leggere i titoli nell’ordine di presentazione. Mettere la copertina per prima, verificare che ogni slide segua dalla precedente, che ogni concetto sia introdotto prima dell’uso e che le spiegazioni non si ripetano. Correggere titoli, sequenza e transizioni dove il modo scelto lo consente. Nel ricalco correggere con passaggi supportati dalle fonti e proporre allo staff qualsiasi spostamento rispetto all’ordine originale. Attendere la conferma prima di applicarlo, poi ripetere il controllo.
+2. **Allineamento del ricalco.** Confrontare, slide per slide, tutto il parlato con il titolo e il contenuto della slide nuova e con il relativo passo citato. Verificare sull’originale i passaggi del parlato tratti dal solo testo della slide. Correggere ogni scambio di fonte o di parlato e verificare di nuovo. In scaletta controllare il passo previsto per ciascuna slide. In redazione ripetere il controllo sul testo effettivo del copione e sulle note del PowerPoint. Se per correggere serve cambiare una scaletta approvata, sottoporre la versione aggiornata allo staff prima di usarla.
+
+Concludere i controlli e applicare le correzioni prima di chiedere l’approvazione del materiale. Nel messaggio allo staff usare la tabella qui sotto, una riga per slide nuova. Nella colonna «Note» riportare l’esito del filo logico e le correzioni pertinenti, il parlato basato solo sul testo della slide e i riferimenti bibliografici da confermare. Per una slide senza parlato usare «Non previsto». Nel percorso senza ricalco usare «—» nelle colonne «Slide del relatore» e «Parlato allineato».
+
+| Slide del relatore | Slide nuova | Parlato allineato | Note |
+| --- | --- | --- | --- |
 
 <!-- fine regole comuni -->

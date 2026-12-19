@@ -11,12 +11,15 @@ PLUGIN = RADICE / "plugins" / "preparazione-corsi"
 INIZIO_BLOCCO = "<!-- inizio regole comuni: generato da scripts/sincronizza.py -->"
 FINE_BLOCCO = "<!-- fine regole comuni -->"
 RIFERIMENTI = ("stato-corso.md", "cartella-corso.md", "regole-di-scrittura.md")
+SKILL_CON_WEBINAR = {"regia-corso", "fonti-da-webinar", "programma", "scalette", "redazione"}
 SKILL_CON_SLIDE = {"regia-corso", "scalette", "redazione"}
 TITOLO = re.compile(r"^(#{1,5})(?=[ \t])", re.MULTILINE)
 
 
 def genera_blocco(nome_skill):
     riferimenti = RIFERIMENTI
+    if nome_skill in SKILL_CON_WEBINAR:
+        riferimenti += ("ricalco-del-webinar.md",)
     if nome_skill in SKILL_CON_SLIDE:
         riferimenti += ("slide-e-infografiche.md",)
     sezioni = [INIZIO_BLOCCO]
