@@ -12,7 +12,7 @@ from check_pptx import check_pptx, NS
 
 def specimen(x=100, y=100, pt=20, notes=False, title="Esempio riservato", h=1080,
              carattere='', parti=None, forme='', nome='', dopo_copertina=False,
-             layout='', titolo_ereditato=False):
+             layout='', titolo_ereditato=False, tipo_layout="obj"):
     file = io.BytesIO()
     ns = " ".join(f'xmlns:{k}="{v}"' for k,v in NS.items())
     latin = f'<a:latin typeface="{carattere}"/>' if carattere else ''
@@ -42,7 +42,8 @@ def specimen(x=100, y=100, pt=20, notes=False, title="Esempio riservato", h=1080
         if layout:
             rel_slide.append('<Relationship Id="l" Type="slideLayout" Target="../slideLayouts/l.xml"/>')
             z.writestr("ppt/slideLayouts/l.xml",
-                       f'<p:sldLayout {ns}><p:cSld><p:spTree>{layout}</p:spTree></p:cSld></p:sldLayout>')
+                       f'<p:sldLayout {ns} type="{tipo_layout}"><p:cSld><p:spTree>{layout}</p:spTree>'
+                       '</p:cSld></p:sldLayout>')
         if rel_slide:
             z.writestr("ppt/slides/_rels/slide7.xml.rels",
                        f'<Relationships>{"".join(rel_slide)}</Relationships>')
@@ -55,6 +56,11 @@ def specimen(x=100, y=100, pt=20, notes=False, title="Esempio riservato", h=1080
 def ingombro(x, y, w, h, tag="a:xfrm"):
     return (f'<{tag}><a:off x="{x*6350}" y="{y*6350}"/>'
             f'<a:ext cx="{w*6350}" cy="{h*6350}"/></{tag}>')
+
+
+def casella(segmenti, x=48, y=200, larghezza=432):
+    return (f'<p:sp><p:spPr>{ingombro(x, y, larghezza, 40)}</p:spPr>'
+            f'<p:txBody><a:p>{segmenti}</a:p></p:txBody></p:sp>')
 
 
 class Preconsegna(unittest.TestCase):
@@ -94,23 +100,24 @@ class Preconsegna(unittest.TestCase):
         tema = "ppt/theme/theme1.xml"
         slide = "ppt/slides/slide7.xml"
         risultato = check_pptx(specimen(carattere="Arial SemiBold", forme=tabella, parti={
-            tema: '<a:majorFont><a:latin typeface="Arial SemiBold"/></a:majorFont>'
+            tema: '<a:majorFont><a:latin typeface="Arial SemiBold"/>'
+                  '<a:font script="Jpan" typeface="Yu Gothic"/></a:majorFont>'
                   '<a:minorFont><a:latin typeface="Aptos"/></a:minorFont>',
         }))
-        self.assertEqual(risultato["caratteri_dichiarati"], ["Aptos", "Arial SemiBold", "Consolas"])
-        self.assertEqual(len(risultato["errori"]), 3)
+        self.assertEqual(risultato["caratteri_dichiarati"], ["Aptos", "Arial SemiBold", "Consolas", "Yu Gothic"])
+        self.assertEqual(len(risultato["errori"]), 4)
         for errore, famiglia, percorsi in zip(risultato["errori"],
                                              risultato["caratteri_dichiarati"],
-                                             [(tema,), (slide, tema), (slide,)]):
+                                             [(tema,), (slide, tema), (slide,), (tema,)]):
             self.assertIn(famiglia, errore["messaggio"])
             for percorso in percorsi:
                 self.assertIn(percorso, errore["messaggio"])
 
     def test_rettangolo(self):
-        result = check_pptx(specimen(x=1500,y=350))
+        result = check_pptx(specimen(x=1500, y=350, notes=True))
         self.assertIn("avatar",result["rischi"][0]["messaggio"])
-        self.assertEqual(check_pptx(specimen(x=1500,y=360))["rischi"],[])
-        self.assertEqual(check_pptx(specimen(x=1500,y=350),altezza=330)["rischi"],[])
+        self.assertEqual(check_pptx(specimen(x=1500, y=360, notes=True))["rischi"], [])
+        self.assertEqual(check_pptx(specimen(x=1500, y=350, notes=True), altezza=330)["rischi"], [])
 
     def test_cerchi_nei_quattro_angoli(self):
         for avatar, area, dentro, margine_x, bordo_x, margine_y, bordo_y in (
@@ -125,12 +132,12 @@ class Preconsegna(unittest.TestCase):
                 (x, margine_y, True), (x, bordo_y, False), (900, y, False),
             ):
                 with self.subTest(avatar=avatar, x=px, y=py):
-                    result = check_pptx(specimen(x=px, y=py), avatar)
+                    result = check_pptx(specimen(x=px, y=py, notes=True), avatar)
                     self.assertEqual(result["avatar_px"], area)
                     self.assertEqual(result["errori"], [])
                     self.assertEqual(any("zona avatar" in r["messaggio"] for r in result["rischi"]), entra)
             with self.subTest(avatar=avatar, scena="Benvenuto"):
-                result = check_pptx(specimen(x=x, y=y, title="Benvenuto", notes=True), avatar)
+                result = check_pptx(specimen(x=100, y=y, title="Benvenuto", notes=True), avatar)
                 self.assertEqual(result["errori"] + result["rischi"], [])
 
     def test_cerchi_precedenti_e_sottotitoli(self):
@@ -139,8 +146,8 @@ class Preconsegna(unittest.TestCase):
             (1690, "cerchio-dx", "cerchio-basso-dx"),
         ):
             with self.subTest(sinonimo=sinonimo):
-                result = check_pptx(specimen(x=x, y=950), sinonimo)
-                self.assertEqual(result, check_pptx(specimen(x=x, y=950), avatar))
+                result = check_pptx(specimen(x=x, y=950, notes=True), sinonimo)
+                self.assertEqual(result, check_pptx(specimen(x=x, y=950, notes=True), avatar))
                 self.assertEqual(len(result["rischi"]), 2)
                 self.assertTrue(any("sottotitoli" in r["messaggio"] for r in result["rischi"]))
 
@@ -157,19 +164,19 @@ class Preconsegna(unittest.TestCase):
                         self.assertIn("fascia avatar", errori[0]["messaggio"])
 
     def test_copertina_e_slide_senza_parlato(self):
-        for avatar, x in (("fascia-destra", 1500), ("fascia-sinistra", 100)):
-            self.assertEqual(check_pptx(specimen(x=x, nome="Copertina", notes=True), avatar)["errori"], [])
-            result = check_pptx(specimen(x=x, dopo_copertina=True), avatar)
-            self.assertEqual(result["errori"], [])
-            self.assertFalse(any("zona avatar" in r["messaggio"] for r in result["rischi"]))
-            result = check_pptx(specimen(x=x, y=950, notes=True), avatar)
-            self.assertTrue(any("sottotitoli" in r["messaggio"] for r in result["rischi"]))
-
-        for avatar, x, y in (("rettangolo", 1500, 100), ("cerchio-basso-sx", 100, 850),
-                             ("cerchio-alto-dx", 1690, 100)):
-            for kwargs in ({"nome": "Copertina"}, {"dopo_copertina": True}):
-                result = check_pptx(specimen(x=x, y=y, **kwargs), avatar)
-                self.assertTrue(any("zona avatar" in r["messaggio"] for r in result["rischi"]))
+        for avatar, x, y in (
+            ("fascia-destra", 1500, 100), ("fascia-sinistra", 100, 100), ("rettangolo", 1500, 100),
+            ("cerchio-basso-sx", 100, 850), ("cerchio-basso-dx", 1690, 850),
+            ("cerchio-alto-sx", 100, 100), ("cerchio-alto-dx", 1690, 100),
+        ):
+            for kwargs in ({}, {"nome": "Copertina", "notes": True}, {"dopo_copertina": True},
+                           {"layout": "<p:sp/>", "tipo_layout": "title", "notes": True}):
+                with self.subTest(avatar=avatar, kwargs=kwargs):
+                    result = check_pptx(specimen(x=x, y=y, **kwargs), avatar)
+                    self.assertEqual(result["errori"], [])
+                    self.assertFalse(any("zona avatar" in r["messaggio"] for r in result["rischi"]))
+        result = check_pptx(specimen(x=1500, y=950, dopo_copertina=True), "fascia-destra")
+        self.assertTrue(any("sottotitoli" in r["messaggio"] for r in result["rischi"]))
 
     def test_fascia_con_campitura_tabella_e_logo(self):
         campitura = (f'<p:sp><p:spPr>{ingombro(1440, 0, 480, 1080)}'
@@ -187,7 +194,7 @@ class Preconsegna(unittest.TestCase):
         result = check_pptx(specimen(notes=True, layout=titolo, titolo_ereditato=True), "fascia-sinistra")
         self.assertEqual(len(result["errori"]), 1)
 
-    def test_testo_raggruppato_nella_zona_centrale(self):
+    def test_testo_raggruppato_fuori_dalla_colonna(self):
         gruppo = ('<p:grpSp><p:grpSpPr><a:xfrm><a:off x="2540000" y="0"/>'
                   '<a:ext cx="3810000" cy="2540000"/>'
                   '<a:chOff x="0" y="0"/><a:chExt cx="3810000" cy="2540000"/></a:xfrm></p:grpSpPr>'
@@ -196,24 +203,61 @@ class Preconsegna(unittest.TestCase):
                   '</p:sp></p:grpSp>')
         result = check_pptx(specimen(notes=True, title="Benvenuto", forme=gruppo), "fascia-destra")
         self.assertEqual(len(result["errori"]), 1)
-        self.assertIn("zona centrale", result["errori"][0]["messaggio"])
+        self.assertIn("x=48–480 px", result["errori"][0]["messaggio"])
 
-    def test_scene_al_centro_e_sui_bordi(self):
+    def test_titolo_delle_scene_dentro_e_fuori_dalla_colonna(self):
         for avatar in ("fascia-destra", "fascia-sinistra", "rettangolo", "cerchio-basso-sx",
                        "cerchio-basso-dx", "cerchio-alto-sx", "cerchio-alto-dx"):
             for title in ("Benvenuto", "Conclusione"):
-                for x, entra in ((404, False), (405, True), (1415, True), (1416, False)):
+                for x, fuori in ((47, True), (48, False), (380, False), (381, True), (1500, True)):
                     with self.subTest(avatar=avatar, title=title, x=x):
                         result = check_pptx(specimen(x=x, notes=True, title=title), avatar)
-                        self.assertEqual(len(result["errori"]), int(entra))
-                        if entra:
-                            self.assertIn("zona centrale", result["errori"][0]["messaggio"])
+                        self.assertEqual(len(result["errori"]), int(fuori))
+                        if fuori:
+                            self.assertIn("x=48–480 px", result["errori"][0]["messaggio"])
                         self.assertFalse(any("copertina" in r["messaggio"] or "zona avatar" in r["messaggio"]
                                              for r in result["rischi"]))
 
         result = check_pptx(specimen(x=600, title="Benvenuto"), "fascia-destra")
         self.assertEqual(len(result["errori"]), 1)
         self.assertTrue(any("Note assenti" in r["messaggio"] for r in result["rischi"]))
+
+    def test_messaggio_della_scena_fuori_dalla_colonna(self):
+        forma = casella('<a:r><a:rPr sz="2000"/><a:t>Esempio</a:t></a:r>', x=49)
+        for origine in ("forme", "layout"):
+            with self.subTest(origine=origine):
+                result = check_pptx(specimen(title="Benvenuto", pt=40, notes=True, **{origine: forma}))
+                self.assertEqual(len(result["errori"]), 1)
+                self.assertIn("x=48–480 px", result["errori"][0]["messaggio"])
+
+    def test_messaggio_della_scena_conta_le_parole_senza_il_titolo(self):
+        segmenti = ('<a:r><a:rPr sz="2000"/><a:t>Ricon</a:t></a:r>'
+                    '<a:r><a:rPr sz="2000"/><a:t>osci il criterio</a:t></a:r><a:br/>'
+                    '<a:r><a:rPr sz="2000"/><a:t>e applicalo al tuo caso con un esempio</a:t></a:r>')
+        for testo, parole in (("nuovo", 12), ("nuovo concreto", 13)):
+            with self.subTest(parole=parole):
+                forme = casella(segmenti) + casella(f'<a:r><a:rPr sz="2000"/><a:t>{testo}</a:t></a:r>', y=260)
+                result = check_pptx(specimen(title="Conclusione", pt=40, notes=True, forme=forme))
+                self.assertEqual(result["errori"], [])
+                rischi = [r["messaggio"] for r in result["rischi"]]
+                self.assertEqual(rischi, [] if parole == 12 else
+                                 ["Messaggio della scena di 13 parole, massimo 12."])
+
+    def test_solo_i_40_pt_del_titolo_della_scena_sono_esenti(self):
+        def messaggio(dimensioni):
+            return casella("".join(f'<a:r><a:rPr sz="{pt*100}"/><a:t> Testo</a:t></a:r>' for pt in dimensioni))
+
+        for titolo, pt, dimensioni, oltre_limite in (
+            ("Conclusione", 40, (20, 26, 46, 72), False),
+            ("Conclusione", 40, (20, 26, 40, 46, 72), True),
+            ("Conclusione", 44, (20, 26, 46, 72), True),
+            ("Lezione", 40, (20, 26, 46, 72), True),
+        ):
+            with self.subTest(titolo=titolo, pt=pt, dimensioni=dimensioni):
+                result = check_pptx(specimen(title=titolo, pt=pt, notes=True, forme=messaggio(dimensioni)))
+                self.assertEqual(result["dimensioni_esplicite_pt"], sorted({pt, *dimensioni}))
+                self.assertEqual([e["messaggio"] for e in result["errori"]],
+                                 ["Più di quattro dimensioni esplicite."] if oltre_limite else [])
 
     def test_titolo_originale_uguale_a_quello_di_una_scena(self):
         slide = specimen(x=1500, notes=True, title="Conclusione", nome="Ricalco", dopo_copertina=True)
@@ -222,7 +266,7 @@ class Preconsegna(unittest.TestCase):
         self.assertIn("fascia avatar", errori[0]["messaggio"])
 
     def test_note_e_testo_provvisorio(self):
-        warnings = check_pptx(specimen(title="TODO", notes=True))["rischi"]
+        warnings = check_pptx(specimen(title="TODO", nome="Copertina", notes=True))["rischi"]
         self.assertEqual(len(warnings), 2)
         self.assertIn("La copertina deve avere le note vuote.", [x["messaggio"] for x in warnings])
         self.assertNotIn("Fonti riservate", json.dumps(warnings))
@@ -230,6 +274,15 @@ class Preconsegna(unittest.TestCase):
     def test_parametri(self):
         with self.assertRaises(ValueError):
             check_pptx(specimen(),altezza=-1)
+
+
+class TolleranzaArrotondamenti(unittest.TestCase):
+    def test_mezzo_pixel_sui_bordi(self):
+        from check_pptx import invade_zona
+        zona = (1416, 0, 1920, 1080)
+        for bordo, atteso in ((1416, False), (1416.4, False), (1417, True)):
+            punti = [(100, 100), (bordo, 100), (100, 200), (bordo, 200)]
+            self.assertIs(invade_zona(punti, zona, 1920, 1080), atteso)
 
 
 if __name__ == "__main__":

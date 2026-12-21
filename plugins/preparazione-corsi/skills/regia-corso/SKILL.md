@@ -216,7 +216,7 @@ Nel messaggio allo staff usare la tabella qui sotto, una riga per slide nuova. N
 
 ## Slide e infografiche
 
-Per creare il PowerPoint, usare la skill `pptx` di Claude disponibile nell’ambiente e seguirne le indicazioni di design e di controllo visivo. Applicare anche le regole qui sotto per le videolezioni.
+Per creare e verificare il PowerPoint, usare la skill `pptx` di Claude disponibile nell’ambiente. Se le indicazioni grafiche della skill differiscono, prevalgono le regole qui sotto.
 
 ### Scelte per l’avatar
 
@@ -244,8 +244,8 @@ Nelle lezioni successive dello stesso corso, se posizione e scene sono già regi
 ### Formato e aree riservate
 
 - Impostare il PowerPoint in formato 16:9, 13,333 × 7,5 pollici, e riservare la zona avatar scelta per la lezione. Per «Benvenuto» e «Conclusione» seguire «Scene con l’avatar a tutto schermo».
-- A 1920×1080 ogni fascia laterale è larga 480 px (25%) e alta tutta la slide. La fascia destra va da x=1440 a x=1920, la sinistra da x=0 a x=480. Lasciare 24 px di margine verso il contenuto. Con `fascia-destra` ogni oggetto con contenuto deve finire a x ≤ 1416 px (9,833 pollici). Con `fascia-sinistra` deve partire da x ≥ 504 px (3,500 pollici). Includere nel controllo titolo, logo, tabelle ed elementi ereditati dal modello. Nella fascia e nel margine sono ammessi solo il fondo e una campitura decorativa senza testo.
-- Applicare le fasce laterali alle slide con parlato. Con una fascia scelta, la copertina e le slide senza parlato usano tutta la larghezza. Indicare «Copertina» nel nome della slide di apertura nel file PowerPoint.
+- A 1920×1080 ogni fascia laterale è larga 480 px (25%) e alta tutta la slide. La fascia destra va da x=1440 a x=1920, la sinistra da x=0 a x=480. Lasciare 24 px di margine verso il contenuto. Con `fascia-destra` ogni oggetto con contenuto deve finire a x ≤ 1416 px (9,833 pollici). Con `fascia-sinistra` deve partire da x ≥ 504 px (3,500 pollici). Includere nel controllo titolo, logo, tabelle ed elementi ereditati dal modello. Lasciare di norma solo il fondo nella fascia e nel margine. Mostrare l’area dell’avatar disegnata solo nell’anteprima per lo staff.
+- Con qualsiasi posizione, la copertina e le slide senza parlato usano tutta la larghezza. Presenta non mostra l’avatar sulle slide mute. Indicare «Copertina» nel nome della slide di apertura nel file PowerPoint.
 - A 1920×1080 l’avatar circolare ha un diametro di 250 px. Riservare il rettangolo che contiene il cerchio nell’angolo scelto, con il cerchio a 30 px dal bordo laterale e a 50 px dal bordo alto o basso. Lasciare 24 px di margine attorno al rettangolo.
 - Con il cerchio in alto a sinistra, spostare logo, etichetta e titolo a destra dell’area riservata e del margine, da x ≥ 304 px. Con il cerchio in alto a destra, far finire il titolo prima dell’area riservata e del margine, a x ≤ 1616 px. Adattare anche gli elementi ereditati dal modello.
 - Per l’avatar rettangolare riservare in alto a destra il 25% della larghezza della slide (480 px). Usare l’altezza indicata nel tema o, se assente, 360 px (rapporto 4:3).
@@ -254,7 +254,7 @@ Nelle lezioni successive dello stesso corso, se posizione e scene sono già regi
 ### Scene con l’avatar a tutto schermo
 
 - Creare solo le scene scelte come slide del PowerPoint. Mettere «Benvenuto» subito dopo la copertina, o all’inizio se manca. Mettere «Conclusione» per ultima, dopo l’eventuale slide di contatti. Numerarle nella sequenza del PowerPoint. Se il ricalco è diviso in più blocchi della stessa lezione, inserire il benvenuto nel primo PowerPoint e la conclusione nell’ultimo.
-- Usare un segnaposto di titolo con il testo «Benvenuto» o «Conclusione». Mettere il titolo e il breve messaggio a schermo in un’unica colonna da x=48 a x=480 px, sopra i 120 px per i sottotitoli. Usare almeno 20 pt e limitare il messaggio a 12 parole. Per esempio, sotto «Benvenuto» scrivere il titolo breve della lezione.
+- Usare un segnaposto di titolo con il testo «Benvenuto» o «Conclusione» a 40 pt su una sola riga, con spaziatura normale tra i caratteri. Mettere titolo e messaggio a schermo in un’unica colonna da x=48 a x=480 px, sopra i 120 px per i sottotitoli. Usare almeno 20 pt e al massimo 12 parole per il messaggio. Per «Benvenuto» usare il titolo breve della lezione. Per «Conclusione» riprendere dal parlato il compito o il punto chiave.
 - Usare un fondo pieno nello stile e nei colori del tema, con elementi decorativi nativi e il logo, se disponibile. Tenere logo e decorazioni ai lati. Lasciare libera per l’avatar l’area centrale da x=504 a x=1416 px per tutta l’altezza a 1920×1080. Per queste scene valgono la riserva centrale e l’impaginazione di questa sezione.
 - Copiare nelle note, parola per parola, il parlato del blocco corrispondente del copione. Nel ricalco contare le scene a parte come slide di servizio.
 
@@ -268,8 +268,8 @@ Nelle lezioni successive dello stesso corso, se posizione e scene sono già regi
 | Corpo grande | 32–36 pt |
 | Corpo | 24–28 pt |
 
-- Tenere tutti i testi ad almeno 20 pt, comprese didascalie ed etichette. Usare al massimo due famiglie di caratteri e quattro dimensioni per lezione. Riutilizzare la stessa dimensione per più ruoli quando gli intervalli lo consentono. Usare un’interlinea da 1,1 a 1,5.
-- A 1920×1080 prevedere margini di 100–120 px, 60–80 px sotto il titolo, 40–60 px tra sezioni e 20–30 px di spazio interno agli elementi. Adattare le spaziature alla composizione rispettando le aree riservate.
+- Tenere tutti i testi ad almeno 20 pt, comprese didascalie ed etichette. Usare al massimo due famiglie di caratteri e quattro dimensioni per lezione, esclusi i 40 pt del titolo delle scene. Riutilizzare la stessa dimensione per più ruoli quando gli intervalli lo consentono. Usare un’interlinea da 1,1 a 1,5.
+- A 1920×1080 prevedere margini di 100–120 px, 60–80 px sotto il titolo, 40–60 px tra sezioni e 20–30 px di spazio interno agli elementi. Fanno eccezione la colonna delle scene da x=48 px e il bordo verso la fascia a x=1416 px a destra o x=504 px a sinistra. Adattare le spaziature alla composizione rispettando le aree riservate.
 - Senza ricalco, sviluppare una sola idea per slide e usare al massimo sei righe di corpo, contando gli a capo effettivi. Accorciare il testo o distribuirlo su più slide nella scaletta mantenendo la durata approvata. Se la scaletta è già approvata, sottoporre la nuova versione allo staff prima di usarla.
 - Usare un contrasto di almeno 4,5:1 rispetto al fondo effettivo e il colore d’accento solo per evidenziare. Accompagnare il colore con una parola, un simbolo o una forma quando comunica un significato.
 - Variare il tipo di slide secondo l’obiettivo didattico. Evitare immagini scaricate. In questa versione non si generano illustrazioni. Per rappresentare relazioni o dati, costruire schemi con forme native basati sulle fonti.
@@ -278,6 +278,7 @@ Nelle lezioni successive dello stesso corso, se posizione e scene sono già regi
 
 - Nei PowerPoint destinati a Presenta usare solo Calibri, Cambria, Arial, Times New Roman e Courier New. La conversione avviene sul server di Presenta. Applicare l’elenco anche se il carattere originale è installato nella sessione di Claude. Non chiedere allo staff di installare caratteri.
 - Se un carattere del tema è fuori elenco, usare per quel ruolo la riserva indicata dal tema. Se la riserva manca o è fuori elenco, usare Calibri. Applicare la stessa scelta a titoli, corpo, tabelle ed etichette, anche quando il carattere è ereditato da uno schema diapositiva, un layout o uno stile. Impostare nel file anche il carattere principale del tema per i titoli e il carattere secondario per il corpo con le famiglie effettivamente scelte. Correggere le altre famiglie fuori elenco presenti nel modello con lo stesso criterio.
+- Togliere dal tema PowerPoint le riserve per altri alfabeti. Nell’XML del tema lasciare vuoto l’attributo `typeface` di `a:ea` e `a:cs` e rimuovere le voci `a:font` per alfabeto da `a:majorFont` e `a:minorFont`.
 - Applicare il grassetto con l’attributo grassetto della famiglia scelta. Evitare i nomi di famiglia con il peso incorporato, come «… SemiBold».
 
 ### Livello atteso
@@ -394,22 +395,22 @@ Usa le misure del catalogo come riferimento. Sposta e ridimensiona gli elementi 
 | Composizione | Adattamento |
 | --- | --- |
 | APERTURA | Usa tutta la larghezza per la copertina. Per un’apertura di sezione con parlato, restringi titolo e inquadramento nello spazio utile. |
-| PROVA | Metti domanda e opzioni in una sola colonna. |
+| PROVA | Metti domanda e opzioni in una sola colonna. Con quattro opzioni usa righe alte circa 0,47 pollici, lettere a 26 pt e testo a 20–26 pt. Se lo spazio non basta, porta il caso a 26 pt. |
 | RISCONTRO | Riduci la larghezza del riquadro e manda a capo il testo. |
 | SCALA | Avvicina le voci o disponile in verticale nello stesso ordine. |
-| DATI | Riduci la larghezza delle celle. Usa meno colonne quando puoi accorpare i dati senza perderli. Nel ricalco conserva la struttura originale, anche impilando blocchi con le stesse intestazioni sulla stessa slide. |
+| DATI | Assegna le larghezze in base al testo più lungo di ogni colonna. Vai a capo per senso, bilanciando le righe ed evitando parole isolate. Alza le righe se serve, fino a y=6,449. Usa meno colonne quando puoi accorpare i dati senza perderli. Nel ricalco conserva la struttura originale, anche impilando blocchi con le stesse intestazioni sulla stessa slide. |
 | CONFRONTO | Stringi le due colonne o disponi le alternative una sotto l’altra con le stesse etichette. |
 | PASSI | Disponi i passi numerati in verticale se non entrano affiancati. |
 | CICLO | Avvicina i nodi o usa due righe, mantenendo la freccia di ritorno. |
 | FLUSSO | Disponi i passaggi in verticale se serve e mantieni il verso delle frecce. |
 | RELAZIONI | Metti il nodo sopra i rami e ricomponi etichette e connettori. |
-| CASO | Stringi la citazione e metti il criterio sotto, allineato alla barra. |
+| CASO | Stringi la citazione. Sotto il filetto impila etichetta e criterio a x=0,75, misurato dall’inizio dello spazio utile con la fascia a sinistra. |
 | SINTESI | Stringi le due colonne o metti ogni criterio sotto il suo richiamo. |
 | CONCETTO | Manda a capo la frase guida e metti l’esempio sotto il filetto. |
 
 #### Regole comuni ai profili
 
-- Costruire il PowerPoint come «structured deck» secondo la skill `pptx`. Scrivere il tema nel file con nome, caratteri e colori. Usare tre layout PowerPoint, uno per la copertina, uno per il contenuto chiaro e uno per il contenuto scuro. Inserire i titoli nei segnaposto dei layout e raggruppare le slide in sezioni PowerPoint secondo la sequenza didattica. Riportare il parlato del copione nelle note del relatore della slide corrispondente, anche per le scene «Benvenuto» e «Conclusione» scelte dallo staff.
+- Costruire il PowerPoint come «structured deck» secondo la skill `pptx`. Scrivere il tema nel file con nome, caratteri e colori. Usare tre layout PowerPoint, uno per la copertina, uno per il contenuto chiaro e uno per il contenuto scuro. Se lo staff sceglie scene, aggiungere un solo layout per le scene. Inserire i titoli nei segnaposto dei layout e raggruppare le slide in sezioni PowerPoint secondo la sequenza didattica. Riportare il parlato del copione nelle note del relatore della slide corrispondente, anche per le scene «Benvenuto» e «Conclusione» scelte dallo staff.
 - Nelle forme non rettangolari, come ellissi e cerchi, tenere tutto il testo dentro il contorno con un margine interno visibile, anche vicino alle curve. Far terminare frecce e connettori al contorno o prima, senza coprire il testo con il tratto o la punta. Se il testo a 20 pt o più non entra con il margine, usare un rettangolo arrotondato più capiente e riposizionare i collegamenti.
 - Prima della consegna, confrontare struttura e anteprime del PowerPoint con tutti i criteri applicabili di «Livello atteso». Rifare le slide che non li rispettano anche quando il testo è leggibile, quindi ripetere la verifica sul file aggiornato.
 - Proteggere le soluzioni in entrambi i profili. In una prova controllare anche titolo, nome della sezione, nomi degli oggetti, note destinate ai partecipanti e testo alternativo. Le spiegazioni riservate restano nel solo spazio previsto dal progetto per il docente. Escludere le soluzioni riservate dal materiale della lezione destinato ai corsisti.

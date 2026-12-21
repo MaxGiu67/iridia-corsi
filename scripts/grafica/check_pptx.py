@@ -40,7 +40,9 @@ SINONIMI_AVATAR = {
     "cerchio-dx": "cerchio-basso-dx",
 }
 SCENE_AVATAR = {"benvenuto", "conclusione"}
-ZONA_CENTRALE = (504, 0, 1416, 1080)
+COLONNA_SCENE = (48, 480)
+# PowerPoint salva misure intere: un oggetto sul bordo può risultare fuori di una frazione di pixel.
+TOLLERANZA_PX = 0.5
 TIPI_OGGETTO = {"sp", "pic", "grpSp", "graphicFrame", "cxnSp"}
 MANUALE = [
     "Aprire e ispezionare ogni pagina a dimensione reale e in miniatura con le riserve video.",
@@ -94,6 +96,19 @@ def relazioni(z, part):
 
 def testo(node):
     return " ".join((t.text or "").strip() for t in node.findall(".//a:t", NS)).strip()
+
+
+def conta_parole(node):
+    parole = 0
+    for paragrafo in node.findall(".//a:p", NS):
+        # Un cambio di stile può dividere la stessa parola fra più segmenti.
+        contenuto = "".join(
+            " " if elemento.tag == f"{{{NS['a']}}}br" else elemento.findtext("a:t", "", NS)
+            for elemento in paragrafo
+        )
+        parole += sum(any(carattere.isalnum() for carattere in parola)
+                      for parola in contenuto.split())
+    return parole
 
 
 def segnaposto(node):
@@ -203,15 +218,22 @@ def campitura(node):
 def invade_zona(punti, zona, w, h):
     xs, ys = zip(*punti)
     x1, y1, x2, y2 = zona
-    # La tolleranza assorbe gli arrotondamenti delle rotazioni, anche sul margine esatto.
-    return (round(max(xs) * 1920 / w, 7) > x1 and round(min(xs) * 1920 / w, 7) < x2
-            and round(max(ys) * 1080 / h, 7) > y1 and round(min(ys) * 1080 / h, 7) < y2)
+    # La tolleranza vale anche per gli arrotondamenti delle rotazioni.
+    return (max(xs) * 1920 / w > x1 + TOLLERANZA_PX and min(xs) * 1920 / w < x2 - TOLLERANZA_PX
+            and max(ys) * 1080 / h > y1 + TOLLERANZA_PX and min(ys) * 1080 / h < y2 - TOLLERANZA_PX)
 
 
-def contenuto_in_zona(node, layout, master, zona, scena, w, h):
-    return any((bool(testo(forma)) if scena else not campitura(forma))
-               and invade_zona(punti, zona, w, h)
-               for forma, punti in punti_oggetti(node, layout, master))
+def ingombro_non_consentito(node, layout, master, zona, scena, w, h):
+    for forma, punti in punti_oggetti(node, layout, master):
+        if scena:
+            if testo(forma) and any(
+                not COLONNA_SCENE[0] - TOLLERANZA_PX <= x * 1920 / w <= COLONNA_SCENE[1] + TOLLERANZA_PX
+                for x, _ in punti
+            ):
+                return True
+        elif not campitura(forma) and invade_zona(punti, zona, w, h):
+            return True
+    return False
 
 
 def check_pptx(filename, avatar="rettangolo", altezza=360):
@@ -259,6 +281,7 @@ def check_pptx(filename, avatar="rettangolo", altezza=360):
         if not refs:
             issue("errori", "Nessuna diapositiva attiva.")
         titles, sizes, fonts = set(), set(), set()
+        dimensioni_con_limite = set()
         for n, ref in enumerate(refs, 1):
             rid = next((v for k, v in ref.attrib.items() if k.endswith("}id")), None)
             kind, target = links[rid]
@@ -274,34 +297,39 @@ def check_pptx(filename, avatar="rettangolo", altezza=360):
             ha_note = any(testo(sp) for part in notes for sp in xml(z, part).findall(".//p:sp", NS)
                           if segnaposto(sp) in ("body", "", "obj"))
             nome = page.find("p:cSld", NS).get("name", "").strip().casefold()
-            scena = nome != "ricalco" and any(
-                "".join(t.text or "" for t in node.findall(".//a:t", NS)).strip().casefold()
-                in SCENE_AVATAR for node in tree if segnaposto(node) in ("title", "ctrTitle")
-            )
-            fascia = avatar in FASCE_AVATAR
+            titolo_scena = next((
+                node for node in tree
+                if nome != "ricalco" and segnaposto(node) in ("title", "ctrTitle")
+                and "".join(t.text or "" for t in node.findall(".//a:t", NS)).strip().casefold()
+                in SCENE_AVATAR
+            ), None)
+            scena = titolo_scena is not None
+            zona_fascia = FASCE_CON_MARGINE.get(avatar)
             layout = master = None
-            if scena or (fascia and ha_note):
+            if scena or (ha_note and (zona_fascia or n == 1)):
                 layout, legami_layout = parte_collegata(z, legami_slide, "slideLayout")
-                master, _ = parte_collegata(z, legami_layout, "slideMaster")
+                if zona_fascia or scena:
+                    master, _ = parte_collegata(z, legami_layout, "slideMaster")
             copertina = n == 1 and not scena and (
-                not fascia or nome == "copertina"
+                nome == "copertina"
                 or (layout is not None and layout.get("type") == "title")
                 or any(segnaposto(node) == "ctrTitle" for node in tree)
             )
+            avatar_in_slide = ha_note and not copertina and not scena
             if copertina and ha_note:
                 issue("rischi", "La copertina deve avere le note vuote.", n)
             elif scena and not ha_note:
                 issue("rischi", "Note assenti o vuote nella scena con avatar a tutto schermo.", n)
             elif n > 1 and not ha_note:
                 issue("rischi", "Note assenti o vuote. Verificare nel copione se la slide è senza parlato.", n)
-            zona = ZONA_CENTRALE if scena else FASCE_CON_MARGINE.get(avatar)
-            if zona and (scena or (ha_note and not copertina)):
-                msg = ("Testo nella zona centrale riservata all’avatar." if scena
+            parole_messaggio = 0
+            if scena or (zona_fascia and avatar_in_slide):
+                msg = ("Testo della scena fuori dalla colonna x=48–480 px." if scena
                        else "Contenuto nella fascia avatar o nel margine di 24 px.")
                 for obj, node in enumerate(tree, 1):
                     if node.tag.rsplit("}", 1)[-1] not in TIPI_OGGETTO:
                         continue
-                    if contenuto_in_zona(node, layout, master, zona, scena, w, h):
+                    if ingombro_non_consentito(node, layout, master, zona_fascia, scena, w, h):
                         issue("errori", msg, n, obj)
                 if page.get("showMasterSp") not in {"0", "false"}:
                     origini = [layout]
@@ -311,9 +339,12 @@ def check_pptx(filename, avatar="rettangolo", altezza=360):
                         if origine is None:
                             continue
                         for node in origine.findall("./p:cSld/p:spTree/*", NS):
-                            if (node.tag.rsplit("}", 1)[-1] in TIPI_OGGETTO and not segnaposto(node)
-                                    and contenuto_in_zona(node, None, None, zona, scena, w, h)):
+                            if node.tag.rsplit("}", 1)[-1] not in TIPI_OGGETTO or segnaposto(node):
+                                continue
+                            if ingombro_non_consentito(node, None, None, zona_fascia, scena, w, h):
                                 issue("errori", msg + " Controllare il modello.", n)
+                            if scena:
+                                parole_messaggio += conta_parole(node)
             title = ""
             if page.get("show") in ("0", "false"):
                 issue("rischi", "Slide nascosta. Verificare la numerazione.", n)
@@ -328,6 +359,8 @@ def check_pptx(filename, avatar="rettangolo", altezza=360):
                     if title:
                         issue("rischi", "Più segnaposto di titolo.", n, obj)
                     title = text.casefold() or title
+                elif scena:
+                    parole_messaggio += conta_parole(node)
                 if not text and ph in ("title","ctrTitle","body","subTitle"):
                     issue("rischi", "Segnaposto di testo vuoto.", n, obj)
                 if re.search(r"lorem ipsum|coming soon|layout sconosciuto|clicca per inserire|"
@@ -343,6 +376,8 @@ def check_pptx(filename, avatar="rettangolo", altezza=360):
                     else:
                         value = int(size.get("sz")) / 100
                         sizes.add(value)
+                        if node is not titolo_scena or value != 40:
+                            dimensioni_con_limite.add(value)
                         if value < 20:
                             small.add(value)
                     latin = run.find("a:rPr/a:latin", NS)
@@ -362,10 +397,12 @@ def check_pptx(filename, avatar="rettangolo", altezza=360):
                 if not text and tag == "sp" and x <= 0 and y <= 0 and x2 >= 1919 and y2 >= 1079:
                     continue
                 for zona, (a, b, c, d) in zone_di_rischio.items():
-                    if zona == "avatar" and (fascia or scena):
+                    if zona == "avatar" and (zona_fascia or not avatar_in_slide):
                         continue
                     if min(x2,c) > max(x,a) + 0.1 and min(y2,d) > max(y,b) + 0.1:
                         issue("rischi", "Ingombro nella zona " + zona + ". Controllare se è decorativo.", n, obj)
+            if scena and parole_messaggio > 12:
+                issue("rischi", f"Messaggio della scena di {parole_messaggio} parole, massimo 12.", n)
             if inherited:
                 issue("rischi", f"Dimensione da verificare per {inherited} segmenti con stile ereditato.", n)
             if not title:
@@ -374,7 +411,7 @@ def check_pptx(filename, avatar="rettangolo", altezza=360):
                 issue("rischi", "Titolo già utilizzato.", n)
             titles.add(title)
         report.update(dimensioni_esplicite_pt=sorted(sizes), famiglie_esplicite=len(fonts))
-        if len(sizes) > 4:
+        if len(dimensioni_con_limite) > 4:
             issue("errori", "Più di quattro dimensioni esplicite.")
         if len(fonts) > 2:
             issue("rischi", "Oltre due famiglie esplicite nelle slide.")
