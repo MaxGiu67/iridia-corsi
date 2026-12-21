@@ -16,7 +16,7 @@ All’apertura o alla ripresa, controllare se le righe sono state aggiornate da 
 - **Chi approva** · Persone incaricate dallo staff
 - **Tema slide in uso** · Nome, file o link Drive, versione e posizione dell’avatar proposta dal tema. Tenere qui anche il modello PowerPoint concordato e, per il profilo editoriale, la materia.
 - **Destinatari** · Riprendere i destinatari dal programma con il syllabus approvati.
-- **Scelte per l’avatar** · Per ogni lezione registrare l’identificativo della posizione e l’opzione per le scene («Benvenuto e conclusione», «Solo benvenuto» o «Nessuna»). Annotare la conferma nello storico con codice della lezione, data e ora. Per la prossima lezione proporre le ultime scelte confermate nel corso. Conservare quelle delle lezioni precedenti con le rispettive scalette.
+- **Scelte per l’avatar** · Per ogni lezione registrare l’identificativo della posizione e l’opzione per le scene («Benvenuto e conclusione», «Solo benvenuto» o «Nessuna»). Annotare la conferma nello storico con codice della lezione, data e ora. Per la prossima lezione proporre le ultime scelte confermate nel corso. Conservare quelle delle lezioni precedenti con le rispettive scalette. In lettura interpretare `cerchio-sx` come `cerchio-basso-sx` e `cerchio-dx` come `cerchio-basso-dx`, anche nella posizione proposta dal tema. Nei nuovi aggiornamenti usare gli identificativi della tabella «Scelte per l’avatar» in «Slide e infografiche».
 
 ### Fonti
 

@@ -29,6 +29,16 @@ FASCE_CON_MARGINE = {
     "fascia-destra": (1416, 0, 1920, 1080),
     "fascia-sinistra": (0, 0, 504, 1080),
 }
+CERCHI_AVATAR = {
+    "cerchio-basso-sx": (30, 780, 280, 1030),
+    "cerchio-basso-dx": (1640, 780, 1890, 1030),
+    "cerchio-alto-sx": (30, 50, 280, 300),
+    "cerchio-alto-dx": (1640, 50, 1890, 300),
+}
+SINONIMI_AVATAR = {
+    "cerchio-sx": "cerchio-basso-sx",
+    "cerchio-dx": "cerchio-basso-dx",
+}
 SCENE_AVATAR = {"benvenuto", "conclusione"}
 ZONA_CENTRALE = (504, 0, 1416, 1080)
 TIPI_OGGETTO = {"sp", "pic", "grpSp", "graphicFrame", "cxnSp"}
@@ -205,17 +215,22 @@ def contenuto_in_zona(node, layout, master, zona, scena, w, h):
 
 
 def check_pptx(filename, avatar="rettangolo", altezza=360):
-    """Le aree circolari sono controllate sul rettangolo circoscritto, in via cautelativa."""
+    """Controlla i cerchi sul rettangolo circoscritto con 24 px di margine."""
+    avatar = SINONIMI_AVATAR.get(avatar, avatar)
     zones = {
         "rettangolo": (1440, 0, 1920, altezza),
-        "cerchio-dx": (1640, 780, 1890, 1030),
-        "cerchio-sx": (30, 780, 280, 1030),
+        **CERCHI_AVATAR,
         **FASCE_AVATAR,
     }
     if avatar not in zones or not 1 <= altezza <= 1080:
         raise ValueError("Parametri avatar non validi.")
     report = {"errori": [], "rischi": [], "da_verificare": MANUALE,
               "avatar_px": zones[avatar], "sottotitoli_px": (0, 960, 1920, 1080)}
+    zona_avatar = zones[avatar]
+    if avatar in CERCHI_AVATAR:
+        x1, y1, x2, y2 = zona_avatar
+        zona_avatar = (x1 - 24, y1 - 24, x2 + 24, y2 + 24)
+    zone_di_rischio = {"avatar": zona_avatar, "sottotitoli": report["sottotitoli_px"]}
 
     def issue(kind, msg, num=0, obj=None):
         data = {"messaggio": msg}
@@ -346,10 +361,9 @@ def check_pptx(filename, avatar="rettangolo", altezza=360):
                     issue("rischi", "Ingombro oltre i bordi.", n, obj)
                 if not text and tag == "sp" and x <= 0 and y <= 0 and x2 >= 1919 and y2 >= 1079:
                     continue
-                for zona in ("avatar", "sottotitoli"):
+                for zona, (a, b, c, d) in zone_di_rischio.items():
                     if zona == "avatar" and (fascia or scena):
                         continue
-                    a,b,c,d = report[zona + "_px"]
                     if min(x2,c) > max(x,a) + 0.1 and min(y2,d) > max(y,b) + 0.1:
                         issue("rischi", "Ingombro nella zona " + zona + ". Controllare se è decorativo.", n, obj)
             if inherited:
@@ -376,7 +390,7 @@ def check_pptx(filename, avatar="rettangolo", altezza=360):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pptx")
-    parser.add_argument("--avatar", choices=[*FASCE_AVATAR, "rettangolo", "cerchio-sx", "cerchio-dx"],
+    parser.add_argument("--avatar", choices=[*FASCE_AVATAR, "rettangolo", *CERCHI_AVATAR, *SINONIMI_AVATAR],
                         default="rettangolo")
     parser.add_argument("--altezza", type=int, default=360, help="Altezza del rettangolo in px a 1920×1080")
     args = parser.parse_args()

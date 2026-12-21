@@ -12,7 +12,7 @@ description: Guida lo staff quando chiede «nuovo corso», «a che punto siamo»
    - Per «editoriale» impostare `editoriale-v1` nella versione del tema da approvare. Registrare la scelta nel tema solo con approvazione esplicita, seguendo «Tema del cliente».
 4. Proporre la prossima attività in base alle versioni registrate.
    - Dopo aver raccolto le fonti, usare `programma` e `syllabus` per preparare l’unico documento Word da sottoporre allo staff per l’approvazione.
-   - Dal programma con syllabus approvati, seguire «Scelte per l’avatar» con `scalette` prima di scegliere le composizioni. Inviare un solo messaggio con le due domande o la sola conferma delle scelte già registrate, poi attendere la risposta. Riportare le scelte in `stato-corso` e nella scaletta da approvare. Quando è approvata, usare `redazione` per preparare copione e PowerPoint.
+   - Dal programma con syllabus approvati, seguire «Scelte per l’avatar» con `scalette` prima di scegliere le composizioni. Nel primo messaggio riunire le domande sul tipo di avatar e sulle scene a tutto schermo, quando servono entrambe. Chiedere poi il lato o l’angolo solo se resta da scegliere. Usare le risposte già date e proporre le scelte registrate come indicato nel riferimento. Riportare le scelte in `stato-corso` e nella scaletta da approvare. Quando è approvata, usare `redazione` per preparare copione e PowerPoint.
    - Dopo l’approvazione della lezione, completare la consegna secondo «Consegna della lezione» e indicare il collegamento. Affidare a `redazione` la proposta finale di creare il progetto in Presenta, se lo staff non l’ha già ricevuta per questa consegna.
 5. Se manca un’approvazione necessaria per proseguire, mostrare la versione da approvare e proporre la frase da scrivere secondo «Approvazioni e versioni». Per una consultazione, riepilogare le versioni approvate, i materiali in attesa e il prossimo passo. Se una fonte o un materiale cambia, aggiornare solo gli ambiti interessati secondo le regole del registro.
 
@@ -36,7 +36,7 @@ All’apertura o alla ripresa, controllare se le righe sono state aggiornate da 
 - **Chi approva** · Persone incaricate dallo staff
 - **Tema slide in uso** · Nome, file o link Drive, versione e posizione dell’avatar proposta dal tema. Tenere qui anche il modello PowerPoint concordato e, per il profilo editoriale, la materia.
 - **Destinatari** · Riprendere i destinatari dal programma con il syllabus approvati.
-- **Scelte per l’avatar** · Per ogni lezione registrare l’identificativo della posizione e l’opzione per le scene («Benvenuto e conclusione», «Solo benvenuto» o «Nessuna»). Annotare la conferma nello storico con codice della lezione, data e ora. Per la prossima lezione proporre le ultime scelte confermate nel corso. Conservare quelle delle lezioni precedenti con le rispettive scalette.
+- **Scelte per l’avatar** · Per ogni lezione registrare l’identificativo della posizione e l’opzione per le scene («Benvenuto e conclusione», «Solo benvenuto» o «Nessuna»). Annotare la conferma nello storico con codice della lezione, data e ora. Per la prossima lezione proporre le ultime scelte confermate nel corso. Conservare quelle delle lezioni precedenti con le rispettive scalette. In lettura interpretare `cerchio-sx` come `cerchio-basso-sx` e `cerchio-dx` come `cerchio-basso-dx`, anche nella posizione proposta dal tema. Nei nuovi aggiornamenti usare gli identificativi della tabella «Scelte per l’avatar» in «Slide e infografiche».
 
 #### Fonti
 
@@ -112,7 +112,7 @@ Dopo l’approvazione dello staff, consegnare una cartella versionata per lezion
 1. Caricare il PowerPoint della cartella in Presenta.
 2. Usare il parlato approvato delle note e lasciare disattivata la rigenerazione automatica. Controllare il testo per slide e, se serve, incollare il parlato dal blocco corrispondente del copione, anche nelle scene già presenti nel PowerPoint.
 3. Impostare in Presenta le pause elencate, se previste.
-4. Scegliere avatar e voce in Presenta se sono ancora da impostare. Nell’editor verificare la posizione concordata e «Avatar a tutto schermo» sulle slide di scena elencate. Impostarle a mano se mancano. Creare le domande in Presenta.
+4. Scegliere avatar e voce in Presenta se sono ancora da impostare. Nell’editor verificare la posizione concordata e «Avatar a tutto schermo» sulle slide di scena elencate. Impostarle a mano se mancano. Per cambiare la posizione su una singola slide, usare l’editor di Presenta. Creare le domande in Presenta.
 
 Condividere con lo staff il link alla cartella e registrarlo in `stato-corso`. Se la consegna si interrompe, completare i file mancanti nella stessa cartella, verificando le versioni esatte prima di segnarla come consegnata. Se il connettore è in sola lettura, fornire i tre file scaricabili indicando nome e destinazione della cartella. Annotare la consegna in Drive dopo che lo staff conferma il salvataggio dei file e indica il collegamento.
 
@@ -126,7 +126,7 @@ Avviare questo passo di `redazione` dopo l’approvazione e la consegna della le
 4. Chiamare `prepara_progetto` con i dati seguenti. Usare solo contenuti della lezione privi di dati personali. Se occorre correggere titolo, copione o PowerPoint prima di inviarli, ottenere l’approvazione della nuova versione e consegnarla prima di riprendere.
    - Impostare `nome` al titolo della videolezione e passare `formato`, `durata_obiettivo_minuti`, gli stessi riferimenti all’avatar usati per `elenca_voci` e `voce_id` della voce scelta.
    - Passare sempre `profilo_narrazione` con `destinatari` dal programma approvato o dal registro. Se mancano in entrambi, chiederli allo staff prima di creare il progetto, così Presenta non usa «Professionisti aziendali». Passare gli altri campi del profilo solo se scelti dallo staff.
-   - Passare `posizione_avatar` con l’identificativo scelto per la lezione. Se lo strumento disponibile non accetta il parametro, creare il progetto senza quel campo e dire allo staff di impostare a mano la posizione scelta nell’editor.
+   - Passare `posizione_avatar` con l’identificativo scelto per la lezione. Per i cerchi usare gli identificativi della tabella «Scelte per l’avatar» in «Slide e infografiche» anche quando si riprende una scelta da un registro precedente. Se lo strumento disponibile non accetta il parametro o il valore scelto, creare il progetto senza quel campo e dire allo staff di impostare a mano la posizione scelta nell’editor.
    - In `slide` inviare un elemento per ogni slide del PowerPoint approvato, in ordine, con `numero` a partire da 1, `titolo` della slide e `parlato` copiato dal corrispondente blocco approvato del copione. Per una slide priva di titolo usare «Slide N». Usare `parlato: ""` per la copertina e le eventuali altre slide senza parlato. Inviare solo testo destinato alla lettura.
    - Per ogni slide di scena scelta, inviare il suo parlato e aggiungere alla sua voce in `slide` il campo `scena: "avatar_intero"`. Se lo strumento non accetta quel campo, inviare comunque la slide con il parlato e dire allo staff di scegliere «Avatar a tutto schermo» nell’editor sulle slide indicate per numero.
 5. Mostrare `link_caricamento` e chiedere allo staff di aprirlo e caricare il PowerPoint `.pptx` della consegna, identificato per nome e versione, con le note che contengono solo il parlato approvato. Usare il `project_id` ricevuto per le verifiche successive sullo stesso progetto.
@@ -220,34 +220,42 @@ Per creare il PowerPoint, usare la skill `pptx` di Claude disponibile nell’amb
 
 ### Scelte per l’avatar
 
-Prima di scegliere le composizioni, mandare allo staff un solo messaggio con queste due domande.
+Prima di scegliere le composizioni, usare le scelte già espresse dallo staff e chiedere solo quelle che mancano. Con una risposta completa come «Cerchio in alto a sinistra e solo benvenuto», passare direttamente alle composizioni. Nel primo messaggio riunire queste due domande, se entrambe servono.
 
-1. «Dove vuoi l'avatar nelle slide?» Mostrare le cinque posizioni della tabella. Consigliare «Fascia a destra» se il tema e il registro non indicano una posizione. Se indicano già una posizione, proporre quella del registro o, in mancanza, quella del tema in uso, dicendo che si può cambiare.
+1. «Che tipo di avatar vuoi nelle slide?» Mostrare «Fascia laterale» (consigliata), «Riquadro in alto a destra» e «Cerchio».
 2. «Vuoi le scene con l'avatar a tutto schermo?» Proporre «Benvenuto e conclusione» (consigliata), «Solo benvenuto» e «Nessuna».
+
+Se c’è già una posizione nel registro o nel tema, proporre quella del registro o, in mancanza, quella del tema in uso, dicendo che si può cambiare. Il Neutro propone «Fascia a destra».
+
+Dopo la risposta, chiedere «Da che parte?» solo se manca il lato della fascia o l’angolo del cerchio. Per la fascia offrire «Destra» e «Sinistra», consigliando la destra. Per il cerchio offrire «In alto a sinistra», «In alto a destra» (consigliata), «In basso a sinistra» e «In basso a destra». Se la posizione proposta dal registro o dal tema è del tipo scelto, proporre il suo lato o angolo. Il riquadro ha già la sua posizione. Se lo staff indica tipo e posizione insieme, per esempio «Cerchio in alto a sinistra», usare direttamente quella posizione.
 
 | Identificativo | Nome per lo staff |
 | --- | --- |
 | `fascia-destra` | Fascia a destra |
 | `fascia-sinistra` | Fascia a sinistra |
 | `rettangolo` | Riquadro in alto a destra |
-| `cerchio-sx` | Cerchio in basso a sinistra |
-| `cerchio-dx` | Cerchio in basso a destra |
+| `cerchio-basso-sx` | Cerchio in basso a sinistra |
+| `cerchio-basso-dx` | Cerchio in basso a destra |
+| `cerchio-alto-sx` | Cerchio in alto a sinistra |
+| `cerchio-alto-dx` | Cerchio in alto a destra |
 
-Attendere la risposta a entrambe le domande. Nelle lezioni successive dello stesso corso, se entrambe le scelte sono già registrate, proporle insieme in una sola domanda di conferma e dire che si possono cambiare. Se nel registro c’è solo la posizione, riprenderla come proposta nel messaggio con le due domande. Non cambiare in silenzio una posizione già indicata. Usare le scelte confermate per tutta la lezione, riportarle nella scaletta da approvare e registrarle in `stato-corso`. La scelta della lezione prevale sulla posizione proposta dal tema.
+Nelle lezioni successive dello stesso corso, se posizione e scene sono già registrate e lo staff deve ancora scegliere entrambe, proporle insieme in una sola domanda di conferma e dire che si possono cambiare. Nei registri precedenti i vecchi identificativi si leggono come indicato in «Stato del corso». Definire posizione e scene prima di scegliere le composizioni. Riportarle nella scaletta da approvare e registrarle in `stato-corso`. Usare una sola posizione per tutta la lezione. Per cambiare la posizione su una singola slide, usare l’editor di Presenta. La scelta della lezione prevale sulla posizione proposta dal tema.
 
 ### Formato e aree riservate
 
-- Impostare il PowerPoint in formato 16:9, 13,333 × 7,5 pollici, e riservare la zona avatar scelta per la lezione.
+- Impostare il PowerPoint in formato 16:9, 13,333 × 7,5 pollici, e riservare la zona avatar scelta per la lezione. Per «Benvenuto» e «Conclusione» seguire «Scene con l’avatar a tutto schermo».
 - A 1920×1080 ogni fascia laterale è larga 480 px (25%) e alta tutta la slide. La fascia destra va da x=1440 a x=1920, la sinistra da x=0 a x=480. Lasciare 24 px di margine verso il contenuto. Con `fascia-destra` ogni oggetto con contenuto deve finire a x ≤ 1416 px (9,833 pollici). Con `fascia-sinistra` deve partire da x ≥ 504 px (3,500 pollici). Includere nel controllo titolo, logo, tabelle ed elementi ereditati dal modello. Nella fascia e nel margine sono ammessi solo il fondo e una campitura decorativa senza testo.
-- Applicare le fasce laterali alle slide con parlato. Con una fascia scelta, la copertina e le slide senza parlato usano tutta la larghezza. Indicare «Copertina» nel nome della slide di apertura nel file PowerPoint. Per «Benvenuto» e «Conclusione» seguire «Scene con l’avatar a tutto schermo».
-- A 1920×1080 l’avatar circolare ha un diametro di 250 px. Riservare lo spazio nell’angolo inferiore scelto, con il cerchio a 30 px dal bordo laterale e a 50 px dal fondo. Per l’avatar rettangolare riservare in alto a destra il 25% della larghezza della slide (480 px). Usare l’altezza indicata nel tema o, se assente, 360 px (rapporto 4:3).
+- Applicare le fasce laterali alle slide con parlato. Con una fascia scelta, la copertina e le slide senza parlato usano tutta la larghezza. Indicare «Copertina» nel nome della slide di apertura nel file PowerPoint.
+- A 1920×1080 l’avatar circolare ha un diametro di 250 px. Riservare il rettangolo che contiene il cerchio nell’angolo scelto, con il cerchio a 30 px dal bordo laterale e a 50 px dal bordo alto o basso. Lasciare 24 px di margine attorno al rettangolo.
+- Con il cerchio in alto a sinistra, spostare logo, etichetta e titolo a destra dell’area riservata e del margine, da x ≥ 304 px. Con il cerchio in alto a destra, far finire il titolo prima dell’area riservata e del margine, a x ≤ 1616 px. Adattare anche gli elementi ereditati dal modello.
+- Per l’avatar rettangolare riservare in alto a destra il 25% della larghezza della slide (480 px). Usare l’altezza indicata nel tema o, se assente, 360 px (rapporto 4:3).
 - A 1920×1080 lasciare la zona avatar e la fascia inferiore di 120 px per i sottotitoli libere da testo ed elementi importanti. Applicare entrambe le riserve quando le aree si intersecano.
 
 ### Scene con l’avatar a tutto schermo
 
 - Creare solo le scene scelte come slide del PowerPoint. Mettere «Benvenuto» subito dopo la copertina, o all’inizio se manca. Mettere «Conclusione» per ultima, dopo l’eventuale slide di contatti. Numerarle nella sequenza del PowerPoint. Se il ricalco è diviso in più blocchi della stessa lezione, inserire il benvenuto nel primo PowerPoint e la conclusione nell’ultimo.
 - Usare un segnaposto di titolo con il testo «Benvenuto» o «Conclusione». Mettere il titolo e il breve messaggio a schermo in un’unica colonna da x=48 a x=480 px, sopra i 120 px per i sottotitoli. Usare almeno 20 pt e limitare il messaggio a 12 parole. Per esempio, sotto «Benvenuto» scrivere il titolo breve della lezione.
-- Usare un fondo pieno nello stile e nei colori del tema, con elementi decorativi nativi e il logo, se disponibile. Tenere logo e decorazioni ai lati. Lasciare libera per l’avatar l’area centrale da x=504 a x=1416 px per tutta l’altezza a 1920×1080. Per queste scene non applicare la fascia laterale né le tredici composizioni.
+- Usare un fondo pieno nello stile e nei colori del tema, con elementi decorativi nativi e il logo, se disponibile. Tenere logo e decorazioni ai lati. Lasciare libera per l’avatar l’area centrale da x=504 a x=1416 px per tutta l’altezza a 1920×1080. Per queste scene valgono la riserva centrale e l’impaginazione di questa sezione.
 - Copiare nelle note, parola per parola, il parlato del blocco corrispondente del copione. Nel ricalco contare le scene a parte come slide di servizio.
 
 ### Tipografia, spazio e composizione
@@ -319,7 +327,7 @@ Distinguere il tema dal pubblico. Per esempio un corso sul GDPR per insegnanti r
 
 Usa queste composizioni direttamente dallo SKILL.md, anche quando l’atlante non è disponibile. Le misure sono ricavate dal PowerPoint del campionario in formato 13,333 × 7,5 pollici. I numeri seguono l’ordine delle slide di `Campionario-editoriale-v02.pptx`. `(x, y, l, h)` indica posizione dall’angolo superiore sinistro, larghezza e altezza in pollici. Adatta il riferimento al modello approvato e usa la scala di 72, 46, 26 e 20 pt. Solo senza ricalco, applica i limiti di parole a tutto il testo visibile, compresi titolo, etichette e celle, escluso il marchio. Nel ricalco usa queste composizioni come esempi di impaginazione e adattane struttura, quantità di elementi e misure ai contenuti originali secondo «Scaletta di ricalco».
 
-**Testata comune.** Logo del tema nel layout in `(0,75, 0,50, 1,63, 0,40)`, su base chiara se serve nei fondi scuri. Etichetta di sezione maiuscola a 20 pt da `x=2,80, y=0,59`, in primario su chiaro o accento su scuro. Titolo normale in grassetto a 46 pt in `(0,75, 1,41, 8,96, 0,75)`. La Copertina usa la propria posizione e misura per il titolo. I filetti orizzontali a tutta larghezza partono da `x=0,75`, misurano `11,83 × 0,021` e usano una tinta intermedia fra il fondo e il testo.
+**Testata comune.** Logo del tema nel layout in `(0,75, 0,50, 1,63, 0,40)`, su base chiara se serve nei fondi scuri. Etichetta di sezione maiuscola a 20 pt da `x=2,80, y=0,59`, in primario su chiaro o accento su scuro. Titolo normale in grassetto a 46 pt in `(0,75, 1,41, 8,96, 0,75)`. La Copertina usa la propria posizione e misura per il titolo. I filetti orizzontali a tutta larghezza partono da `x=0,75`, misurano `11,83 × 0,021` e usano una tinta intermedia fra il fondo e il testo. Adatta la testata alla posizione scelta secondo «Formato e aree riservate».
 
 **Colori per ruolo.** Su fondo chiaro usa il colore testo per prosa e titoli, il primario per segni e parole guida e il fondo chiaro per il testo invertito nei riquadri primari. Su fondo scuro usa il fondo chiaro per il testo e l’accento per richiami ed etichette. Verifica i colori del tema sul fondo effettivo. Usa una variante del ruolo con contrasto sufficiente se serve e una parola o un segno oltre al colore per indicare la scelta.
 
@@ -418,7 +426,7 @@ Cercare `00 Modelli/tema.md` nella cartella che raccoglie i corsi su Drive. Cons
 | Atlante visivo | Facoltativo, file PDF con esempi di sola composizione e relativa versione. |
 | Colori | Un valore esadecimale per ciascuno dei ruoli primario, accento, testo, fondo chiaro, fondo scuro, errore e corretto. |
 | Caratteri | Carattere per titoli e per corpo, con il carattere di riserva per ciascuno. |
-| Posizione dell’avatar | Proporre allo staff `fascia-destra`, `fascia-sinistra`, `rettangolo` con l’eventuale altezza, `cerchio-sx` o `cerchio-dx`, secondo il valore del tema. Prevale la scelta della lezione. |
+| Posizione dell’avatar | Proporre allo staff il valore del tema tra `fascia-destra`, `fascia-sinistra`, `rettangolo` con l’eventuale altezza, `cerchio-basso-sx`, `cerchio-basso-dx`, `cerchio-alto-sx` e `cerchio-alto-dx`. Prevale la scelta della lezione. |
 | Logo | File o collegamento Drive, se disponibile. |
 | Modello PowerPoint | File o collegamento Drive e versione, se disponibile. |
 

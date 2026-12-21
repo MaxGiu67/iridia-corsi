@@ -2,7 +2,7 @@
 
 Catalogo di plugin per Claude di IRIDIA S.R.L.
 
-Con la versione 0.5.0, `preparazione-corsi` chiede allo staff dove mettere l’avatar e quali scene a tutto schermo includere prima di scegliere le composizioni. Propone la fascia destra e le scene «Benvenuto» e «Conclusione». Le scene scelte entrano nel PowerPoint con il parlato nelle note.
+Con la versione 0.5.0, `preparazione-corsi` chiede allo staff il tipo di avatar e le scene a tutto schermo prima di scegliere le composizioni. Propone la fascia laterale e le scene «Benvenuto» e «Conclusione». Chiede il lato della fascia o uno dei quattro angoli del cerchio solo se manca. Le scene scelte entrano nel PowerPoint con il parlato nelle note.
 
 Il plugin ricalca per impostazione predefinita le slide del relatore disponibili su Drive. Prepara una slide nuova per ogni originale incluso, mantenendo ordine, voci didattiche e spiegazioni del webinar. Conserva sulla slide le parole originali quando il testo entra a 20 pt nelle zone libere. L’intero incontro diventa una presentazione anche oltre i 20 minuti. Quando lo staff conferma che le slide mancano, Claude prepara la scaletta dalla trascrizione e dagli eventuali «Appunti di Gemini». Lo staff approva programma con syllabus, scaletta e lezione con copione Word e PowerPoint.
 

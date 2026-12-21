@@ -112,12 +112,37 @@ class Preconsegna(unittest.TestCase):
         self.assertEqual(check_pptx(specimen(x=1500,y=360))["rischi"],[])
         self.assertEqual(check_pptx(specimen(x=1500,y=350),altezza=330)["rischi"],[])
 
-    def test_cerchi_e_sottotitoli(self):
-        for x,avatar in [(100,"cerchio-sx"),(1690,"cerchio-dx")]:
-            result=check_pptx(specimen(x=x,y=950),avatar)
-            self.assertEqual(len(result["rischi"]),2)
-            self.assertEqual(check_pptx(specimen(x=x,y=910),avatar)["errori"],[])
-            self.assertEqual(check_pptx(specimen(x=x,y=910))["rischi"],[])
+    def test_cerchi_nei_quattro_angoli(self):
+        for avatar, area, dentro, margine_x, bordo_x, margine_y, bordo_y in (
+            ("cerchio-basso-sx", (30, 780, 280, 1030), (100, 850), 303, 304, 717, 716),
+            ("cerchio-basso-dx", (1640, 780, 1890, 1030), (1690, 850), 1517, 1516, 717, 716),
+            ("cerchio-alto-sx", (30, 50, 280, 300), (100, 100), 303, 304, 323, 324),
+            ("cerchio-alto-dx", (1640, 50, 1890, 300), (1690, 100), 1517, 1516, 323, 324),
+        ):
+            x, y = dentro
+            for px, py, entra in (
+                (x, y, True), (margine_x, y, True), (bordo_x, y, False),
+                (x, margine_y, True), (x, bordo_y, False), (900, y, False),
+            ):
+                with self.subTest(avatar=avatar, x=px, y=py):
+                    result = check_pptx(specimen(x=px, y=py), avatar)
+                    self.assertEqual(result["avatar_px"], area)
+                    self.assertEqual(result["errori"], [])
+                    self.assertEqual(any("zona avatar" in r["messaggio"] for r in result["rischi"]), entra)
+            with self.subTest(avatar=avatar, scena="Benvenuto"):
+                result = check_pptx(specimen(x=x, y=y, title="Benvenuto", notes=True), avatar)
+                self.assertEqual(result["errori"] + result["rischi"], [])
+
+    def test_cerchi_precedenti_e_sottotitoli(self):
+        for x, sinonimo, avatar in (
+            (100, "cerchio-sx", "cerchio-basso-sx"),
+            (1690, "cerchio-dx", "cerchio-basso-dx"),
+        ):
+            with self.subTest(sinonimo=sinonimo):
+                result = check_pptx(specimen(x=x, y=950), sinonimo)
+                self.assertEqual(result, check_pptx(specimen(x=x, y=950), avatar))
+                self.assertEqual(len(result["rischi"]), 2)
+                self.assertTrue(any("sottotitoli" in r["messaggio"] for r in result["rischi"]))
 
     def test_fasce_laterali_e_margine(self):
         for avatar, casi in (
@@ -140,7 +165,8 @@ class Preconsegna(unittest.TestCase):
             result = check_pptx(specimen(x=x, y=950, notes=True), avatar)
             self.assertTrue(any("sottotitoli" in r["messaggio"] for r in result["rischi"]))
 
-        for avatar, x, y in (("rettangolo", 1500, 100), ("cerchio-sx", 100, 850), ("cerchio-dx", 1690, 850)):
+        for avatar, x, y in (("rettangolo", 1500, 100), ("cerchio-basso-sx", 100, 850),
+                             ("cerchio-alto-dx", 1690, 100)):
             for kwargs in ({"nome": "Copertina"}, {"dopo_copertina": True}):
                 result = check_pptx(specimen(x=x, y=y, **kwargs), avatar)
                 self.assertTrue(any("zona avatar" in r["messaggio"] for r in result["rischi"]))
@@ -173,7 +199,8 @@ class Preconsegna(unittest.TestCase):
         self.assertIn("zona centrale", result["errori"][0]["messaggio"])
 
     def test_scene_al_centro_e_sui_bordi(self):
-        for avatar in ("fascia-destra", "fascia-sinistra", "rettangolo", "cerchio-sx", "cerchio-dx"):
+        for avatar in ("fascia-destra", "fascia-sinistra", "rettangolo", "cerchio-basso-sx",
+                       "cerchio-basso-dx", "cerchio-alto-sx", "cerchio-alto-dx"):
             for title in ("Benvenuto", "Conclusione"):
                 for x, entra in ((404, False), (405, True), (1415, True), (1416, False)):
                     with self.subTest(avatar=avatar, title=title, x=x):

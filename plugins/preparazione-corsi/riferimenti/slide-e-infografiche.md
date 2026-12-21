@@ -4,34 +4,42 @@ Per creare il PowerPoint, usare la skill `pptx` di Claude disponibile nell’amb
 
 ## Scelte per l’avatar
 
-Prima di scegliere le composizioni, mandare allo staff un solo messaggio con queste due domande.
+Prima di scegliere le composizioni, usare le scelte già espresse dallo staff e chiedere solo quelle che mancano. Con una risposta completa come «Cerchio in alto a sinistra e solo benvenuto», passare direttamente alle composizioni. Nel primo messaggio riunire queste due domande, se entrambe servono.
 
-1. «Dove vuoi l'avatar nelle slide?» Mostrare le cinque posizioni della tabella. Consigliare «Fascia a destra» se il tema e il registro non indicano una posizione. Se indicano già una posizione, proporre quella del registro o, in mancanza, quella del tema in uso, dicendo che si può cambiare.
+1. «Che tipo di avatar vuoi nelle slide?» Mostrare «Fascia laterale» (consigliata), «Riquadro in alto a destra» e «Cerchio».
 2. «Vuoi le scene con l'avatar a tutto schermo?» Proporre «Benvenuto e conclusione» (consigliata), «Solo benvenuto» e «Nessuna».
+
+Se c’è già una posizione nel registro o nel tema, proporre quella del registro o, in mancanza, quella del tema in uso, dicendo che si può cambiare. Il Neutro propone «Fascia a destra».
+
+Dopo la risposta, chiedere «Da che parte?» solo se manca il lato della fascia o l’angolo del cerchio. Per la fascia offrire «Destra» e «Sinistra», consigliando la destra. Per il cerchio offrire «In alto a sinistra», «In alto a destra» (consigliata), «In basso a sinistra» e «In basso a destra». Se la posizione proposta dal registro o dal tema è del tipo scelto, proporre il suo lato o angolo. Il riquadro ha già la sua posizione. Se lo staff indica tipo e posizione insieme, per esempio «Cerchio in alto a sinistra», usare direttamente quella posizione.
 
 | Identificativo | Nome per lo staff |
 | --- | --- |
 | `fascia-destra` | Fascia a destra |
 | `fascia-sinistra` | Fascia a sinistra |
 | `rettangolo` | Riquadro in alto a destra |
-| `cerchio-sx` | Cerchio in basso a sinistra |
-| `cerchio-dx` | Cerchio in basso a destra |
+| `cerchio-basso-sx` | Cerchio in basso a sinistra |
+| `cerchio-basso-dx` | Cerchio in basso a destra |
+| `cerchio-alto-sx` | Cerchio in alto a sinistra |
+| `cerchio-alto-dx` | Cerchio in alto a destra |
 
-Attendere la risposta a entrambe le domande. Nelle lezioni successive dello stesso corso, se entrambe le scelte sono già registrate, proporle insieme in una sola domanda di conferma e dire che si possono cambiare. Se nel registro c’è solo la posizione, riprenderla come proposta nel messaggio con le due domande. Non cambiare in silenzio una posizione già indicata. Usare le scelte confermate per tutta la lezione, riportarle nella scaletta da approvare e registrarle in `stato-corso`. La scelta della lezione prevale sulla posizione proposta dal tema.
+Nelle lezioni successive dello stesso corso, se posizione e scene sono già registrate e lo staff deve ancora scegliere entrambe, proporle insieme in una sola domanda di conferma e dire che si possono cambiare. Nei registri precedenti i vecchi identificativi si leggono come indicato in «Stato del corso». Definire posizione e scene prima di scegliere le composizioni. Riportarle nella scaletta da approvare e registrarle in `stato-corso`. Usare una sola posizione per tutta la lezione. Per cambiare la posizione su una singola slide, usare l’editor di Presenta. La scelta della lezione prevale sulla posizione proposta dal tema.
 
 ## Formato e aree riservate
 
-- Impostare il PowerPoint in formato 16:9, 13,333 × 7,5 pollici, e riservare la zona avatar scelta per la lezione.
+- Impostare il PowerPoint in formato 16:9, 13,333 × 7,5 pollici, e riservare la zona avatar scelta per la lezione. Per «Benvenuto» e «Conclusione» seguire «Scene con l’avatar a tutto schermo».
 - A 1920×1080 ogni fascia laterale è larga 480 px (25%) e alta tutta la slide. La fascia destra va da x=1440 a x=1920, la sinistra da x=0 a x=480. Lasciare 24 px di margine verso il contenuto. Con `fascia-destra` ogni oggetto con contenuto deve finire a x ≤ 1416 px (9,833 pollici). Con `fascia-sinistra` deve partire da x ≥ 504 px (3,500 pollici). Includere nel controllo titolo, logo, tabelle ed elementi ereditati dal modello. Nella fascia e nel margine sono ammessi solo il fondo e una campitura decorativa senza testo.
-- Applicare le fasce laterali alle slide con parlato. Con una fascia scelta, la copertina e le slide senza parlato usano tutta la larghezza. Indicare «Copertina» nel nome della slide di apertura nel file PowerPoint. Per «Benvenuto» e «Conclusione» seguire «Scene con l’avatar a tutto schermo».
-- A 1920×1080 l’avatar circolare ha un diametro di 250 px. Riservare lo spazio nell’angolo inferiore scelto, con il cerchio a 30 px dal bordo laterale e a 50 px dal fondo. Per l’avatar rettangolare riservare in alto a destra il 25% della larghezza della slide (480 px). Usare l’altezza indicata nel tema o, se assente, 360 px (rapporto 4:3).
+- Applicare le fasce laterali alle slide con parlato. Con una fascia scelta, la copertina e le slide senza parlato usano tutta la larghezza. Indicare «Copertina» nel nome della slide di apertura nel file PowerPoint.
+- A 1920×1080 l’avatar circolare ha un diametro di 250 px. Riservare il rettangolo che contiene il cerchio nell’angolo scelto, con il cerchio a 30 px dal bordo laterale e a 50 px dal bordo alto o basso. Lasciare 24 px di margine attorno al rettangolo.
+- Con il cerchio in alto a sinistra, spostare logo, etichetta e titolo a destra dell’area riservata e del margine, da x ≥ 304 px. Con il cerchio in alto a destra, far finire il titolo prima dell’area riservata e del margine, a x ≤ 1616 px. Adattare anche gli elementi ereditati dal modello.
+- Per l’avatar rettangolare riservare in alto a destra il 25% della larghezza della slide (480 px). Usare l’altezza indicata nel tema o, se assente, 360 px (rapporto 4:3).
 - A 1920×1080 lasciare la zona avatar e la fascia inferiore di 120 px per i sottotitoli libere da testo ed elementi importanti. Applicare entrambe le riserve quando le aree si intersecano.
 
 ## Scene con l’avatar a tutto schermo
 
 - Creare solo le scene scelte come slide del PowerPoint. Mettere «Benvenuto» subito dopo la copertina, o all’inizio se manca. Mettere «Conclusione» per ultima, dopo l’eventuale slide di contatti. Numerarle nella sequenza del PowerPoint. Se il ricalco è diviso in più blocchi della stessa lezione, inserire il benvenuto nel primo PowerPoint e la conclusione nell’ultimo.
 - Usare un segnaposto di titolo con il testo «Benvenuto» o «Conclusione». Mettere il titolo e il breve messaggio a schermo in un’unica colonna da x=48 a x=480 px, sopra i 120 px per i sottotitoli. Usare almeno 20 pt e limitare il messaggio a 12 parole. Per esempio, sotto «Benvenuto» scrivere il titolo breve della lezione.
-- Usare un fondo pieno nello stile e nei colori del tema, con elementi decorativi nativi e il logo, se disponibile. Tenere logo e decorazioni ai lati. Lasciare libera per l’avatar l’area centrale da x=504 a x=1416 px per tutta l’altezza a 1920×1080. Per queste scene non applicare la fascia laterale né le tredici composizioni.
+- Usare un fondo pieno nello stile e nei colori del tema, con elementi decorativi nativi e il logo, se disponibile. Tenere logo e decorazioni ai lati. Lasciare libera per l’avatar l’area centrale da x=504 a x=1416 px per tutta l’altezza a 1920×1080. Per queste scene valgono la riserva centrale e l’impaginazione di questa sezione.
 - Copiare nelle note, parola per parola, il parlato del blocco corrispondente del copione. Nel ricalco contare le scene a parte come slide di servizio.
 
 ## Tipografia, spazio e composizione
@@ -103,7 +111,7 @@ Distinguere il tema dal pubblico. Per esempio un corso sul GDPR per insegnanti r
 
 Usa queste composizioni direttamente dallo SKILL.md, anche quando l’atlante non è disponibile. Le misure sono ricavate dal PowerPoint del campionario in formato 13,333 × 7,5 pollici. I numeri seguono l’ordine delle slide di `Campionario-editoriale-v02.pptx`. `(x, y, l, h)` indica posizione dall’angolo superiore sinistro, larghezza e altezza in pollici. Adatta il riferimento al modello approvato e usa la scala di 72, 46, 26 e 20 pt. Solo senza ricalco, applica i limiti di parole a tutto il testo visibile, compresi titolo, etichette e celle, escluso il marchio. Nel ricalco usa queste composizioni come esempi di impaginazione e adattane struttura, quantità di elementi e misure ai contenuti originali secondo «Scaletta di ricalco».
 
-**Testata comune.** Logo del tema nel layout in `(0,75, 0,50, 1,63, 0,40)`, su base chiara se serve nei fondi scuri. Etichetta di sezione maiuscola a 20 pt da `x=2,80, y=0,59`, in primario su chiaro o accento su scuro. Titolo normale in grassetto a 46 pt in `(0,75, 1,41, 8,96, 0,75)`. La Copertina usa la propria posizione e misura per il titolo. I filetti orizzontali a tutta larghezza partono da `x=0,75`, misurano `11,83 × 0,021` e usano una tinta intermedia fra il fondo e il testo.
+**Testata comune.** Logo del tema nel layout in `(0,75, 0,50, 1,63, 0,40)`, su base chiara se serve nei fondi scuri. Etichetta di sezione maiuscola a 20 pt da `x=2,80, y=0,59`, in primario su chiaro o accento su scuro. Titolo normale in grassetto a 46 pt in `(0,75, 1,41, 8,96, 0,75)`. La Copertina usa la propria posizione e misura per il titolo. I filetti orizzontali a tutta larghezza partono da `x=0,75`, misurano `11,83 × 0,021` e usano una tinta intermedia fra il fondo e il testo. Adatta la testata alla posizione scelta secondo «Formato e aree riservate».
 
 **Colori per ruolo.** Su fondo chiaro usa il colore testo per prosa e titoli, il primario per segni e parole guida e il fondo chiaro per il testo invertito nei riquadri primari. Su fondo scuro usa il fondo chiaro per il testo e l’accento per richiami ed etichette. Verifica i colori del tema sul fondo effettivo. Usa una variante del ruolo con contrasto sufficiente se serve e una parola o un segno oltre al colore per indicare la scelta.
 
@@ -202,7 +210,7 @@ Cercare `00 Modelli/tema.md` nella cartella che raccoglie i corsi su Drive. Cons
 | Atlante visivo | Facoltativo, file PDF con esempi di sola composizione e relativa versione. |
 | Colori | Un valore esadecimale per ciascuno dei ruoli primario, accento, testo, fondo chiaro, fondo scuro, errore e corretto. |
 | Caratteri | Carattere per titoli e per corpo, con il carattere di riserva per ciascuno. |
-| Posizione dell’avatar | Proporre allo staff `fascia-destra`, `fascia-sinistra`, `rettangolo` con l’eventuale altezza, `cerchio-sx` o `cerchio-dx`, secondo il valore del tema. Prevale la scelta della lezione. |
+| Posizione dell’avatar | Proporre allo staff il valore del tema tra `fascia-destra`, `fascia-sinistra`, `rettangolo` con l’eventuale altezza, `cerchio-basso-sx`, `cerchio-basso-dx`, `cerchio-alto-sx` e `cerchio-alto-dx`. Prevale la scelta della lezione. |
 | Logo | File o collegamento Drive, se disponibile. |
 | Modello PowerPoint | File o collegamento Drive e versione, se disponibile. |
 
