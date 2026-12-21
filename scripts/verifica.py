@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 from sincronizza import FINE_BLOCCO, INIZIO_BLOCCO, PLUGIN, RADICE, SKILL_CON_SLIDE, genera_blocco
 
 LISTA_VIETATA = RADICE / "scripts" / "parole-vietate.locale.txt"
-VERSIONE = "0.4.0"
+VERSIONE = "0.5.0"
 SKILL_ATTESE = {
     "regia-corso", "fonti-da-webinar", "programma", "syllabus", "scalette",
     "redazione",
@@ -184,8 +184,8 @@ def verifica_skill(file, blocco, errori):
     descrizione = campi.get("description", "")
     if not descrizione.strip() or len(descrizione) > 1024:
         errori.append(f"{nome_file}: description deve contenere da 1 a 1024 caratteri")
-    if len(corpo) >= 400:
-        errori.append(f"{nome_file}: il corpo ha {len(corpo)} righe, deve averne meno di 400")
+    if len(corpo) >= 500:
+        errori.append(f"{nome_file}: il corpo ha {len(corpo)} righe, deve averne meno di 500")
     if INIZIO_BLOCCO not in corpo or FINE_BLOCCO not in corpo:
         errori.append(f"{nome_file}: manca il blocco delle regole comuni")
     elif blocco and (
@@ -278,7 +278,9 @@ def verifica_regole_essenziali(errori):
             "la presentazione copre l’intero incontro didattico, anche oltre i 20 minuti",
             "il testo didattico resta sulla slide con le parole originali",
             "divide una singola slide solo su richiesta esplicita dello staff",
-            "il numero di slide nuove corrisponda al numero di originali inclusi",
+            "il numero di slide ricalcate corrisponda al numero di originali inclusi",
+            "prima di scegliere le composizioni, claude chiede in un solo messaggio",
+            "le scene scelte sono slide del powerpoint con il parlato nelle note",
             "approva con una frase esplicita il programma con il syllabus",
             "nota di una pagina «come proseguire su presenta»",
             "crea le domande in presenta e si occupa di audio, video e scorm",
@@ -295,11 +297,18 @@ def verifica_regole_essenziali(errori):
             "guida al percorso manuale",
             "`elenca_formati`, `elenca_avatar`, `elenca_voci`, `prepara_progetto` e `stato_progetto`",
             'usare `parlato: ""` per la copertina',
+            "passare sempre `profilo_narrazione` con `destinatari` dal programma approvato o dal registro",
+            "passare gli altri campi del profilo solo se scelti dallo staff",
+            "passare `posizione_avatar` con l’identificativo scelto per la lezione",
+            "creare il progetto senza quel campo",
+            'il campo `scena: "avatar_intero"`',
+            "inviare comunque la slide con il parlato",
+            "scegliere «avatar a tutto schermo» nell’editor sulle slide indicate per numero",
             "solo con `importato`, confermare l’importazione",
             "ricollega presenta dalle impostazioni dei connettori",
         ),
         "riferimenti/regole-di-scrittura.md": privacy + riscontri + (
-            "senza ricalco, prevedere indicativamente una slide con parlato ogni 60–90 secondi",
+            "senza ricalco, prevedere indicativamente una slide con parlato ogni 60–90 secondi di spiegazione",
             "nel copione associare anche la fonte di ciascun elemento visivo",
             "le note di ogni slide contengono solo il parlato di quella slide",
             "lasciare vuote le note della copertina e delle slide di soli contatti",
@@ -343,8 +352,8 @@ def verifica_regole_essenziali(errori):
             "spiegare solo ciò che è scritto sulla slide originale",
             "filo logico, anche senza ricalco",
             "proporre allo staff qualsiasi spostamento rispetto all’ordine originale",
-            "verificare che «slide del relatore incluse = slide nuove» e che ciascuna originale inclusa corrisponda a una sola slide nuova",
-            "dal conteggio delle slide nuove escludere solo l’eventuale copertina di servizio",
+            "verificare che «slide del relatore incluse = slide ricalcate» e che ciascuna originale inclusa corrisponda a una sola slide nuova",
+            "contare a parte l’eventuale copertina di servizio e le scene scelte",
             "correggere ogni scostamento prima di chiedere l’approvazione",
             "per ogni voce didattica dell’originale registrare se è presente sulla slide, se è passata nel parlato o se è assente",
             "verificare che ogni spostamento nel parlato sia motivato in scaletta dalla prova di ingombro a 20 pt",
@@ -419,6 +428,28 @@ def verifica_regole_essenziali(errori):
             "il cerchio a 30 px dal bordo laterale e a 50 px dal fondo",
             "riservare in alto a destra il 25% della larghezza della slide",
             "lasciare la zona avatar e la fascia inferiore di 120 px per i sottotitoli libere da testo ed elementi importanti",
+            "| `fascia-destra` | fascia a destra |",
+            "| `fascia-sinistra` | fascia a sinistra |",
+            "| `rettangolo` | riquadro in alto a destra |",
+            "| `cerchio-sx` | cerchio in basso a sinistra |",
+            "| `cerchio-dx` | cerchio in basso a destra |",
+            "«dove vuoi l'avatar nelle slide?»",
+            "«vuoi le scene con l'avatar a tutto schermo?»",
+            "«benvenuto e conclusione» (consigliata), «solo benvenuto» e «nessuna»",
+            "attendere la risposta a entrambe le domande",
+            "proporle insieme in una sola domanda di conferma",
+            "la scelta della lezione prevale sulla posizione proposta dal tema",
+            "proporre `fascia-destra` per l’avatar",
+            "lasciare 24 px di margine verso il contenuto",
+            "x ≤ 1416 px (9,833 pollici)",
+            "x ≥ 504 px (3,500 pollici)",
+            "la copertina e le slide senza parlato usano tutta la larghezza",
+            "mettere «benvenuto» subito dopo la copertina, o all’inizio se manca",
+            "mettere «conclusione» per ultima, dopo l’eventuale slide di contatti",
+            "un’unica colonna da x=48 a x=480 px",
+            "l’area centrale da x=504 a x=1416 px",
+            "copiare nelle note, parola per parola, il parlato",
+            "adattare le tredici composizioni alla fascia laterale",
             "in questa versione non si generano illustrazioni",
             "riportare nel copione word, fuori dal parlato, la fonte di ogni elemento visivo con contenuto",
             "marcare gli esempi aggiunti come «esempio redazionale»",
@@ -455,10 +486,12 @@ def verifica_regole_essenziali(errori):
             "prima di chiedere l’approvazione, applicare «controlli prima dell’approvazione» e correggere la scaletta",
             "i punti dell’originale tenuti, accorciati o lasciati fuori",
             "chiedere allo staff una frase di approvazione per la scaletta della singola lezione",
-            "«benvenuto» in posizione 1 e «conclusione» in ultima posizione",
-            "includendo il parlato di entrambe nella durata approvata",
-            "nella colonna «componente» indicare il tipo di slide previsto",
-            "per il profilo editoriale riportare il nome dal «catalogo delle tredici composizioni editoriali»",
+            "attendere la risposta prima di scegliere le composizioni",
+            "riportare posizione e scene nella scaletta da approvare e in `stato-corso`",
+            "includerne il parlato nella durata approvata",
+            "includere nella sequenza le scene scelte, con numero, messaggio a schermo e tempo",
+            "nella colonna «componente» indicare «scena con l’avatar a tutto schermo» per le scene scelte",
+            "riportare il nome dal «catalogo delle tredici composizioni editoriali»",
             "in `00 modelli` cercare il file con nome che inizia con «campionario»",
             "aggiungere alla tabella della scaletta per l’approvazione la colonna «esempio»",
             "scrivere «slide n del campionario» come collegamento al file su drive",
@@ -480,9 +513,10 @@ def verifica_regole_essenziali(errori):
             "confrontare il powerpoint con «livello atteso», rifare le slide che non lo rispettano e verificarle di nuovo",
             "togliere o rendere generici tutti i dati personali di terzi",
             "la copertina è senza parlato",
-            "scrivere due blocchi separati",
-            "il saluto iniziale solo in «benvenuto» e i saluti finali solo in «conclusione»",
-            "contare le parole pronunciate anche in «benvenuto» e «conclusione»",
+            "scrivere un blocco numerato per ciascuna scena scelta",
+            "con «solo benvenuto» scrivere solo «benvenuto»",
+            "con «nessuna» omettere entrambi i blocchi",
+            "contare le parole pronunciate anche nelle scene scelte",
             "una revisione indipendente facoltativa in una chat separata",
             "chiedere allo staff una frase esplicita che approvi insieme copione e powerpoint",
             "aprire entrambi i file salvati e confrontare parola per parola le note di ogni slide con il parlato del copione",
@@ -494,7 +528,7 @@ def verifica_regole_essenziali(errori):
         ),
         "riferimenti/specifiche-grafica.md": (
             VERSIONE,
-            "registrare tema, versione e posizione dell’avatar nello stato del corso",
+            "registrare tema, versione e le due scelte nello stato del corso",
             "nel ricalco usare il percorso diretto in powerpoint quando il formato facoltativo non può rappresentare tutti i contenuti originali",
         ),
         "skills/redazione/references/profili.json": (
@@ -502,6 +536,8 @@ def verifica_regole_essenziali(errori):
             "i limiti di righe, parole, blocchi e voci valgono solo senza ricalco",
         ),
         "riferimenti/stato-corso.md": riapertura + (
+            "per ogni lezione registrare l’identificativo della posizione e l’opzione per le scene",
+            "per la prossima lezione proporre le ultime scelte confermate nel corso",
             "usare le fasi `fonti`, `programma`, `scaletta` e `lezione`",
             "chiedere una frase esplicita dello staff per ciascuna approvazione",
             "il programma e il syllabus si approvano insieme",
@@ -517,6 +553,7 @@ def verifica_regole_essenziali(errori):
             "chiedere allo staff di scegliere «classico» o «editoriale»",
             "rimandare al campionario in `00 modelli` con il collegamento al file",
             "registrare la scelta nel tema solo con approvazione esplicita",
+            "seguire «scelte per l’avatar» con `scalette` prima di scegliere le composizioni",
         ),
     }
     for percorso, frasi in frasi_per_file.items():

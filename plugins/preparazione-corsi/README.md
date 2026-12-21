@@ -1,4 +1,4 @@
-# Preparazione corsi · 0.4.0
+# Preparazione corsi · 0.5.0
 
 Il plugin guida lo staff dalle fonti su Google Drive al programma con il syllabus in un unico Word, alla scaletta e alla lezione con copione Word dell’avatar e PowerPoint. Per i webinar con le slide del relatore disponibili, Claude usa il ricalco per impostazione predefinita.
 
@@ -35,9 +35,11 @@ Nel ricalco, Claude elenca le slide originali e i motivi delle esclusioni, prepa
 
 Il testo didattico resta sulla slide con le parole originali quando entra. Claude lo condensa solo se a 20 pt manca spazio anche dopo aver provato colonne, tabella o riquadri. In quel caso mantiene visibili tutte le voci didattiche, almeno in forma breve. Riporta il testo completo delle voci abbreviate nel parlato della stessa slide se il relatore le spiega o se sono essenziali, e annota nella scaletta cosa passa nel parlato e perché. Ricostruisce sulla stessa slide moduli e tabelle con struttura, intestazioni e spazi da compilare. Mantiene parti, relazioni ed etichette degli schemi.
 
-Prima di chiedere l’approvazione, Claude controlla il filo logico, l’allineamento del parlato e la presenza dei contenuti originali. Verifica e mostra che il numero di slide nuove corrisponda al numero di originali inclusi, contando a parte solo l’eventuale copertina di servizio e motivando ogni divisione richiesta dallo staff. Corregge gli scostamenti e ripristina le voci assenti. Nella tabella mostra cosa è presente e cosa è passato nel parlato, con le spiegazioni tratte dal solo testo della slide e i riferimenti bibliografici da confermare. [Regole del ricalco](riferimenti/ricalco-del-webinar.md)
+Prima di chiedere l’approvazione, Claude controlla il filo logico, l’allineamento del parlato e la presenza dei contenuti originali. Verifica e mostra che il numero di slide ricalcate corrisponda al numero di originali inclusi. Conta a parte l’eventuale copertina di servizio e le scene scelte e motiva ogni divisione richiesta dallo staff. Corregge gli scostamenti e ripristina le voci assenti. Nella tabella mostra cosa è presente e cosa è passato nel parlato, con le spiegazioni tratte dal solo testo della slide e i riferimenti bibliografici da confermare. [Regole del ricalco](riferimenti/ricalco-del-webinar.md)
 
 ### Grafica delle videolezioni
+
+Prima di scegliere le composizioni, Claude chiede in un solo messaggio la posizione dell’avatar e quali scene a tutto schermo includere. Propone la fascia a destra, oppure la posizione del tema o del registro, e «Benvenuto e conclusione». Attende la risposta, riporta le scelte nella scaletta da approvare e le registra per proporle insieme alla lezione successiva. Le fasce laterali lasciano libero un quarto delle slide con parlato. Le scene scelte sono slide del PowerPoint con il parlato nelle note. [Scelte per l’avatar](riferimenti/slide-e-infografiche.md#scelte-per-lavatar)
 
 Alla prima lezione di un corso con un tema senza profilo, Claude chiede allo staff di scegliere «classico» o «editoriale» e rimanda al campionario. Il classico si applica finché il profilo è assente nel tema in uso. Per adottare il profilo editoriale, aggiungi la riga `| Profilo grafico | editoriale-v1 |` al tema e fai approvare nome e versione prima di usarla. Se lo staff dispone del file `Campionario-editoriale-v02.pptx`, può metterlo in `00 Modelli` per avere i collegamenti alle slide di esempio nelle scalette.
 
@@ -51,6 +53,6 @@ Dopo la consegna Claude chiede «Vuoi creare il progetto in Presenta?». Se risp
 
 Apri il link ricevuto e carica il PowerPoint della consegna. A caricamento concluso, Claude controlla lo stato di importazione, indica le slide da verificare in caso di differenze nel parlato e ti passa il link all’editor. Se l’autorizzazione scade, ricollega Presenta dalle impostazioni dei connettori.
 
-Per continuare a mano, segui «Come proseguire su Presenta». La nota spiega come importare il file manualmente e serve anche dopo l’importazione con il connettore per completare «Benvenuto», «Conclusione» e le pause. Lo staff controlla il testo, crea le domande in Presenta e si occupa di audio, video e SCORM.
+Per continuare a mano, segui «Come proseguire su Presenta». La nota spiega come importare il file e impostare le pause. Se il connettore non accetta la posizione o il tipo di scena, usa la nota per impostarli nell’editor sulle slide già importate. Lo staff controlla il testo, crea le domande in Presenta e si occupa di audio, video e SCORM.
 
 I formati di lavoro sono descritti in [Stato del corso](riferimenti/stato-corso.md), [Cartella del corso](riferimenti/cartella-corso.md), [Regole di scrittura](riferimenti/regole-di-scrittura.md) e [Slide e infografiche](riferimenti/slide-e-infografiche.md).

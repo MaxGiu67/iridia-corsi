@@ -2,11 +2,37 @@
 
 Per creare il PowerPoint, usare la skill `pptx` di Claude disponibile nell’ambiente e seguirne le indicazioni di design e di controllo visivo. Applicare anche le regole qui sotto per le videolezioni.
 
+## Scelte per l’avatar
+
+Prima di scegliere le composizioni, mandare allo staff un solo messaggio con queste due domande.
+
+1. «Dove vuoi l'avatar nelle slide?» Mostrare le cinque posizioni della tabella. Consigliare «Fascia a destra» se il tema e il registro non indicano una posizione. Se indicano già una posizione, proporre quella del registro o, in mancanza, quella del tema in uso, dicendo che si può cambiare.
+2. «Vuoi le scene con l'avatar a tutto schermo?» Proporre «Benvenuto e conclusione» (consigliata), «Solo benvenuto» e «Nessuna».
+
+| Identificativo | Nome per lo staff |
+| --- | --- |
+| `fascia-destra` | Fascia a destra |
+| `fascia-sinistra` | Fascia a sinistra |
+| `rettangolo` | Riquadro in alto a destra |
+| `cerchio-sx` | Cerchio in basso a sinistra |
+| `cerchio-dx` | Cerchio in basso a destra |
+
+Attendere la risposta a entrambe le domande. Nelle lezioni successive dello stesso corso, se entrambe le scelte sono già registrate, proporle insieme in una sola domanda di conferma e dire che si possono cambiare. Se nel registro c’è solo la posizione, riprenderla come proposta nel messaggio con le due domande. Non cambiare in silenzio una posizione già indicata. Usare le scelte confermate per tutta la lezione, riportarle nella scaletta da approvare e registrarle in `stato-corso`. La scelta della lezione prevale sulla posizione proposta dal tema.
+
 ## Formato e aree riservate
 
-- Impostare il PowerPoint in formato 16:9, 13,333 × 7,5 pollici, e riservare la zona avatar indicata dal tema.
-- A 1920×1080 l’avatar circolare ha un diametro di 250 px. Riservare lo spazio nell’angolo inferiore indicato dal tema, con il cerchio a 30 px dal bordo laterale e a 50 px dal fondo. Per l’avatar rettangolare riservare in alto a destra il 25% della larghezza della slide (480 px). Usare l’altezza indicata nel tema o, se assente, 360 px (rapporto 4:3).
+- Impostare il PowerPoint in formato 16:9, 13,333 × 7,5 pollici, e riservare la zona avatar scelta per la lezione.
+- A 1920×1080 ogni fascia laterale è larga 480 px (25%) e alta tutta la slide. La fascia destra va da x=1440 a x=1920, la sinistra da x=0 a x=480. Lasciare 24 px di margine verso il contenuto. Con `fascia-destra` ogni oggetto con contenuto deve finire a x ≤ 1416 px (9,833 pollici). Con `fascia-sinistra` deve partire da x ≥ 504 px (3,500 pollici). Includere nel controllo titolo, logo, tabelle ed elementi ereditati dal modello. Nella fascia e nel margine sono ammessi solo il fondo e una campitura decorativa senza testo.
+- Applicare le fasce laterali alle slide con parlato. Con una fascia scelta, la copertina e le slide senza parlato usano tutta la larghezza. Indicare «Copertina» nel nome della slide di apertura nel file PowerPoint. Per «Benvenuto» e «Conclusione» seguire «Scene con l’avatar a tutto schermo».
+- A 1920×1080 l’avatar circolare ha un diametro di 250 px. Riservare lo spazio nell’angolo inferiore scelto, con il cerchio a 30 px dal bordo laterale e a 50 px dal fondo. Per l’avatar rettangolare riservare in alto a destra il 25% della larghezza della slide (480 px). Usare l’altezza indicata nel tema o, se assente, 360 px (rapporto 4:3).
 - A 1920×1080 lasciare la zona avatar e la fascia inferiore di 120 px per i sottotitoli libere da testo ed elementi importanti. Applicare entrambe le riserve quando le aree si intersecano.
+
+## Scene con l’avatar a tutto schermo
+
+- Creare solo le scene scelte come slide del PowerPoint. Mettere «Benvenuto» subito dopo la copertina, o all’inizio se manca. Mettere «Conclusione» per ultima, dopo l’eventuale slide di contatti. Numerarle nella sequenza del PowerPoint. Se il ricalco è diviso in più blocchi della stessa lezione, inserire il benvenuto nel primo PowerPoint e la conclusione nell’ultimo.
+- Usare un segnaposto di titolo con il testo «Benvenuto» o «Conclusione». Mettere il titolo e il breve messaggio a schermo in un’unica colonna da x=48 a x=480 px, sopra i 120 px per i sottotitoli. Usare almeno 20 pt e limitare il messaggio a 12 parole. Per esempio, sotto «Benvenuto» scrivere il titolo breve della lezione.
+- Usare un fondo pieno nello stile e nei colori del tema, con elementi decorativi nativi e il logo, se disponibile. Tenere logo e decorazioni ai lati. Lasciare libera per l’avatar l’area centrale da x=504 a x=1416 px per tutta l’altezza a 1920×1080. Per queste scene non applicare la fascia laterale né le tredici composizioni.
+- Copiare nelle note, parola per parola, il parlato del blocco corrispondente del copione. Nel ricalco contare le scene a parte come slide di servizio.
 
 ## Tipografia, spazio e composizione
 
@@ -47,7 +73,7 @@ Leggere «Profilo grafico» nella versione del tema in uso. Alla prima lezione, 
 
 ### Profilo editoriale
 
-Il docente definisce contenuto e obiettivo. Scegli la composizione dalla fonte e dal compito del corsista, senza chiedere decisioni grafiche al docente. Mantieni marchio, posizione dell'avatar, colori e griglia per la lezione. Per la tipografia applica «Caratteri per Presenta». Se la scaletta approvata indica già una composizione precisa, rispettala. Prima di cambiarla chiedi la nuova approvazione prevista. Per un tipo generico o una scaletta in preparazione applica la prima regola pertinente nell'ordine del catalogo, dando precedenza all'attività rispetto alla forma dei dati.
+Il docente definisce contenuto e obiettivo. Dopo le «Scelte per l’avatar», scegli la composizione dalla fonte e dal compito del corsista. Mantieni marchio, posizione dell'avatar, colori e griglia per la lezione. Per la tipografia applica «Caratteri per Presenta». Se la scaletta approvata indica già una composizione precisa, rispettala. Prima di cambiarla chiedi la nuova approvazione prevista. Per un tipo generico o una scaletta in preparazione applica la prima regola pertinente nell'ordine del catalogo, dando precedenza all'attività rispetto alla forma dei dati.
 
 **Procedura ordinaria senza programmi ausiliari.** Svolgi direttamente in chat la scelta della materia e della composizione, il confronto con la scaletta e la revisione del PowerPoint. I quattro programmi di supporto grafico sono facoltativi e riservati alla manutenzione. Non cercarli, non provarli e non chiedere permessi per eseguirli. Se una sessione precedente segnala un blocco, continua con queste istruzioni senza ritentare, cambiare percorso o installare dipendenze. Restano necessari gli strumenti autorizzati per creare e ispezionare i documenti.
 
@@ -137,9 +163,29 @@ Usa queste composizioni direttamente dallo SKILL.md, anche quando l’atlante no
 - Per definire un concetto o spiegare una tesi. Fondo chiaro, frase guida in primario a 46 pt in grassetto da `(0,75, 2,82, 10,74, 0,75)` su una o due righe, con la seconda da `y=3,53`. Filetto a `y=4,93`, eventuale etichetta «ESEMPIO» in primario a 20 pt da `(0,75, 5,38, 1,42, 0,33)` e un esempio autorizzato in colore testo a 26 pt da `(3,85, 5,30, 7,74, 0,42)`, con seconda riga da `y=5,78`.
 - **Massimo 42 parole, di cui fino a 14 nella frase guida.** Usa questa composizione anche per un messaggio chiaro senza relazioni complesse.
 
+#### Adattare le tredici composizioni alla fascia laterale
+
+Usa le misure del catalogo come riferimento. Sposta e ridimensiona gli elementi nello spazio utile, compresi titoli, loghi, linee e frecce. Se il layout mette un logo o un segnaposto nella fascia, riposizionalo nel layout delle slide con parlato. Fai andare il testo a capo, stringi o impila le colonne e controlla i 120 px dei sottotitoli. Tieni tutti i testi ad almeno 20 pt. Nel ricalco conserva numero di slide, voci didattiche e struttura. Se il testo integrale non entra, applica «Scaletta di ricalco».
+
+| Composizione | Adattamento |
+| --- | --- |
+| APERTURA | Usa tutta la larghezza per la copertina. Per un’apertura di sezione con parlato, restringi titolo e inquadramento nello spazio utile. |
+| PROVA | Metti domanda e opzioni in una sola colonna. |
+| RISCONTRO | Riduci la larghezza del riquadro e manda a capo il testo. |
+| SCALA | Avvicina le voci o disponile in verticale nello stesso ordine. |
+| DATI | Riduci la larghezza delle celle. Usa meno colonne quando puoi accorpare i dati senza perderli. Nel ricalco conserva la struttura originale, anche impilando blocchi con le stesse intestazioni sulla stessa slide. |
+| CONFRONTO | Stringi le due colonne o disponi le alternative una sotto l’altra con le stesse etichette. |
+| PASSI | Disponi i passi numerati in verticale se non entrano affiancati. |
+| CICLO | Avvicina i nodi o usa due righe, mantenendo la freccia di ritorno. |
+| FLUSSO | Disponi i passaggi in verticale se serve e mantieni il verso delle frecce. |
+| RELAZIONI | Metti il nodo sopra i rami e ricomponi etichette e connettori. |
+| CASO | Stringi la citazione e metti il criterio sotto, allineato alla barra. |
+| SINTESI | Stringi le due colonne o metti ogni criterio sotto il suo richiamo. |
+| CONCETTO | Manda a capo la frase guida e metti l’esempio sotto il filetto. |
+
 ### Regole comuni ai profili
 
-- Costruire il PowerPoint come «structured deck» secondo la skill `pptx`. Scrivere il tema nel file con nome, caratteri e colori. Usare tre layout PowerPoint, uno per la copertina, uno per il contenuto chiaro e uno per il contenuto scuro. Inserire i titoli nei segnaposto dei layout e raggruppare le slide in sezioni PowerPoint secondo la sequenza didattica. Riportare il parlato del copione nelle note del relatore della slide corrispondente. Le scene «Benvenuto» e «Conclusione» da completare in Presenta hanno blocchi propri nel copione.
+- Costruire il PowerPoint come «structured deck» secondo la skill `pptx`. Scrivere il tema nel file con nome, caratteri e colori. Usare tre layout PowerPoint, uno per la copertina, uno per il contenuto chiaro e uno per il contenuto scuro. Inserire i titoli nei segnaposto dei layout e raggruppare le slide in sezioni PowerPoint secondo la sequenza didattica. Riportare il parlato del copione nelle note del relatore della slide corrispondente, anche per le scene «Benvenuto» e «Conclusione» scelte dallo staff.
 - Nelle forme non rettangolari, come ellissi e cerchi, tenere tutto il testo dentro il contorno con un margine interno visibile, anche vicino alle curve. Far terminare frecce e connettori al contorno o prima, senza coprire il testo con il tratto o la punta. Se il testo a 20 pt o più non entra con il margine, usare un rettangolo arrotondato più capiente e riposizionare i collegamenti.
 - Prima della consegna, confrontare struttura e anteprime del PowerPoint con tutti i criteri applicabili di «Livello atteso». Rifare le slide che non li rispettano anche quando il testo è leggibile, quindi ripetere la verifica sul file aggiornato.
 - Proteggere le soluzioni in entrambi i profili. In una prova controllare anche titolo, nome della sezione, nomi degli oggetti, note destinate ai partecipanti e testo alternativo. Le spiegazioni riservate restano nel solo spazio previsto dal progetto per il docente. Escludere le soluzioni riservate dal materiale della lezione destinato ai corsisti.
@@ -156,15 +202,15 @@ Cercare `00 Modelli/tema.md` nella cartella che raccoglie i corsi su Drive. Cons
 | Atlante visivo | Facoltativo, file PDF con esempi di sola composizione e relativa versione. |
 | Colori | Un valore esadecimale per ciascuno dei ruoli primario, accento, testo, fondo chiaro, fondo scuro, errore e corretto. |
 | Caratteri | Carattere per titoli e per corpo, con il carattere di riserva per ciascuno. |
-| Posizione dell’avatar | Cerchio in basso a sinistra o a destra, oppure rettangolo in alto a destra con l’eventuale altezza. |
+| Posizione dell’avatar | Proporre allo staff `fascia-destra`, `fascia-sinistra`, `rettangolo` con l’eventuale altezza, `cerchio-sx` o `cerchio-dx`, secondo il valore del tema. Prevale la scelta della lezione. |
 | Logo | File o collegamento Drive, se disponibile. |
 | Modello PowerPoint | File o collegamento Drive e versione, se disponibile. |
 
-Se il tema manca e il registro non ne indica uno in uso, adottare il tema **Neutro v01** e comunicarlo allo staff. Usare come primario `#17324D`, accento `#05646A`, testo `#17212B`, fondo chiaro `#F7F9FC`, fondo scuro `#17324D`, errore `#A12633` e corretto `#21643A`. Usare Arial per titoli e corpo, con Calibri come riserva per entrambi. Usare il testo scuro e gli accenti su fondo chiaro e il colore del fondo chiaro per il testo su fondo scuro. Posizionare l’avatar circolare in basso a destra. Il tema neutro è senza logo e si può usare con un modello PowerPoint già concordato, se disponibile.
+Se il tema manca e il registro non ne indica uno in uso, adottare il tema **Neutro v01** e comunicarlo allo staff. Usare come primario `#17324D`, accento `#05646A`, testo `#17212B`, fondo chiaro `#F7F9FC`, fondo scuro `#17324D`, errore `#A12633` e corretto `#21643A`. Usare Arial per titoli e corpo, con Calibri come riserva per entrambi. Usare il testo scuro e gli accenti su fondo chiaro e il colore del fondo chiaro per il testo su fondo scuro. Proporre `fascia-destra` per l’avatar. Il tema neutro è senza logo e si può usare con un modello PowerPoint già concordato, se disponibile.
 
 Appena si trova un tema nuovo o una nuova versione in `00 Modelli`, chiedere allo staff l’approvazione esplicita con nome e versione del tema, anche alla prima adozione. Chiedere a una persona incaricata in «Chi approva» di scrivere «Approvo il tema [nome], versione [versione], per [corso]. Sono [nome e cognome]». Attendere la frase prima di produrre slide con il tema trovato o di registrarlo come tema in uso. Nell’attesa usare il tema già in uso se è accessibile, compreso Neutro v01 se già registrato. Se nessun tema già in uso è disponibile, sospendere la produzione delle slide.
 
-Compilare «Tema slide in uso» con nome, file o collegamento, versione e posizione dell’avatar. Annotare nello storico chi ha approvato, quando e quale versione, anche per la prima adozione di un tema da `00 Modelli`. Per il tema neutro indicare questo riferimento al posto del file Drive. Se la presenza del tema su Drive non è verificabile o la versione registrata non è accessibile, chiedere allo staff il file pertinente.
+Compilare «Tema slide in uso» con nome, file o collegamento, versione e posizione proposta dal tema. Leggere anche le posizioni scritte con i vecchi nomi e ricondurle all’identificativo della tabella «Scelte per l’avatar», mantenendo la stessa posizione. Annotare nello storico chi ha approvato, quando e quale versione, anche per la prima adozione di un tema da `00 Modelli`. Per il tema neutro indicare questo riferimento al posto del file Drive. Se la presenza del tema su Drive non è verificabile o la versione registrata non è accessibile, chiedere allo staff il file pertinente.
 
 ## Tipi di slide suggeriti
 
@@ -183,8 +229,8 @@ Compilare «Tema slide in uso» con nome, file o collegamento, versione e posizi
 
 ## Dalla scaletta alla verifica del PowerPoint
 
-1. Per ogni slide, indicare nella colonna «Componente» il tipo di slide previsto in base all’obiettivo didattico. Nel profilo editoriale seguire «Scelta e verifica della composizione». Per il classico usare come guida i tipi suggeriti. Senza ricalco, prevedere lo stesso tipo per al massimo due slide consecutive, salvo motivazione annotata nella scaletta. Indicare nella stessa colonna quale attività o sintesi a metà lezione avrà il fondo scuro, quando prevista. Se la scaletta è già approvata e manca questa indicazione, usare il fondo scuro per un’attività o una sintesi già prevista a metà lezione. Se occorre intervenire sulla sequenza didattica o sui contenuti approvati, sottoporre allo staff la scaletta aggiornata prima di usarla. Le scene «Benvenuto» e «Conclusione» hanno voci a parte.
+1. Per ogni slide, indicare nella colonna «Componente» il tipo di slide previsto in base all’obiettivo didattico. Nel profilo editoriale seguire «Scelta e verifica della composizione». Per il classico usare come guida i tipi suggeriti. Senza ricalco, prevedere lo stesso tipo per al massimo due slide consecutive, salvo motivazione annotata nella scaletta. Indicare nella stessa colonna quale attività o sintesi a metà lezione avrà il fondo scuro, quando prevista. Se la scaletta è già approvata e manca questa indicazione, usare il fondo scuro per un’attività o una sintesi già prevista a metà lezione. Se occorre intervenire sulla sequenza didattica o sui contenuti approvati, sottoporre allo staff la scaletta aggiornata prima di usarla. Per le scene scelte usare «Scena con l’avatar a tutto schermo» nella colonna «Componente» e riportare numero, titolo e messaggio nella sequenza del PowerPoint.
 2. Nella chat del cliente, creare il file `.pptx` seguendo la skill `pptx` e «Livello atteso». Partire dal modello del cliente quando presente e adattare le composizioni al tema in uso e alle aree riservate. Applicare «Caratteri per Presenta» prima di verificare gli ingombri, anche nel ricalco. Costruire testo e schemi come elementi nativi modificabili. Seguire tipi, numeri e sequenza della scaletta e conservare titolo e durata del programma.
 3. Riportare nel copione Word, fuori dal parlato, la fonte di ogni elemento visivo con contenuto. Associare il rimando, con versione e passo, all’etichetta o alla posizione dell’elemento sulla slide. Marcare gli esempi aggiunti come «esempio redazionale» e citare il riscontro per le eventuali affermazioni fattuali. Applicare «Note del PowerPoint» a ogni slide.
 4. Nel controllo finale, elencare le famiglie di caratteri nel PowerPoint salvato, comprese quelle del tema e degli stili ereditati. Correggere nel file tutte le famiglie fuori elenco secondo «Caratteri per Presenta», quindi salvare, riaprire, verificare di nuovo l’elenco e rigenerare le anteprime prima di chiedere l’approvazione. Nel messaggio allo staff indicare la sostituzione in una sola riga, solo al primo utilizzo della riserva nel corso, per esempio «Per i titoli, Presenta userà Arial come riserva del tema». Annotare la sostituzione comunicata nello storico del corso per evitare di ripeterla alla ripresa o nelle lezioni successive.
-5. Ispezionare ogni slide seguendo la verifica visiva della skill `pptx` e «Livello atteso». Verificare che il testo sia leggibile senza tagli o sovrapposizioni, che resti dentro le forme con un margine visibile e che nessuna freccia lo copra. Verificare che zona avatar e fascia sottotitoli siano libere. Controllare nel file la dimensione minima del testo e i limiti di famiglie e dimensioni nell’intera lezione. Verificare il contrasto di testi, icone e dati rispetto al fondo effettivo e accertare che il colore sia accompagnato da parole, simboli o forme quando comunica un significato. Elencare in chat l’esito e gli eventuali rilievi per slide con file e versione. Se le anteprime non sono accessibili, indicare allo staff che cosa deve guardare nel file prima di approvarlo.
+5. Ispezionare ogni slide seguendo la verifica visiva della skill `pptx` e «Livello atteso». Verificare che il testo sia leggibile senza tagli o sovrapposizioni, che resti dentro le forme con un margine visibile e che nessuna freccia lo copra. Verificare che le aree riservate alla posizione scelta e ai sottotitoli siano libere dove previste. Per le scene a tutto schermo controllare colonna laterale e spazio centrale. Controllare nel file la dimensione minima del testo e i limiti di famiglie e dimensioni nell’intera lezione. Verificare il contrasto di testi, icone e dati rispetto al fondo effettivo e accertare che il colore sia accompagnato da parole, simboli o forme quando comunica un significato. Elencare in chat l’esito e gli eventuali rilievi per slide con file e versione. Se le anteprime non sono accessibili, indicare allo staff che cosa deve guardare nel file prima di approvarlo.

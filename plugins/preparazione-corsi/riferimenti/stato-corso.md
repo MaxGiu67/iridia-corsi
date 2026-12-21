@@ -14,7 +14,9 @@ All’apertura o alla ripresa, controllare se le righe sono state aggiornate da 
 - **Partenza** · `testi` oppure `webinar`
 - **Revisione del registro** · Numero progressivo, data e ora con fuso orario
 - **Chi approva** · Persone incaricate dallo staff
-- **Tema slide in uso** · Nome, file o link Drive, versione e posizione dell’avatar. Tenere qui anche il modello PowerPoint concordato e, per il profilo editoriale, la materia.
+- **Tema slide in uso** · Nome, file o link Drive, versione e posizione dell’avatar proposta dal tema. Tenere qui anche il modello PowerPoint concordato e, per il profilo editoriale, la materia.
+- **Destinatari** · Riprendere i destinatari dal programma con il syllabus approvati.
+- **Scelte per l’avatar** · Per ogni lezione registrare l’identificativo della posizione e l’opzione per le scene («Benvenuto e conclusione», «Solo benvenuto» o «Nessuna»). Annotare la conferma nello storico con codice della lezione, data e ora. Per la prossima lezione proporre le ultime scelte confermate nel corso. Conservare quelle delle lezioni precedenti con le rispettive scalette.
 
 ### Fonti
 

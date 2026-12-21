@@ -11,30 +11,50 @@ from check_pptx import check_pptx, NS
 
 
 def specimen(x=100, y=100, pt=20, notes=False, title="Esempio riservato", h=1080,
-             carattere='', parti=None, forme=''):
+             carattere='', parti=None, forme='', nome='', dopo_copertina=False,
+             layout='', titolo_ereditato=False):
     file = io.BytesIO()
     ns = " ".join(f'xmlns:{k}="{v}"' for k,v in NS.items())
     latin = f'<a:latin typeface="{carattere}"/>' if carattere else ''
+    ref_copertina = '<p:sldId r:id="cover"/>' if dopo_copertina else ''
+    rel_copertina = '<Relationship Id="cover" Type="slide" Target="slides/slide6.xml"/>' if dopo_copertina else ''
+    xy = ingombro(x, y, 100, 40) if not titolo_ereditato else ''
+    rel_slide = []
     with ZipFile(file,"w") as z:
         z.writestr("ppt/presentation.xml",
-            f'<p:presentation {ns}><p:sldIdLst><p:sldId r:id="r1"/></p:sldIdLst>'
+            f'<p:presentation {ns}><p:sldIdLst>{ref_copertina}<p:sldId r:id="r1"/></p:sldIdLst>'
             f'<p:sldSz cx="{1920*6350}" cy="{h*6350}"/></p:presentation>')
         z.writestr("ppt/_rels/presentation.xml.rels",
-            '<Relationships><Relationship Id="r1" Type="slide" Target="slides/slide7.xml"/></Relationships>')
+            f'<Relationships>{rel_copertina}<Relationship Id="r1" Type="slide" Target="slides/slide7.xml"/></Relationships>')
+        if dopo_copertina:
+            z.writestr("ppt/slides/slide6.xml",
+                f'<p:sld {ns}><p:cSld name="Copertina"><p:spTree/></p:cSld></p:sld>')
         z.writestr("ppt/slides/slide7.xml",
-            f'<p:sld {ns}><p:cSld><p:spTree><p:sp><p:nvSpPr><p:nvPr>'
-            f'<p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm>'
-            f'<a:off x="{x*6350}" y="{y*6350}"/><a:ext cx="635000" cy="254000"/>'
-            f'</a:xfrm></p:spPr><p:txBody><a:p><a:r><a:rPr sz="{pt*100}">{latin}</a:rPr>'
+            f'<p:sld {ns}><p:cSld name="{nome}"><p:spTree><p:sp><p:nvSpPr><p:nvPr>'
+            f'<p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>{xy}'
+            f'</p:spPr><p:txBody><a:p><a:r><a:rPr sz="{pt*100}">{latin}</a:rPr>'
             f'<a:t>{title}</a:t></a:r></a:p></p:txBody></p:sp>{forme}</p:spTree></p:cSld></p:sld>')
         if notes:
+            rel_slide.append('<Relationship Id="n" Type="notesSlide" Target="../notesSlides/n.xml"/>')
+            z.writestr("ppt/notesSlides/n.xml", f'<p:notes {ns}><p:sp>'
+                       '<p:nvSpPr><p:nvPr><p:ph type="body"/></p:nvPr></p:nvSpPr>'
+                       '<a:t>Fonti riservate</a:t></p:sp></p:notes>')
+        if layout:
+            rel_slide.append('<Relationship Id="l" Type="slideLayout" Target="../slideLayouts/l.xml"/>')
+            z.writestr("ppt/slideLayouts/l.xml",
+                       f'<p:sldLayout {ns}><p:cSld><p:spTree>{layout}</p:spTree></p:cSld></p:sldLayout>')
+        if rel_slide:
             z.writestr("ppt/slides/_rels/slide7.xml.rels",
-                '<Relationships><Relationship Id="n" Type="notesSlide" Target="../notesSlides/n.xml"/></Relationships>')
-            z.writestr("ppt/notesSlides/n.xml",f'<p:notes {ns}><p:sp><a:t>Fonti riservate</a:t></p:sp></p:notes>')
+                       f'<Relationships>{"".join(rel_slide)}</Relationships>')
         for percorso, contenuto in (parti or {}).items():
             z.writestr(percorso, f'<radice {ns}>{contenuto}</radice>')
     file.seek(0)
     return file
+
+
+def ingombro(x, y, w, h, tag="a:xfrm"):
+    return (f'<{tag}><a:off x="{x*6350}" y="{y*6350}"/>'
+            f'<a:ext cx="{w*6350}" cy="{h*6350}"/></{tag}>')
 
 
 class Preconsegna(unittest.TestCase):
@@ -98,6 +118,81 @@ class Preconsegna(unittest.TestCase):
             self.assertEqual(len(result["rischi"]),2)
             self.assertEqual(check_pptx(specimen(x=x,y=910),avatar)["errori"],[])
             self.assertEqual(check_pptx(specimen(x=x,y=910))["rischi"],[])
+
+    def test_fasce_laterali_e_margine(self):
+        for avatar, casi in (
+            ("fascia-destra", [(1500, True), (1317, True), (1316, False), (1300, False)]),
+            ("fascia-sinistra", [(100, True), (503, True), (504, False), (520, False)]),
+        ):
+            for x, entra in casi:
+                with self.subTest(avatar=avatar, x=x):
+                    errori = check_pptx(specimen(x=x, notes=True), avatar)["errori"]
+                    self.assertEqual(len(errori), int(entra))
+                    if entra:
+                        self.assertIn("fascia avatar", errori[0]["messaggio"])
+
+    def test_copertina_e_slide_senza_parlato(self):
+        for avatar, x in (("fascia-destra", 1500), ("fascia-sinistra", 100)):
+            self.assertEqual(check_pptx(specimen(x=x, nome="Copertina", notes=True), avatar)["errori"], [])
+            result = check_pptx(specimen(x=x, dopo_copertina=True), avatar)
+            self.assertEqual(result["errori"], [])
+            self.assertFalse(any("zona avatar" in r["messaggio"] for r in result["rischi"]))
+            result = check_pptx(specimen(x=x, y=950, notes=True), avatar)
+            self.assertTrue(any("sottotitoli" in r["messaggio"] for r in result["rischi"]))
+
+        for avatar, x, y in (("rettangolo", 1500, 100), ("cerchio-sx", 100, 850), ("cerchio-dx", 1690, 850)):
+            for kwargs in ({"nome": "Copertina"}, {"dopo_copertina": True}):
+                result = check_pptx(specimen(x=x, y=y, **kwargs), avatar)
+                self.assertTrue(any("zona avatar" in r["messaggio"] for r in result["rischi"]))
+
+    def test_fascia_con_campitura_tabella_e_logo(self):
+        campitura = (f'<p:sp><p:spPr>{ingombro(1440, 0, 480, 1080)}'
+                     '<a:prstGeom prst="rect"/><a:solidFill/></p:spPr></p:sp>')
+        logo = f'<p:pic><p:spPr>{ingombro(1500, 100, 50, 50)}</p:spPr></p:pic>'
+        tabella = (f'<p:graphicFrame>{ingombro(1300, 240, 150, 100, "p:xfrm")}'
+                   '<a:graphic><a:graphicData><a:tbl/></a:graphicData></a:graphic></p:graphicFrame>')
+        self.assertEqual(check_pptx(specimen(notes=True, forme=campitura), "fascia-destra")["errori"], [])
+        result = check_pptx(specimen(notes=True, forme=campitura + tabella, layout=logo), "fascia-destra")
+        self.assertEqual(len(result["errori"]), 2)
+
+    def test_titolo_ereditato_nella_fascia(self):
+        titolo = ('<p:sp><p:nvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>'
+                  f'<p:spPr>{ingombro(450, 100, 400, 40)}</p:spPr></p:sp>')
+        result = check_pptx(specimen(notes=True, layout=titolo, titolo_ereditato=True), "fascia-sinistra")
+        self.assertEqual(len(result["errori"]), 1)
+
+    def test_testo_raggruppato_nella_zona_centrale(self):
+        gruppo = ('<p:grpSp><p:grpSpPr><a:xfrm><a:off x="2540000" y="0"/>'
+                  '<a:ext cx="3810000" cy="2540000"/>'
+                  '<a:chOff x="0" y="0"/><a:chExt cx="3810000" cy="2540000"/></a:xfrm></p:grpSpPr>'
+                  f'<p:sp><p:spPr>{ingombro(200, 200, 200, 40)}</p:spPr>'
+                  '<p:txBody><a:p><a:r><a:rPr sz="2000"/><a:t>Esempio</a:t></a:r></a:p></p:txBody>'
+                  '</p:sp></p:grpSp>')
+        result = check_pptx(specimen(notes=True, title="Benvenuto", forme=gruppo), "fascia-destra")
+        self.assertEqual(len(result["errori"]), 1)
+        self.assertIn("zona centrale", result["errori"][0]["messaggio"])
+
+    def test_scene_al_centro_e_sui_bordi(self):
+        for avatar in ("fascia-destra", "fascia-sinistra", "rettangolo", "cerchio-sx", "cerchio-dx"):
+            for title in ("Benvenuto", "Conclusione"):
+                for x, entra in ((404, False), (405, True), (1415, True), (1416, False)):
+                    with self.subTest(avatar=avatar, title=title, x=x):
+                        result = check_pptx(specimen(x=x, notes=True, title=title), avatar)
+                        self.assertEqual(len(result["errori"]), int(entra))
+                        if entra:
+                            self.assertIn("zona centrale", result["errori"][0]["messaggio"])
+                        self.assertFalse(any("copertina" in r["messaggio"] or "zona avatar" in r["messaggio"]
+                                             for r in result["rischi"]))
+
+        result = check_pptx(specimen(x=600, title="Benvenuto"), "fascia-destra")
+        self.assertEqual(len(result["errori"]), 1)
+        self.assertTrue(any("Note assenti" in r["messaggio"] for r in result["rischi"]))
+
+    def test_titolo_originale_uguale_a_quello_di_una_scena(self):
+        slide = specimen(x=1500, notes=True, title="Conclusione", nome="Ricalco", dopo_copertina=True)
+        errori = check_pptx(slide, "fascia-destra")["errori"]
+        self.assertEqual(len(errori), 1)
+        self.assertIn("fascia avatar", errori[0]["messaggio"])
 
     def test_note_e_testo_provvisorio(self):
         warnings = check_pptx(specimen(title="TODO", notes=True))["rischi"]

@@ -33,7 +33,9 @@ All’apertura o alla ripresa, controllare se le righe sono state aggiornate da 
 - **Partenza** · `testi` oppure `webinar`
 - **Revisione del registro** · Numero progressivo, data e ora con fuso orario
 - **Chi approva** · Persone incaricate dallo staff
-- **Tema slide in uso** · Nome, file o link Drive, versione e posizione dell’avatar. Tenere qui anche il modello PowerPoint concordato e, per il profilo editoriale, la materia.
+- **Tema slide in uso** · Nome, file o link Drive, versione e posizione dell’avatar proposta dal tema. Tenere qui anche il modello PowerPoint concordato e, per il profilo editoriale, la materia.
+- **Destinatari** · Riprendere i destinatari dal programma con il syllabus approvati.
+- **Scelte per l’avatar** · Per ogni lezione registrare l’identificativo della posizione e l’opzione per le scene («Benvenuto e conclusione», «Solo benvenuto» o «Nessuna»). Annotare la conferma nello storico con codice della lezione, data e ora. Per la prossima lezione proporre le ultime scelte confermate nel corso. Conservare quelle delle lezioni precedenti con le rispettive scalette.
 
 #### Fonti
 
@@ -104,12 +106,12 @@ Usare solo gli strumenti e le librerie già disponibili nella sessione, senza in
 
 ### Consegna della lezione
 
-Dopo l’approvazione dello staff, consegnare una cartella versionata per lezione, per esempio `04 Archivio/M01-L02-v02`. Copiare le versioni approvate del PowerPoint e del copione Word, conservandone il contenuto. Aggiungere un documento Word di una pagina intitolato «Come proseguire su Presenta». Indicare codice, versione e durata stimata della videolezione, includendo il parlato di «Benvenuto» e «Conclusione» e le pause previste. Elencare le slide di Prova con pausa, indicando per ciascuna il numero nel PowerPoint e i secondi di pausa stabiliti nella scaletta approvata. Presentare la nota come guida al percorso manuale per chi prosegue senza il connettore Presenta. Se il PowerPoint è già stato importato con il connettore, indicare di aprire il progetto esistente e partire dal punto 2.
+Dopo l’approvazione dello staff, consegnare una cartella versionata per lezione, per esempio `04 Archivio/M01-L02-v02`. Copiare le versioni approvate del PowerPoint e del copione Word, conservandone il contenuto. Aggiungere un documento Word di una pagina intitolato «Come proseguire su Presenta». Indicare codice, versione e durata stimata della videolezione, includendo il parlato delle scene scelte e le pause previste. Indicare il nome e l’identificativo della posizione dell’avatar e i numeri nel PowerPoint delle scene scelte. Elencare le slide di Prova con pausa, indicando per ciascuna il numero nel PowerPoint e i secondi di pausa stabiliti nella scaletta approvata. Presentare la nota come guida al percorso manuale per chi prosegue senza il connettore Presenta. Se il PowerPoint è già stato importato con il connettore, indicare di aprire il progetto esistente e partire dal punto 2.
 
 1. Caricare il PowerPoint della cartella in Presenta.
-2. Usare il parlato approvato delle note e lasciare disattivata la rigenerazione automatica. Controllare il testo per slide e, se serve, incollare il parlato dal blocco corrispondente del copione. Inserire «Benvenuto» e «Conclusione» se mancano e completarle con i rispettivi blocchi del copione.
+2. Usare il parlato approvato delle note e lasciare disattivata la rigenerazione automatica. Controllare il testo per slide e, se serve, incollare il parlato dal blocco corrispondente del copione, anche nelle scene già presenti nel PowerPoint.
 3. Impostare in Presenta le pause elencate, se previste.
-4. Scegliere avatar e voce in Presenta se sono ancora da impostare. Creare le domande in Presenta.
+4. Scegliere avatar e voce in Presenta se sono ancora da impostare. Nell’editor verificare la posizione concordata e «Avatar a tutto schermo» sulle slide di scena elencate. Impostarle a mano se mancano. Creare le domande in Presenta.
 
 Condividere con lo staff il link alla cartella e registrarlo in `stato-corso`. Se la consegna si interrompe, completare i file mancanti nella stessa cartella, verificando le versioni esatte prima di segnarla come consegnata. Se il connettore è in sola lettura, fornire i tre file scaricabili indicando nome e destinazione della cartella. Annotare la consegna in Drive dopo che lo staff conferma il salvataggio dei file e indica il collegamento.
 
@@ -121,13 +123,16 @@ Avviare questo passo di `redazione` dopo l’approvazione e la consegna della le
 2. Chiamare `elenca_formati` ed `elenca_avatar`. Mostrare allo staff i formati, gli avatar e le opzioni in `durate_minuti`. Proporre la stima del copione in minuti se coincide con una durata disponibile. Altrimenti indicare le opzioni più vicine, mantenendo la stima nel copione. Nel ricalco, rispettare la durata e l’unità della presentazione approvata anche se il valore indicato nel connettore è diverso. Per cercare altri avatar usare `ricerca` o passare `prossimo_offset` come `offset` per ottenere la pagina seguente.
 3. Dopo la scelta dell’avatar, chiamare `elenca_voci` con `avatar_id` per un avatar di galleria o `photo_avatar_look_id` per un look da foto, passando `heygen_api_version` come restituito da `elenca_avatar`. Mostrare le voci compatibili e usare solo formato, durata, avatar e voce confermati dallo staff, anche quando il catalogo offre una sola opzione.
 4. Chiamare `prepara_progetto` con i dati seguenti. Usare solo contenuti della lezione privi di dati personali. Se occorre correggere titolo, copione o PowerPoint prima di inviarli, ottenere l’approvazione della nuova versione e consegnarla prima di riprendere.
-   - Impostare `nome` al titolo della videolezione e passare `formato`, `durata_obiettivo_minuti`, gli stessi riferimenti all’avatar usati per `elenca_voci` e `voce_id` della voce scelta. Includere `profilo_narrazione` solo se lo staff ne ha scelto uno.
-   - In `slide` inviare un elemento per ogni slide del PowerPoint approvato, in ordine, con `numero` a partire da 1, `titolo` della slide e `parlato` copiato dal corrispondente blocco approvato del copione. Per una slide priva di titolo usare «Slide N». Usare `parlato: ""` per la copertina e le eventuali altre slide senza parlato. Inviare solo testo destinato alla lettura. I blocchi «Benvenuto» e «Conclusione» restano nel copione per essere inseriti dallo staff nell’editor.
+   - Impostare `nome` al titolo della videolezione e passare `formato`, `durata_obiettivo_minuti`, gli stessi riferimenti all’avatar usati per `elenca_voci` e `voce_id` della voce scelta.
+   - Passare sempre `profilo_narrazione` con `destinatari` dal programma approvato o dal registro. Se mancano in entrambi, chiederli allo staff prima di creare il progetto, così Presenta non usa «Professionisti aziendali». Passare gli altri campi del profilo solo se scelti dallo staff.
+   - Passare `posizione_avatar` con l’identificativo scelto per la lezione. Se lo strumento disponibile non accetta il parametro, creare il progetto senza quel campo e dire allo staff di impostare a mano la posizione scelta nell’editor.
+   - In `slide` inviare un elemento per ogni slide del PowerPoint approvato, in ordine, con `numero` a partire da 1, `titolo` della slide e `parlato` copiato dal corrispondente blocco approvato del copione. Per una slide priva di titolo usare «Slide N». Usare `parlato: ""` per la copertina e le eventuali altre slide senza parlato. Inviare solo testo destinato alla lettura.
+   - Per ogni slide di scena scelta, inviare il suo parlato e aggiungere alla sua voce in `slide` il campo `scena: "avatar_intero"`. Se lo strumento non accetta quel campo, inviare comunque la slide con il parlato e dire allo staff di scegliere «Avatar a tutto schermo» nell’editor sulle slide indicate per numero.
 5. Mostrare `link_caricamento` e chiedere allo staff di aprirlo e caricare il PowerPoint `.pptx` della consegna, identificato per nome e versione, con le note che contengono solo il parlato approvato. Usare il `project_id` ricevuto per le verifiche successive sullo stesso progetto.
 6. Dopo il caricamento chiamare `stato_progetto(project_id)`.
    - Con `in_attesa`, riproporre il link di caricamento.
    - Con `errori`, spiegare il campo `errore` in parole semplici e indicare come riprovare dal link del progetto.
-   - Solo con `importato`, confermare l’importazione, riportare gli `avvisi` con il numero delle slide e indicare quali controllare quando il parlato differisce dal copione. Per gli avvisi di parlato assente, indicare se il silenzio è previsto, come in copertina. Mostrare `link_editor` e dire «Il progetto è pronto in Presenta, da qui si prosegue a mano (controllo testo, domande, video)». Rimandare alla nota per «Benvenuto», «Conclusione» e le pause.
+   - Solo con `importato`, confermare l’importazione, riportare gli `avvisi` con il numero delle slide e indicare quali controllare quando il parlato differisce dal copione. Per gli avvisi di parlato assente, indicare se il silenzio è previsto, come in copertina. Mostrare `link_editor` e dire «Il progetto è pronto in Presenta, da qui si prosegue a mano (controllo testo, domande, video)». Rimandare alla nota per le pause e ricordare le eventuali impostazioni da completare nell’editor.
 
 Per un errore 401 o un’autorizzazione scaduta o revocata, dire «Ricollega Presenta dalle impostazioni dei connettori» e riprendere dal progetto esistente se è già stato creato. Se l’esito di `prepara_progetto` è incerto, chiedere allo staff di verificare in Presenta se è già stato creato prima di ripetere la chiamata. Usare solo i cinque strumenti indicati e limitare le risposte sul connettore alle scelte del wizard, al caricamento e all’esito dell’importazione. Audio e video spettano allo staff nell’editor.
 
@@ -136,7 +141,7 @@ Per un errore 401 o un’autorizzazione scaduta o revocata, dire «Ricollega Pre
 ### Lingua e lunghezze
 
 - Scrivere in italiano chiaro e professionale, con termini adatti ai destinatari. Spiegare i termini tecnici al primo uso e scegliere esempi coerenti con il contesto del corso.
-- Senza ricalco, prevedere indicativamente una slide con parlato ogni 60–90 secondi. Contare solo le slide con parlato, escludendo la copertina e l’eventuale slide finale di contatti. Contare il parlato delle scene «Benvenuto» e «Conclusione» nella durata della videolezione.
+- Senza ricalco, prevedere indicativamente una slide con parlato ogni 60–90 secondi di spiegazione. Calcolare a parte il tempo delle eventuali scene «Benvenuto» e «Conclusione» e sommarlo alla durata della videolezione. La copertina e le slide di soli contatti sono senza parlato.
 - Nei copioni per l’avatar usare frasi brevi e circa 130–140 parole per minuto parlato. Sciogliere le sigle prima di usarle e trasformare gli elenchi in frasi che suonino naturali a voce. Contare solo il testo pronunciato, tenendo conto del tempo riservato a pause e attività. Posizionare titoli tecnici, riferimenti e indicazioni di regia fuori dal testo letto.
 
 ### Fonti e dati personali
@@ -154,7 +159,7 @@ Per un errore 401 o un’autorizzazione scaduta o revocata, dire «Ricollega Pre
 
 ### Note del PowerPoint
 
-Le note di ogni slide contengono solo il parlato di quella slide. Lasciare vuote le note della copertina e delle slide di soli contatti. Tenere fonti, intestazioni, annotazioni redazionali e indicazioni di regia fuori dalle note. Conservare i blocchi di «Benvenuto» e «Conclusione» nel copione. Prima della consegna, verificare che le note coincidano parola per parola con il parlato approvato nel copione.
+Le note di ogni slide contengono solo il parlato di quella slide. Lasciare vuote le note della copertina e delle slide di soli contatti. Tenere fonti, intestazioni, annotazioni redazionali e indicazioni di regia fuori dalle note. Copiare nelle note delle scene scelte il parlato dei blocchi «Benvenuto» e «Conclusione» del copione. Prima della consegna, verificare che le note coincidano parola per parola con il parlato approvato nel copione.
 
 Tenere fuori dalle note anche le pause delle slide di Prova e qualsiasi segnaposto che le rappresenti. Riportare nella nota di consegna «Come proseguire su Presenta» il numero di ciascuna slide con pausa e la durata in secondi.
 

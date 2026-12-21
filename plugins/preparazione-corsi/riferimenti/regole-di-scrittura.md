@@ -3,7 +3,7 @@
 ## Lingua e lunghezze
 
 - Scrivere in italiano chiaro e professionale, con termini adatti ai destinatari. Spiegare i termini tecnici al primo uso e scegliere esempi coerenti con il contesto del corso.
-- Senza ricalco, prevedere indicativamente una slide con parlato ogni 60–90 secondi. Contare solo le slide con parlato, escludendo la copertina e l’eventuale slide finale di contatti. Contare il parlato delle scene «Benvenuto» e «Conclusione» nella durata della videolezione.
+- Senza ricalco, prevedere indicativamente una slide con parlato ogni 60–90 secondi di spiegazione. Calcolare a parte il tempo delle eventuali scene «Benvenuto» e «Conclusione» e sommarlo alla durata della videolezione. La copertina e le slide di soli contatti sono senza parlato.
 - Nei copioni per l’avatar usare frasi brevi e circa 130–140 parole per minuto parlato. Sciogliere le sigle prima di usarle e trasformare gli elenchi in frasi che suonino naturali a voce. Contare solo il testo pronunciato, tenendo conto del tempo riservato a pause e attività. Posizionare titoli tecnici, riferimenti e indicazioni di regia fuori dal testo letto.
 
 ## Fonti e dati personali
@@ -21,6 +21,6 @@
 
 ## Note del PowerPoint
 
-Le note di ogni slide contengono solo il parlato di quella slide. Lasciare vuote le note della copertina e delle slide di soli contatti. Tenere fonti, intestazioni, annotazioni redazionali e indicazioni di regia fuori dalle note. Conservare i blocchi di «Benvenuto» e «Conclusione» nel copione. Prima della consegna, verificare che le note coincidano parola per parola con il parlato approvato nel copione.
+Le note di ogni slide contengono solo il parlato di quella slide. Lasciare vuote le note della copertina e delle slide di soli contatti. Tenere fonti, intestazioni, annotazioni redazionali e indicazioni di regia fuori dalle note. Copiare nelle note delle scene scelte il parlato dei blocchi «Benvenuto» e «Conclusione» del copione. Prima della consegna, verificare che le note coincidano parola per parola con il parlato approvato nel copione.
 
 Tenere fuori dalle note anche le pause delle slide di Prova e qualsiasi segnaposto che le rappresenti. Riportare nella nota di consegna «Come proseguire su Presenta» il numero di ciascuna slide con pausa e la durata in secondi.

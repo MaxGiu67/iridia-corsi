@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import math
 import posixpath
 import re
 import sys
@@ -20,6 +21,17 @@ CARATTERI_PRESENTA = {
     for nome in ("Calibri", "Cambria", "Arial", "Times New Roman", "Courier New")
 }
 RIFERIMENTI_TEMA = {"+mj-lt", "+mj-ea", "+mj-cs", "+mn-lt", "+mn-ea", "+mn-cs"}
+FASCE_AVATAR = {
+    "fascia-destra": (1440, 0, 1920, 1080),
+    "fascia-sinistra": (0, 0, 480, 1080),
+}
+FASCE_CON_MARGINE = {
+    "fascia-destra": (1416, 0, 1920, 1080),
+    "fascia-sinistra": (0, 0, 504, 1080),
+}
+SCENE_AVATAR = {"benvenuto", "conclusione"}
+ZONA_CENTRALE = (504, 0, 1416, 1080)
+TIPI_OGGETTO = {"sp", "pic", "grpSp", "graphicFrame", "cxnSp"}
 MANUALE = [
     "Aprire e ispezionare ogni pagina a dimensione reale e in miniatura con le riserve video.",
     "Verificare contrasto, testo tagliato, sovrapposizioni, icone, lettura e testi alternativi.",
@@ -79,10 +91,15 @@ def segnaposto(node):
     return ph.get("type", "obj") if ph is not None else ""
 
 
-def rettangolo(node, width, height):
+def trasformazione(node):
     matrix = node.find("./p:spPr/a:xfrm", NS)
     if matrix is None:
         matrix = node.find("./p:xfrm", NS)
+    return matrix
+
+
+def rettangolo(node, width, height):
+    matrix = trasformazione(node)
     if matrix is None or int(matrix.get("rot", 0)) % 21600000:
         return None
     off, ext = matrix.find("a:off", NS), matrix.find("a:ext", NS)
@@ -93,12 +110,107 @@ def rettangolo(node, width, height):
     return x * 1920 / width, y * 1080 / height, (x + w) * 1920 / width, (y + h) * 1080 / height
 
 
+def parte_collegata(z, legami, tipo):
+    part = next((part for tp, part in legami.values() if tp == tipo), None)
+    if part is None:
+        return None, {}
+    return xml(z, part), relazioni(z, part)
+
+
+def geometria_ereditata(node, layout, master):
+    ph = node.find("./*/p:nvPr/p:ph", NS)
+    if ph is None:
+        return None
+    indice = ph.get("idx", "0")
+    tipo = ph.get("type", "obj")
+    for origine, attributo, predefinito in ((layout, "idx", "0"), (master, "type", "obj")):
+        if origine is None:
+            continue
+        valore = indice if attributo == "idx" else {"ctrTitle": "title"}.get(tipo, tipo)
+        for forma in origine.findall("./p:cSld/p:spTree/p:sp", NS):
+            ph_origine = forma.find("./*/p:nvPr/p:ph", NS)
+            if ph_origine is None:
+                continue
+            if ph_origine.get(attributo, predefinito) == valore:
+                matrix = trasformazione(forma)
+                if matrix is not None:
+                    return matrix
+                tipo = ph_origine.get("type", tipo)
+                break
+    return None
+
+
+def punti_oggetti(node, layout, master):
+    """Restituisce gli angoli di ogni oggetto, in coordinate della slide."""
+    gruppo = node.tag == f"{{{NS['p']}}}grpSp"
+    matrix = node.find("./p:grpSpPr/a:xfrm", NS) if gruppo else trasformazione(node)
+    if matrix is None:
+        matrix = geometria_ereditata(node, layout, master)
+    if matrix is None:
+        return
+    off, ext = matrix.find("a:off", NS), matrix.find("a:ext", NS)
+    if off is None or ext is None:
+        return
+    x, y = int(off.attrib["x"]), int(off.attrib["y"])
+    w, h = int(ext.attrib["cx"]), int(ext.attrib["cy"])
+    cx, cy = x + w / 2, y + h / 2
+    angolo = math.radians(int(matrix.get("rot", 0)) / 60000)
+    coseno, seno = math.cos(angolo), math.sin(angolo)
+    segno_x = -1 if matrix.get("flipH") in {"1", "true"} else 1
+    segno_y = -1 if matrix.get("flipV") in {"1", "true"} else 1
+
+    def ruota(px, py):
+        dx, dy = (px - cx) * segno_x, (py - cy) * segno_y
+        return cx + coseno * dx - seno * dy, cy + seno * dx + coseno * dy
+
+    if not gruppo:
+        yield node, [ruota(px, py) for px in (x, x + w) for py in (y, y + h)]
+        return
+
+    origine, scala = matrix.find("a:chOff", NS), matrix.find("a:chExt", NS)
+    if origine is None or scala is None:
+        return
+    ox, oy = int(origine.attrib["x"]), int(origine.attrib["y"])
+    lx, ly = int(scala.attrib["cx"]), int(scala.attrib["cy"])
+    if lx <= 0 or ly <= 0:
+        return
+    for figlio in node:
+        if figlio.tag.rsplit("}", 1)[-1] in TIPI_OGGETTO:
+            for forma, punti in punti_oggetti(figlio, None, None):
+                yield forma, [ruota(x + (px - ox) * w / lx, y + (py - oy) * h / ly)
+                              for px, py in punti]
+
+
+def campitura(node):
+    if node.tag != f"{{{NS['p']}}}sp" or testo(node) or segnaposto(node):
+        return False
+    forma = node.find("./p:spPr/a:prstGeom", NS)
+    return (forma is not None and forma.get("prst") == "rect"
+            and any(node.find(f"./p:spPr/a:{riempimento}", NS) is not None
+                    for riempimento in ("solidFill", "gradFill", "pattFill")))
+
+
+def invade_zona(punti, zona, w, h):
+    xs, ys = zip(*punti)
+    x1, y1, x2, y2 = zona
+    # La tolleranza assorbe gli arrotondamenti delle rotazioni, anche sul margine esatto.
+    return (round(max(xs) * 1920 / w, 7) > x1 and round(min(xs) * 1920 / w, 7) < x2
+            and round(max(ys) * 1080 / h, 7) > y1 and round(min(ys) * 1080 / h, 7) < y2)
+
+
+def contenuto_in_zona(node, layout, master, zona, scena, w, h):
+    return any((bool(testo(forma)) if scena else not campitura(forma))
+               and invade_zona(punti, zona, w, h)
+               for forma, punti in punti_oggetti(node, layout, master))
+
+
 def check_pptx(filename, avatar="rettangolo", altezza=360):
     """Le aree circolari sono controllate sul rettangolo circoscritto, in via cautelativa."""
     zones = {
         "rettangolo": (1440, 0, 1920, altezza),
         "cerchio-dx": (1640, 780, 1890, 1030),
         "cerchio-sx": (30, 780, 280, 1030),
+        **FASCE_AVATAR,
     }
     if avatar not in zones or not 1 <= altezza <= 1080:
         raise ValueError("Parametri avatar non validi.")
@@ -142,20 +254,58 @@ def check_pptx(filename, avatar="rettangolo", altezza=360):
             if tree is None:
                 issue("errori", "Struttura della slide mancante.", n)
                 continue
-            notes = [part for tp, part in relazioni(z, target).values() if tp == "notesSlide"]
+            legami_slide = relazioni(z, target)
+            notes = [part for tp, part in legami_slide.values() if tp == "notesSlide"]
             ha_note = any(testo(sp) for part in notes for sp in xml(z, part).findall(".//p:sp", NS)
                           if segnaposto(sp) in ("body", "", "obj"))
-            if n == 1 and ha_note:
+            nome = page.find("p:cSld", NS).get("name", "").strip().casefold()
+            scena = nome != "ricalco" and any(
+                "".join(t.text or "" for t in node.findall(".//a:t", NS)).strip().casefold()
+                in SCENE_AVATAR for node in tree if segnaposto(node) in ("title", "ctrTitle")
+            )
+            fascia = avatar in FASCE_AVATAR
+            layout = master = None
+            if scena or (fascia and ha_note):
+                layout, legami_layout = parte_collegata(z, legami_slide, "slideLayout")
+                master, _ = parte_collegata(z, legami_layout, "slideMaster")
+            copertina = n == 1 and not scena and (
+                not fascia or nome == "copertina"
+                or (layout is not None and layout.get("type") == "title")
+                or any(segnaposto(node) == "ctrTitle" for node in tree)
+            )
+            if copertina and ha_note:
                 issue("rischi", "La copertina deve avere le note vuote.", n)
+            elif scena and not ha_note:
+                issue("rischi", "Note assenti o vuote nella scena con avatar a tutto schermo.", n)
             elif n > 1 and not ha_note:
                 issue("rischi", "Note assenti o vuote. Verificare nel copione se la slide è senza parlato.", n)
+            zona = ZONA_CENTRALE if scena else FASCE_CON_MARGINE.get(avatar)
+            if zona and (scena or (ha_note and not copertina)):
+                msg = ("Testo nella zona centrale riservata all’avatar." if scena
+                       else "Contenuto nella fascia avatar o nel margine di 24 px.")
+                for obj, node in enumerate(tree, 1):
+                    if node.tag.rsplit("}", 1)[-1] not in TIPI_OGGETTO:
+                        continue
+                    if contenuto_in_zona(node, layout, master, zona, scena, w, h):
+                        issue("errori", msg, n, obj)
+                if page.get("showMasterSp") not in {"0", "false"}:
+                    origini = [layout]
+                    if layout is None or layout.get("showMasterSp") not in {"0", "false"}:
+                        origini.append(master)
+                    for origine in origini:
+                        if origine is None:
+                            continue
+                        for node in origine.findall("./p:cSld/p:spTree/*", NS):
+                            if (node.tag.rsplit("}", 1)[-1] in TIPI_OGGETTO and not segnaposto(node)
+                                    and contenuto_in_zona(node, None, None, zona, scena, w, h)):
+                                issue("errori", msg + " Controllare il modello.", n)
             title = ""
             if page.get("show") in ("0", "false"):
                 issue("rischi", "Slide nascosta. Verificare la numerazione.", n)
             inherited = 0
             for obj, node in enumerate(tree, 1):
                 tag = node.tag.rsplit("}", 1)[-1]
-                if tag not in ("sp", "pic", "grpSp", "graphicFrame", "cxnSp"):
+                if tag not in TIPI_OGGETTO:
                     continue
                 text = testo(node)
                 ph = segnaposto(node)
@@ -197,6 +347,8 @@ def check_pptx(filename, avatar="rettangolo", altezza=360):
                 if not text and tag == "sp" and x <= 0 and y <= 0 and x2 >= 1919 and y2 >= 1079:
                     continue
                 for zona in ("avatar", "sottotitoli"):
+                    if zona == "avatar" and (fascia or scena):
+                        continue
                     a,b,c,d = report[zona + "_px"]
                     if min(x2,c) > max(x,a) + 0.1 and min(y2,d) > max(y,b) + 0.1:
                         issue("rischi", "Ingombro nella zona " + zona + ". Controllare se è decorativo.", n, obj)
@@ -224,7 +376,8 @@ def check_pptx(filename, avatar="rettangolo", altezza=360):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pptx")
-    parser.add_argument("--avatar", choices=["rettangolo","cerchio-sx","cerchio-dx"], default="rettangolo")
+    parser.add_argument("--avatar", choices=[*FASCE_AVATAR, "rettangolo", "cerchio-sx", "cerchio-dx"],
+                        default="rettangolo")
     parser.add_argument("--altezza", type=int, default=360, help="Altezza del rettangolo in px a 1920×1080")
     args = parser.parse_args()
     try:
